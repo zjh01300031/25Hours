@@ -15,7 +15,7 @@ public static class ExploreBuilder
     const string FontPath = "Assets/Fonts/SimHei.ttf";
     const string PlayerArt = "Assets/Art/Characters/player.png";
 
-    [MenuItem("工具/25小时/生成事件一（探索区 + 五个棋盘）", false, 16)]
+    [MenuItem("工具/25小时/生成事件一（探索区 + 三个棋盘）", false, 16)]
     public static void BuildAll()
     {
         var boards = new[]
@@ -23,16 +23,14 @@ public static class ExploreBuilder
             BuildBoard("Board_01", 5, 6, "board_01", "board_01"),
             BuildBoard("Board_02", 7, 7, "board_02", "board_02"),
             BuildBoard("Board_03", 9, 8, "board_03", "board_03"),
-            BuildBoard("Board_04", 8, 9, "board_04", "board_04"),
-            BuildBoard("Board_05", 11, 9, "board_05", "board_05"),
         };
         BuildExplore("Event_01", "event_01",
-            new[] { "棋盘 1", "棋盘 2", "棋盘 3", "棋盘 4", "棋盘 5" },
+            new[] { "棋盘 1", "棋盘 2", "棋盘 3" },
             boards,
-            new[] { "board_01", "board_02", "board_03", "board_04", "board_05" },
+            new[] { "board_01", "board_02", "board_03" },
             true);
         SetupBuildSettings();
-        Debug.Log("[探索区] Event_01 + Board_01~05 已生成");
+        Debug.Log("[探索区] Event_01 + Board_01~03 已生成（3 块棋盘）");
     }
 
     // ---------------- 棋盘 ----------------
@@ -76,17 +74,22 @@ public static class ExploreBuilder
     [MenuItem("工具/25小时/生成事件二（探索区 · 棋盘等设计稿）", false, 17)]
     public static void BuildEvent02()
     {
-        // 事件二先只搭探索区：三个入口留着，棋盘场景等别人设计好再填。
-        // 棋盘还没设计，所以先放一个「占位事件点」，按空格就算完成，保证事件二能通关。
+        // 事件二：四块棋盘（第 4~7 块）。第 6、7 块暂时复用现有图纸占位。
+        var boards = new[]
+        {
+            BuildBoard("Board_04", 8, 9, "board_04", "board_04"),
+            BuildBoard("Board_05", 11, 9, "board_05", "board_05"),
+            BuildBoard("Board_06", 7, 7, "board_06", "board_06"),
+            BuildBoard("Board_07", 9, 8, "board_07", "board_07"),
+        };
         BuildExplore("Event_02", "event_02",
-            new[] { "棋盘 A", "棋盘 B", "棋盘 C" },
-            new[] { "", "", "" },
-            new string[0],
-            true,
+            new[] { "棋盘 4", "棋盘 5", "棋盘 6", "棋盘 7" },
+            boards,
+            new[] { "board_04", "board_05", "board_06", "board_07" },
             true);
 
         SetupBuildSettings();
-        Debug.Log("[探索区] Event_02 已生成（三个入口等待棋盘设计稿；另放了一个占位事件点，按空格可通关）");
+        Debug.Log("[探索区] Event_02 已生成（4 块棋盘：Board_04~07）");
     }
 
     static void BuildExplore(string sceneName, string levelId, string[] titles, string[] boardScenes,
@@ -219,6 +222,8 @@ public static class ExploreBuilder
             new InventoryUI.BoardLink { itemId = "item_03", sceneName = "Board_03", label = "带着它走进棋盘 3…" },
             new InventoryUI.BoardLink { itemId = "item_04", sceneName = "Board_04", label = "带着它走进棋盘 4…" },
             new InventoryUI.BoardLink { itemId = "item_05", sceneName = "Board_05", label = "带着它走进棋盘 5…" },
+            new InventoryUI.BoardLink { itemId = "item_06", sceneName = "Board_06", label = "带着它走进棋盘 6…" },
+            new InventoryUI.BoardLink { itemId = "item_07", sceneName = "Board_07", label = "带着它走进棋盘 7…" },
         } : new InventoryUI.BoardLink[0];
 
         // 收尾：三块棋盘都打完就回第 0 层
@@ -291,7 +296,11 @@ public static class ExploreBuilder
 
     static void SetupBuildSettings()
     {
-        var order = new[] { "MainMenu", "Shelter_L0", "Event_01", "Board_01", "Board_02", "Board_03", "Board_04", "Board_05", "Event_02" };
+        var order = new[]
+        {
+            "MainMenu", "Shelter_L0", "Shelter_2F", "Event_01", "Event_02",
+            "Board_01", "Board_02", "Board_03", "Board_04", "Board_05", "Board_06", "Board_07"
+        };
         var list = new List<EditorBuildSettingsScene>();
         foreach (var name in order)
         {
