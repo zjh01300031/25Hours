@@ -49,6 +49,13 @@ public static class Area02Builder
             gate.boardScene = sp.scene;
             gate.triggerRadius = 1.8f;
 
+            // 棋盘 10 要先完成棋盘 8 和棋盘 9
+            if (sp.doll == 10)
+            {
+                gate.requiresEvents = new[] { "board_08", "board_09" };
+                gate.lockedHint = "棋盘 10 还锁着 —— 先完成棋盘 8 和棋盘 9。";
+            }
+
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
             sr.drawMode = SpriteDrawMode.Sliced;

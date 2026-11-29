@@ -39,6 +39,13 @@ public class BoardGate : MonoBehaviour
     [Tooltip("白盒阶段：背包里没有人偶时，也给一个「调试人偶」方便试玩。上线前关掉")]
     public bool allowDebugDoll = true;
 
+    [Header("解锁条件（留空 = 一开始就能进）")]
+    [Tooltip("要先完成的棋盘事件 id，例如 board_08 / board_09")]
+    public string[] requiresEvents = new string[0];
+
+    [Tooltip("还没解锁时点空格提示的话")]
+    public string lockedHint = "这块棋盘还锁着 —— 先把前面的棋盘走完。";
+
     const string DebugKey = "__debug_doll";
 
     [Header("触发")]
@@ -119,13 +126,29 @@ public class BoardGate : MonoBehaviour
         {
             bool near = dist <= triggerRadius;
             bool done = IsCleared();
-            SetPrompt(near ? (done ? "「" + gateTitle + "」已经通过了" : "空格  与「" + gateTitle + "」交互") : null);
+            bool unlocked = IsUnlocked();
+
+            string prompt = null;
+            if (near)
+            {
+                if (done) prompt = "「" + gateTitle + "」已经通过了";
+                else if (!unlocked) prompt = "查看  " + gateTitle + "（还锁着）";
+                else prompt = "空格  与「" + gateTitle + "」交互";
+            }
+            SetPrompt(prompt);
 
             if (near && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.E)))
             {
                 if (done)
                 {
                     if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast("这块棋盘已经通过了");
+                    return;
+                }
+
+                if (!unlocked)
+                {
+                    if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(lockedHint);
+                    Debug.Log("[棋盘入口] " + gateTitle + " 还锁着：" + lockedHint);
                     return;
                 }
 
@@ -297,6 +320,18 @@ public class BoardGate : MonoBehaviour
     }
 
     /// <summary>这件物品能不能投进这块棋盘：调试人偶永远可以，其它必须和 requiredItemId 完全一致。</summary>
+    /// <summary>前置棋盘是否都完成了</summary>
+    bool IsUnlocked()
+    {
+        if (requiresEvents == null || requiresEvents.Length == 0) return true;
+        var progress = GameProgress.Ensure();
+        for (int i = 0; i < requiresEvents.Length; i++)
+        {
+            if (!string.IsNullOrEmpty(requiresEvents[i]) && !progress.IsEventCleared(requiresEvents[i])) return false;
+        }
+        return true;
+    }
+
     bool IsCleared()
     {
         var id = ClearedEventId;
