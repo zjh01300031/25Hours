@@ -35,7 +35,7 @@ public static class ExploreBuilder
 
     // ---------------- 棋盘 ----------------
 
-    static string BuildBoard(string sceneName, int w, int h, string eventId, string layoutName)
+    public static string BuildBoard(string sceneName, int w, int h, string eventId, string layoutName, string returnScene = "Event_01")
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -54,7 +54,7 @@ public static class ExploreBuilder
         board.height = h;
         board.blockedCells = new string[0];
         board.SetEventId(eventId);
-        board.returnScene = "Event_01";
+        board.returnScene = returnScene;
         board.font = AssetDatabase.LoadAssetAtPath<Font>(FontPath);
         board.avatarSprite = AssetDatabase.LoadAssetAtPath<Sprite>(PlayerArt);
         board.layoutJson = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Resources/Board/" + layoutName + ".json");
@@ -79,8 +79,8 @@ public static class ExploreBuilder
         {
             BuildBoard("Board_04", 8, 9, "board_04", "board_04"),
             BuildBoard("Board_05", 11, 9, "board_05", "board_05"),
-            BuildBoard("Board_06", 7, 7, "board_06", "board_06"),
-            BuildBoard("Board_07", 9, 8, "board_07", "board_07"),
+            BuildBoard("Board_06", 11, 11, "board_06", "board_06"),
+            BuildBoard("Board_07", 10, 9, "board_07", "board_07"),
         };
         BuildExplore("Event_02", "event_02",
             new[] { "棋盘 4", "棋盘 5", "棋盘 6", "棋盘 7" },
