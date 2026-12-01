@@ -13620,7 +13620,7 @@ MonoBehaviour:
   toggleCells: 0
   clearThreshold: 1
   skills: []
-  returnScene: Event_01
+  returnScene: Event_02
   avatarSprite: {fileID: 21300000, guid: 66ea56d65f3d1f140998a480c23ee002, type: 3}
   moveRepeat: 0.14
   font: {fileID: 12800000, guid: 367ad0adafc1591488c121c9838778e3, type: 3}

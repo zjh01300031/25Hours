@@ -77,10 +77,10 @@ public static class ExploreBuilder
         // 事件二：四块棋盘（第 4~7 块）。第 6、7 块暂时复用现有图纸占位。
         var boards = new[]
         {
-            BuildBoard("Board_04", 8, 9, "board_04", "board_04"),
-            BuildBoard("Board_05", 11, 9, "board_05", "board_05"),
-            BuildBoard("Board_06", 11, 11, "board_06", "board_06"),
-            BuildBoard("Board_07", 10, 9, "board_07", "board_07"),
+            BuildBoard("Board_04", 8, 9, "board_04", "board_04", "Event_02"),
+            BuildBoard("Board_05", 11, 9, "board_05", "board_05", "Event_02"),
+            BuildBoard("Board_06", 11, 11, "board_06", "board_06", "Event_02"),
+            BuildBoard("Board_07", 10, 9, "board_07", "board_07", "Event_02"),
         };
         BuildExplore("Event_02", "event_02",
             new[] { "棋盘 4", "棋盘 5", "棋盘 6", "棋盘 7" },
