@@ -1437,6 +1437,10 @@ MonoBehaviour:
   frameColor: {r: 0.1, g: 0.11, b: 0.14, a: 1}
   mirrorColor: {r: 0.36, g: 0.26, b: 0.55, a: 1}
   mirrorLitColor: {r: 0.74, g: 0.58, b: 0.98, a: 1}
+  cellArts:
+  - x: 0
+    y: 5
+    sprite: {fileID: 21300000, guid: 2294dbe53e493034dabf0fff74db6f47, type: 3}
   textColor: {r: 0.92, g: 0.92, b: 0.9, a: 1}
   accentColor: {r: 1, g: 0.78, b: 0.45, a: 1}
   allowDebugClear: 1

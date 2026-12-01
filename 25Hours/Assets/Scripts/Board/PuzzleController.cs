@@ -61,6 +61,18 @@ public class PuzzleController : EventRoomBase
     public Color mirrorColor = new Color(0.36f, 0.26f, 0.55f);
     [Tooltip("镜像格点亮后的颜色")]
     public Color mirrorLitColor = new Color(0.74f, 0.58f, 0.98f);
+
+    /// <summary>把某一格换成一张图（美术素材占位用）。</summary>
+    [System.Serializable]
+    public class CellArt
+    {
+        public int x;
+        public int y;
+        public Sprite sprite;
+    }
+
+    [Header("把格子换成图片（留空 = 用纯色）")]
+    public CellArt[] cellArts = new CellArt[0];
     public Color textColor = new Color(0.92f, 0.92f, 0.90f);
     public Color accentColor = new Color(1f, 0.78f, 0.45f);
 
@@ -239,6 +251,14 @@ public class PuzzleController : EventRoomBase
                 var button = cell.gameObject.AddComponent<Button>();
                 button.targetGraphic = image;
                 button.onClick.AddListener(() => OnCellClicked(cx, cy));
+
+                var art = FindCellArt(cx, cy);
+                if (art != null)
+                {
+                    image.sprite = art;
+                    image.type = Image.Type.Simple;
+                    image.preserveAspect = false;   // 铺满整格
+                }
 
                 var label = RuntimeUI.Label(cell, "字", "", 30, TextAnchor.MiddleCenter,
                     new Color(0.85f, 0.87f, 0.9f, 0.55f), font,
@@ -619,6 +639,17 @@ public class PuzzleController : EventRoomBase
         if (hintText != null) hintText.text = text;
     }
 
+    Sprite FindCellArt(int x, int y)
+    {
+        if (cellArts == null) return null;
+        for (int i = 0; i < cellArts.Length; i++)
+        {
+            var a = cellArts[i];
+            if (a != null && a.sprite != null && a.x == x && a.y == y) return a.sprite;
+        }
+        return null;
+    }
+
     void Refresh()
     {
         for (int y = 0; y < height; y++)
@@ -635,7 +666,8 @@ public class PuzzleController : EventRoomBase
                 else
                 {
                     bool on = board.IsLit(x, y);
-                    if (board.IsMirror(x, y)) image.color = on ? mirrorLitColor : mirrorColor;
+                    if (FindCellArt(x, y) != null) image.color = on ? Color.white : new Color(0.55f, 0.55f, 0.6f, 1f);
+                    else if (board.IsMirror(x, y)) image.color = on ? mirrorLitColor : mirrorColor;
                     else image.color = on ? litColor : darkColor;
                     CellChanged?.Invoke(x, y, on);
                 }
