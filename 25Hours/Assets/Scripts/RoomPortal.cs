@@ -37,9 +37,15 @@ public class RoomPortal : MonoBehaviour
     [Tooltip("上面的提示要等这个事件通关后才出（留空 = 一直出）")]
     public string hintAfterEvent = "event_02";
 
+    [Header("解锁条件（全部通关才出现；没解锁时完全看不见、靠近也没任何提示）")]
+    public string[] requiresEvents = new string[0];
+
     bool busy;
     float armedAt;
     SpriteRenderer look;
+    CircleCollider2D body;
+    bool? lastUnlocked;
+    float nextLockCheck;
 
     void Start()
     {
@@ -59,6 +65,7 @@ public class RoomPortal : MonoBehaviour
         armedAt = Time.time + 0.6f;   // 刚进场别立刻又被弹回去
 
         MakeInteractive();
+        ApplyLock(IsUnlocked(), true);
 
         if (!string.IsNullOrEmpty(firstHint)) StartCoroutine(HintOnce());
     }
@@ -73,6 +80,7 @@ public class RoomPortal : MonoBehaviour
         col.isTrigger = true;
         col.radius = 1.8f;
         col.offset = new Vector2(0f, 0.6f);
+        body = col;
 
         var door = GetComponent<RoomDoor>();
         if (door == null) door = gameObject.AddComponent<RoomDoor>();
@@ -86,6 +94,49 @@ public class RoomPortal : MonoBehaviour
         door.fadeIn = fadeIn;
     }
 
+    /// <summary>前置事件都打完才算解锁；没填条件就永远解锁。</summary>
+    public bool IsUnlocked()
+    {
+        if (requiresEvents == null || requiresEvents.Length == 0) return true;
+        var progress = GameProgress.Ensure();
+        for (int i = 0; i < requiresEvents.Length; i++)
+        {
+            string id = requiresEvents[i];
+            if (string.IsNullOrEmpty(id)) continue;
+            if (!progress.IsEventCleared(id)) return false;
+        }
+        return true;
+    }
+
+    // 锁着的时候：看不见、也没有碰撞体（所以不会有提示条、也不会弹出任何字）
+    void ApplyLock(bool unlocked, bool force)
+    {
+        if (!force && lastUnlocked.HasValue && lastUnlocked.Value == unlocked) return;
+        lastUnlocked = unlocked;
+
+        if (look != null) look.enabled = unlocked;
+        if (body != null) body.enabled = unlocked;
+
+        if (unlocked)
+        {
+            // 刚解锁时淡入一下，别突然蹦出来
+            if (look != null) StartCoroutine(FadeIn());
+        }
+    }
+
+    System.Collections.IEnumerator FadeIn()
+    {
+        float t = 0f;
+        while (t < 0.6f && look != null)
+        {
+            t += Time.deltaTime;
+            var c = color;
+            c.a = Mathf.Clamp01(t / 0.6f) * color.a;
+            look.color = c;
+            yield return null;
+        }
+    }
+
     void OnDrawGizmos()
     {
         Gizmos.color = color;
@@ -96,6 +147,7 @@ public class RoomPortal : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(0.8f);
 
+        if (!IsUnlocked()) yield break;
         if (!string.IsNullOrEmpty(hintAfterEvent) && !GameProgress.Ensure().IsEventCleared(hintAfterEvent))
             yield break;
 
@@ -104,6 +156,14 @@ public class RoomPortal : MonoBehaviour
 
     void Update()
     {
+        if (Time.time >= nextLockCheck)
+        {
+            nextLockCheck = Time.time + 0.3f;
+            ApplyLock(IsUnlocked(), false);
+        }
+
+        if (lastUnlocked.HasValue && !lastUnlocked.Value) return;   // 锁着：不亮、不响应
+
         if (look != null)
         {
             var c = color;
