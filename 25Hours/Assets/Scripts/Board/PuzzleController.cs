@@ -57,6 +57,10 @@ public class PuzzleController : EventRoomBase
     public Color darkColor = new Color(0.16f, 0.18f, 0.22f);
     public Color blockedColor = new Color(0.07f, 0.08f, 0.10f);
     public Color frameColor = new Color(0.10f, 0.11f, 0.14f);
+    [Tooltip("镜像格的底色（没点亮）")]
+    public Color mirrorColor = new Color(0.36f, 0.26f, 0.55f);
+    [Tooltip("镜像格点亮后的颜色")]
+    public Color mirrorLitColor = new Color(0.74f, 0.58f, 0.98f);
     public Color textColor = new Color(0.92f, 0.92f, 0.90f);
     public Color accentColor = new Color(1f, 0.78f, 0.45f);
 
@@ -289,6 +293,11 @@ public class PuzzleController : EventRoomBase
         resetButton.onClick.AddListener(ResetPuzzle);
         RuntimeUI.Label(reset, "字", "重置 (R)", 26, TextAnchor.MiddleCenter, textColor, font,
             new Vector2(170f, 56f), Vector2.zero);
+
+        RuntimeUI.Label(canvas.transform, "图例",
+            "紫色格 = 镜像格：技能盖到它时，这块形状会以它为原点再翻一份",
+            22, TextAnchor.MiddleCenter, new Color(0.76f, 0.66f, 0.96f), font,
+            new Vector2(1400f, 30f), new Vector2(0f, -392f));
 
         hintText = RuntimeUI.Label(canvas.transform, "提示", "WASD 移动：换方向走 1 格 = 1 次行动，同向连走免费　·　1-6 选技能 · ←→↑↓ 翻转 · 空格 释放（不扣行动）· Z 撤销 · R 重置 · Esc 退出", 24,
             TextAnchor.MiddleCenter, new Color(0.7f, 0.72f, 0.75f), font,
@@ -626,7 +635,8 @@ public class PuzzleController : EventRoomBase
                 else
                 {
                     bool on = board.IsLit(x, y);
-                    image.color = on ? litColor : darkColor;
+                    if (board.IsMirror(x, y)) image.color = on ? mirrorLitColor : mirrorColor;
+                    else image.color = on ? litColor : darkColor;
                     CellChanged?.Invoke(x, y, on);
                 }
             }
@@ -785,7 +795,9 @@ public class PuzzleController : EventRoomBase
         else if (cost > 0)
             SetHint("换方向走 1 格 · 消耗 1 次行动");
         else
-            SetHint("同向连走 · 不消耗行动");
+            SetHint(board.IsMirror(next.x, next.y)
+            ? "这一格是镜像格：盖上去的形状会以它为原点再翻一份"
+            : "同向连走 · 不消耗行动");
     }
 
     void CastSelected()

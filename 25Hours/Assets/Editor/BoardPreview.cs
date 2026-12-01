@@ -46,12 +46,25 @@ public static class BoardPreview
         gr.sizeDelta = new Vector2(c.width * step, c.height * step);
         gr.anchoredPosition = new Vector2(0f, 60f);
 
+        // 镜像格：从同一份关卡 JSON 里读出来，编辑期就能看到紫色格
+        var mirrors = new System.Collections.Generic.HashSet<string>();
+        if (c.layoutJson != null)
+        {
+            var layout = PuzzleLayoutLoader.Load(c.layoutJson);
+            if (layout != null && layout.mirrorCells != null)
+            {
+                for (int i = 0; i < layout.mirrorCells.Length; i++) mirrors.Add(layout.mirrorCells[i]);
+            }
+        }
+
         for (int y = 0; y < c.height; y++)
         {
             for (int x = 0; x < c.width; x++)
             {
                 var pos = new Vector2((x - (c.width - 1) * 0.5f) * step, (y - (c.height - 1) * 0.5f) * step);
-                var cell = Panel(grid.transform, "格_" + x + "_" + y, new Vector2(c.cellSize, c.cellSize), pos, c.darkColor);
+                bool isMirror = mirrors.Contains(x + "," + y);
+                var cell = Panel(grid.transform, "格_" + x + "_" + y, new Vector2(c.cellSize, c.cellSize), pos,
+                    isMirror ? c.mirrorColor : c.darkColor);
                 Label(cell, "字", "", 30, font, new Color(0.85f, 0.87f, 0.9f, 0.55f), new Vector2(c.cellSize, c.cellSize), Vector2.zero);
             }
         }
@@ -77,6 +90,9 @@ public static class BoardPreview
 
         Panel(root, "重置", new Vector2(170f, 56f), new Vector2(820f, -350f), new Color(0.22f, 0.25f, 0.31f, 1f));
         Label(root, "重置字", "重置 (R)", 26, font, c.textColor, new Vector2(170f, 56f), new Vector2(820f, -350f));
+        Label(root, "图例", "紫色格 = 镜像格：技能盖到它时，这块形状会以它为原点再翻一份", 22, font,
+            new Color(0.76f, 0.66f, 0.96f), new Vector2(1400f, 30f), new Vector2(0f, -392f));
+
         Label(root, "提示", "WASD 移动：换方向走 1 格 = 1 次行动，同向连走免费　·　1-6 选技能 · ←→↑↓ 翻转 · 空格 释放 · Z 撤销 · Esc 退出", 24, font,
             new Color(0.7f, 0.72f, 0.75f), new Vector2(1400f, 40f), new Vector2(0f, -430f));
     }
