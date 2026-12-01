@@ -45,6 +45,27 @@ public static class CellArtTool
         Debug.Log("[格子图] 棋盘 1 的 (0," + (board.height - 1) + ") 已换成 " + ArtPath);
     }
 
+
+    [MenuItem("工具/25小时/把棋盘 1 的小人换成 cell_board01", false, 22)]
+    public static void AvatarToBoard01()
+    {
+        ConfigureImporter();
+        var scene = EditorSceneManager.OpenScene(BoardScene);
+        var board = Object.FindObjectOfType<PuzzleController>();
+        if (board == null) { Debug.LogError("[格子图] 没有 PuzzleController"); return; }
+
+        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtPath);
+        if (sprite == null) { Debug.LogError("[格子图] 没读到 Sprite：" + ArtPath); return; }
+
+        board.avatarSprite = sprite;
+        board.cellArts = new PuzzleController.CellArt[0];   // 立绘改用「会走的小人」
+        EditorUtility.SetDirty(board);
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        AssetDatabase.SaveAssets();
+        Debug.Log("[格子图] 棋盘 1 的小人已换成 " + ArtPath);
+    }
+
     static void ConfigureImporter()
     {
         var importer = AssetImporter.GetAtPath(ArtPath) as TextureImporter;

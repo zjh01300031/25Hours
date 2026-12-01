@@ -53,7 +53,7 @@ public class PuzzleController : EventRoomBase
 
     public float cellSize = 112f;
     public float gap = 10f;
-    public Color litColor = new Color(0.98f, 0.85f, 0.52f);
+    public Color litColor = new Color(0.92f, 0.26f, 0.24f);
     public Color darkColor = new Color(0.16f, 0.18f, 0.22f);
     public Color blockedColor = new Color(0.07f, 0.08f, 0.10f);
     public Color frameColor = new Color(0.10f, 0.11f, 0.14f);
@@ -272,7 +272,7 @@ public class PuzzleController : EventRoomBase
         // 小人
         cursor = new Vector2Int(width / 2, height / 2);
         var avatar = RuntimeUI.Panel(boardRoot.transform, "小人",
-            new Vector2(cellSize * 0.5f, cellSize * 0.72f), CellPosition(cursor.x, cursor.y), Color.white);
+            new Vector2(cellSize * 0.92f, cellSize * 0.92f), CellPosition(cursor.x, cursor.y), Color.white);
         avatarImage = avatar.GetComponent<Image>();
         var sprite = BoardSession.DollSprite != null ? BoardSession.DollSprite : avatarSprite;
         avatarImage.sprite = sprite != null ? sprite : Marker.White;
