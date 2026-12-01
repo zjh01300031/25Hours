@@ -64,7 +64,7 @@ public static class ExploreBuilder
             {
                 board.cellArts = new[]
                 {
-                    new PuzzleController.CellArt { x = 0, y = board.height - 1, sprite = art }
+                    new PuzzleController.CellArt { x = 2, y = 3, sprite = art }
                 };
             }
         }
