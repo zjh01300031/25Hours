@@ -46,6 +46,7 @@ public class GameProgress : MonoBehaviour
 
     readonly HashSet<string> fragments = new HashSet<string>();
     readonly HashSet<string> clearedEvents = new HashSet<string>();
+    readonly HashSet<string> flags = new HashSet<string>();   // 杂项标记，例如「和 NPC 说过话」
     readonly Dictionary<string, int> items = new Dictionary<string, int>();
     readonly Dictionary<string, string> itemNames = new Dictionary<string, string>();
 
@@ -162,6 +163,20 @@ public class GameProgress : MonoBehaviour
     // ------------------------------------------------------------------
     // 事件
     // ------------------------------------------------------------------
+
+    /// <summary>打一个标记（例如「和 NPC 谈过了」），只在本次运行/存档里有效。</summary>
+    public void SetFlag(string flagId)
+    {
+        if (string.IsNullOrEmpty(flagId)) return;
+        if (!flags.Add(flagId)) return;
+        Save();
+    }
+
+    /// <summary>有没有打过这个标记。</summary>
+    public bool HasFlag(string flagId)
+    {
+        return !string.IsNullOrEmpty(flagId) && flags.Contains(flagId);
+    }
 
     public bool IsEventCleared(string eventId)
     {

@@ -46,6 +46,9 @@ public class ChoiceNpc : InteractableBase
     [Tooltip("事件没通关时按交互键的提示")]
     public string lockedToast = "她还没打算和你说话。";
 
+    [Tooltip("和她说上话之后打一个标记（给门/通道当解锁条件用），留空 = 不打")]
+    public string setFlagOnTalk = "";
+
     public override void Interact(ShelterPlayer player)
     {
         if (!string.IsNullOrEmpty(requireEventId)
@@ -73,6 +76,13 @@ public class ChoiceNpc : InteractableBase
         return list;
     }
 
+    void MarkTalked()
+    {
+        if (string.IsNullOrEmpty(setFlagOnTalk)) return;
+        var progress = GameProgress.Ensure();
+        if (progress != null) progress.SetFlag(setFlagOnTalk);
+    }
+
     public void Say(string[] lines)
     {
         var use = (lines != null && lines.Length > 0) ? lines : talkLines;
@@ -84,6 +94,8 @@ public class ChoiceNpc : InteractableBase
 
         if (ShelterDialogue.Instance != null) ShelterDialogue.Instance.Show(speaker, use);
         else Debug.Log(speaker + "：" + string.Join(" / ", use));
+
+        MarkTalked();   // 说过话就记一笔，二层的通道靠这个解锁
 
         if (!string.IsNullOrEmpty(afterTalkHint)) StartCoroutine(HintAfterDialogue());
     }

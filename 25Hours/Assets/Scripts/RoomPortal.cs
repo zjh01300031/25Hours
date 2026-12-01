@@ -40,6 +40,9 @@ public class RoomPortal : MonoBehaviour
     [Header("解锁条件（全部通关才出现；没解锁时完全看不见、靠近也没任何提示）")]
     public string[] requiresEvents = new string[0];
 
+    [Tooltip("还要先打出这些标记（例如和 NPC 谈过话），留空 = 不需要")]
+    public string[] requiresFlags = new string[0];
+
     bool busy;
     float armedAt;
     SpriteRenderer look;
@@ -99,11 +102,23 @@ public class RoomPortal : MonoBehaviour
     {
         if (requiresEvents == null || requiresEvents.Length == 0) return true;
         var progress = GameProgress.Ensure();
+        if (progress == null) return false;
+
         for (int i = 0; i < requiresEvents.Length; i++)
         {
             string id = requiresEvents[i];
             if (string.IsNullOrEmpty(id)) continue;
             if (!progress.IsEventCleared(id)) return false;
+        }
+
+        if (requiresFlags != null)
+        {
+            for (int i = 0; i < requiresFlags.Length; i++)
+            {
+                string id = requiresFlags[i];
+                if (string.IsNullOrEmpty(id)) continue;
+                if (!progress.HasFlag(id)) return false;
+            }
         }
         return true;
     }
