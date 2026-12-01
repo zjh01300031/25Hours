@@ -659,15 +659,20 @@ public class PuzzleController : EventRoomBase
                 var image = cellImages[y * width + x];
                 if (image == null) continue;
 
-                if (board.IsBlocked(x, y))
+                if (FindCellArt(x, y) != null)
+                {
+                    // 换成图片的格子：完全按美术给的样子显示，不随点亮/变色
+                    image.color = Color.white;
+                    CellChanged?.Invoke(x, y, board.IsLit(x, y));
+                }
+                else if (board.IsBlocked(x, y))
                 {
                     image.color = blockedColor;
                 }
                 else
                 {
                     bool on = board.IsLit(x, y);
-                    if (FindCellArt(x, y) != null) image.color = on ? Color.white : new Color(0.55f, 0.55f, 0.6f, 1f);
-                    else if (board.IsMirror(x, y)) image.color = on ? mirrorLitColor : mirrorColor;
+                    if (board.IsMirror(x, y)) image.color = on ? mirrorLitColor : mirrorColor;
                     else image.color = on ? litColor : darkColor;
                     CellChanged?.Invoke(x, y, on);
                 }
@@ -759,7 +764,7 @@ public class PuzzleController : EventRoomBase
 
         var rt = image.rectTransform;
         Color baseColor = image.color;
-        Color flash = Color.Lerp(baseColor, Color.white, 0.65f);
+        Color flash = baseColor.a < 1f ? Color.Lerp(baseColor, Color.white, 0.65f) : baseColor;
         float t = 0f, dur = 0.18f;
 
         while (t < dur && image != null)
