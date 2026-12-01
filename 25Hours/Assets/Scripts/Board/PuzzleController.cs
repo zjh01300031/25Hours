@@ -272,7 +272,7 @@ public class PuzzleController : EventRoomBase
         // 小人
         cursor = new Vector2Int(width / 2, height / 2);
         var avatar = RuntimeUI.Panel(boardRoot.transform, "小人",
-            new Vector2(cellSize * 0.92f, cellSize * 0.92f), CellPosition(cursor.x, cursor.y), Color.white);
+            new Vector2(cellSize * 0.62f, cellSize * 0.62f), CellPosition(cursor.x, cursor.y), Color.white);
         avatarImage = avatar.GetComponent<Image>();
         var sprite = BoardSession.DollSprite != null ? BoardSession.DollSprite : avatarSprite;
         avatarImage.sprite = sprite != null ? sprite : Marker.White;
@@ -661,9 +661,10 @@ public class PuzzleController : EventRoomBase
 
                 if (FindCellArt(x, y) != null)
                 {
-                    // 换成图片的格子：完全按美术给的样子显示，不随点亮/变色
-                    image.color = Color.white;
-                    CellChanged?.Invoke(x, y, board.IsLit(x, y));
+                    // 换成图片的格子：没点亮＝原图；点亮＝变红
+                    bool artOn = board.IsLit(x, y);
+                    image.color = artOn ? litColor : Color.white;
+                    CellChanged?.Invoke(x, y, artOn);
                 }
                 else if (board.IsBlocked(x, y))
                 {

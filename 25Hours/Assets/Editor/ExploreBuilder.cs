@@ -56,11 +56,17 @@ public static class ExploreBuilder
         board.SetEventId(eventId);
         board.returnScene = returnScene;
 
-        // 棋盘 1 的小人换成美术给的那张图（有就用，没有就算了）
+        // 棋盘 1 的格子换成美术给的那张图（有就用，没有就算了）
         if (sceneName == "Board_01")
         {
             var art = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Board/cell_board01.jpg");
-            if (art != null) board.avatarSprite = art;
+            if (art != null)
+            {
+                board.cellArts = new[]
+                {
+                    new PuzzleController.CellArt { x = 0, y = board.height - 1, sprite = art }
+                };
+            }
         }
 
         board.font = AssetDatabase.LoadAssetAtPath<Font>(FontPath);
