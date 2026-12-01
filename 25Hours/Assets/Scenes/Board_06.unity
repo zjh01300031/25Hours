@@ -10864,7 +10864,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   eventId: board_06
   placeholderColor: {r: 1, g: 0.62, b: 0.28, a: 0.9}
-  layoutJson: {fileID: 4900000, guid: efb217cf209acc842811fff977805cd2, type: 3}
+  layoutJson: {fileID: 4900000, guid: 148d096e3c8fbd64c90b36a2b1b010b6, type: 3}
   width: 11
   height: 11
   blockedCells: []
