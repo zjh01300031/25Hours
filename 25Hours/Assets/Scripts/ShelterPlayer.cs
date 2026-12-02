@@ -205,10 +205,13 @@ public class ShelterPlayer : MonoBehaviour
         // 用「脚底薄盒子向下 BoxCast」判地面：楼梯是 58° 的斜坡，脚下中心点到坡面的垂直距离
         // 有 0.6 左右，原来只用一个半径 0.18 的圆检测，在斜坡上会一直判成「没落地」，
         // 表现就是站在楼梯上跳不起来、还慢慢往下滑。
+        // 斜坡上（长方形身体只有一角接触坡面）时，脚底中心到坡面有 0.3~0.4 的距离，
+        // 用「脚底薄盒子向下 0.14」会整段漏判 → 判成没落地 → 上不了楼梯。
+        // 改成「整个身体盒子往下 0.06」：只要贴身碰到坡面就能判到，平地也不会误判。
         var bounds = box.bounds;
         var feet = new Vector2(bounds.center.x, bounds.min.y + 0.02f);
-        var cast = Physics2D.BoxCast(feet, new Vector2(bounds.size.x * 0.92f, 0.04f), 0f,
-            Vector2.down, 0.14f, groundMask);
+        var cast = Physics2D.BoxCast(bounds.center, bounds.size * 0.98f, 0f,
+            Vector2.down, 0.06f, groundMask);
 
         bool touching = cast.collider != null
                         || Physics2D.OverlapCircle(checkPos, groundCheckRadius, groundMask) != null;

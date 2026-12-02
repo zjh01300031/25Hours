@@ -21,6 +21,13 @@ public class AppBoot : MonoBehaviour
         Time.fixedDeltaTime = 1f / 60f;
 
         logFps = Array.IndexOf(Environment.GetCommandLineArgs(), "-fps") >= 0;
+
+        // 白盒验收：-stairprobe 时挂一个爬楼梯探针，测完自动退出
+        if (StairProbe.Requested)
+        {
+            var probe = new GameObject("爬楼梯探针");
+            probe.AddComponent<StairProbe>();
+        }
     }
 
     void Update()

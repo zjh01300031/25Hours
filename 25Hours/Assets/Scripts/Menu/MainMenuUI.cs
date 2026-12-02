@@ -45,6 +45,8 @@ public class MainMenuUI : MonoBehaviour
 
     void Start()
     {
+        if (StairProbe.Requested) new GameObject("爬楼梯探针").AddComponent<StairProbe>();
+
         GameAudio.Load();
 
         if (sliderMusic != null)
