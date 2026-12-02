@@ -22,6 +22,12 @@ public class AppBoot : MonoBehaviour
 
         logFps = Array.IndexOf(Environment.GetCommandLineArgs(), "-fps") >= 0;
 
+        // 白盒验收：-shotprobe 时截一张游戏画面
+        if (ShotProbe.Requested)
+        {
+            new GameObject("截图探针").AddComponent<ShotProbe>();
+        }
+
         // 白盒验收：-stairprobe 时挂一个爬楼梯探针，测完自动退出
         if (StairProbe.Requested)
         {
