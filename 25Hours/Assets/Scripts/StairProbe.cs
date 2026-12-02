@@ -2,8 +2,11 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>白盒验收用：只在命令行带 -stairprobe 时运行。
-/// 把玩家放到楼梯下面，自动往右顶 6 秒，把位置打进日志，看能不能爬上楼梯。</summary>
+/// <summary>白盒验收用，命令行参数：
+/// -stairprobe      从 (-4.5,1.4) 往右顶 6 秒（测楼梯/平台/右墙）
+/// -wallprobe       从 (2.0,1.2) 往右顶 4 秒（只测右墙，不会上楼梯）
+/// -wallprobeleft   从 (-2.0,1.2) 往左顶 4 秒（测左墙）
+/// </summary>
 public class StairProbe : MonoBehaviour
 {
     ShelterPlayer player;
@@ -12,13 +15,25 @@ public class StairProbe : MonoBehaviour
     float nextLog;
     bool started;
 
+    Vector3 startPos = new Vector3(-4.5f, 1.4f, 0f);
+    float dirX = 1f;
+    float duration = 6f;
+
+    static bool HasArg(string key)
+    {
+        return Array.IndexOf(Environment.GetCommandLineArgs(), key) >= 0;
+    }
+
     public static bool Requested
     {
-        get { return Array.IndexOf(Environment.GetCommandLineArgs(), "-stairprobe") >= 0; }
+        get { return HasArg("-stairprobe") || HasArg("-wallprobe") || HasArg("-wallprobeleft"); }
     }
 
     void Start()
     {
+        if (HasArg("-wallprobe")) { startPos = new Vector3(2f, 1.2f, 0f); dirX = 1f; duration = 4f; }
+        else if (HasArg("-wallprobeleft")) { startPos = new Vector3(-2f, 1.2f, 0f); dirX = -1f; duration = 4f; }
+
         Debug.Log("[探针] 启动，当前场景 " + SceneManager.GetActiveScene().name);
         if (SceneManager.GetActiveScene().name != "Shelter_L0")
         {
@@ -36,12 +51,11 @@ public class StairProbe : MonoBehaviour
         body = player.GetComponent<Rigidbody2D>();
         player.InputEnabled = false;
 
-        var start = new Vector3(-4.5f, 1.4f, 0f);
-        player.transform.position = start;
-        if (body != null) body.position = start;
+        player.transform.position = startPos;
+        if (body != null) body.position = startPos;
 
         started = true;
-        Debug.Log("[探针] 开始，起点 " + start);
+        Debug.Log("[探针] 开始，起点 " + startPos + " 方向 " + dirX);
     }
 
     void FixedUpdate()
@@ -49,7 +63,7 @@ public class StairProbe : MonoBehaviour
         if (!started || player == null || body == null) return;
 
         t += Time.fixedDeltaTime;
-        body.velocity = new Vector2(3.2f, body.velocity.y);
+        body.velocity = new Vector2(3.2f * dirX, body.velocity.y);
 
         if (t >= nextLog)
         {
@@ -58,7 +72,7 @@ public class StairProbe : MonoBehaviour
                 t, player.transform.position.x, player.transform.position.y, body.velocity.y));
         }
 
-        if (t > 6f)
+        if (t > duration)
         {
             Debug.Log(string.Format("[探针] 结束 x={0:0.00} y={1:0.00}",
                 player.transform.position.x, player.transform.position.y));
