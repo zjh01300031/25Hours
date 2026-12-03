@@ -169,9 +169,26 @@ public class GameProgress : MonoBehaviour
     {
         if (string.IsNullOrEmpty(flagId)) return;
         PlayerPrefs.SetString("25h.flag." + flagId, "1");
+        // 记下我们写过哪些 flag，方便「新开一局」时一次性清掉
+        string all = PlayerPrefs.GetString("25h.flags.all", "");
+        if (!("|" + all + "|").Contains("|" + flagId + "|"))
+            PlayerPrefs.SetString("25h.flags.all", all.Length == 0 ? flagId : all + "|" + flagId);
         PlayerPrefs.Save();
         if (!flags.Add(flagId)) return;
         Save();
+    }
+
+    /// <summary>新开一局 / 清空存档时，把写进 PlayerPrefs 的 flag 全部删掉。</summary>
+    public static void ClearPersistedFlags()
+    {
+        string all = PlayerPrefs.GetString("25h.flags.all", "");
+        if (!string.IsNullOrEmpty(all))
+        {
+            foreach (var id in all.Split('|'))
+                if (!string.IsNullOrEmpty(id)) PlayerPrefs.DeleteKey("25h.flag." + id);
+        }
+        PlayerPrefs.DeleteKey("25h.flags.all");
+        PlayerPrefs.Save();
     }
 
     /// <summary>有没有打过这个标记。</summary>

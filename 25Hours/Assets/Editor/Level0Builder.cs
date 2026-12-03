@@ -463,7 +463,11 @@ public static class Level0Builder
     {
         var path = GameProgress.SavePath;
         if (File.Exists(path)) File.Delete(path);
-        Debug.Log("[25Hours] 已删除存档：" + path + "（下次运行物品会重新出现、门回到上锁状态）");
+        GameProgress.ClearPersistedFlags();
+        PlayerPrefs.DeleteKey("memory.page");
+        PlayerPrefs.DeleteKey("memory.done");
+        PlayerPrefs.Save();
+        Debug.Log("[25Hours] 已删除存档与重开标记：" + path + "（下次运行物品会重新出现、门回到上锁状态、NPC 回到第一段对话）");
     }
 
     [MenuItem("工具/25小时/修复丢失的精灵引用", false, 45)]

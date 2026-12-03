@@ -149,6 +149,7 @@ public class MainMenuUI : MonoBehaviour
         if (leaving) return;
         // 新游戏：先把存档删掉，免得继承上一次的进度
         if (File.Exists(GameProgress.SavePath)) File.Delete(GameProgress.SavePath);
+        GameProgress.ClearPersistedFlags();   // 新开一局：把上次写的标记也清掉
         StartCoroutine(FadeThenLoad());
     }
 
