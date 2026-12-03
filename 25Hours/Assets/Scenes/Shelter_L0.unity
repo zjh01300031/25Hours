@@ -498,11 +498,8 @@ GameObject:
   - component: {fileID: 154770188}
   - component: {fileID: 771200331}
   - component: {fileID: 154770187}
-  - component: {fileID: 771200331}
   - component: {fileID: 154770190}
-  - component: {fileID: 771200331}
   - component: {fileID: 154770191}
-  - component: {fileID: 771200331}
   m_Layer: 9
   m_Name: npc
   m_TagString: Untagged
@@ -1796,6 +1793,42 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1368646399}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &771200331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 154770186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c9a71e8d64b4f0aa1b58d27c4e96f13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  requireFlag: tut02_done
+  doneFlag: relic_flow_done
+  npcRoot: {fileID: 154770186}
+  npc: {fileID: 0}
+  spawnOffsetX: -1.15
+  spawnOffsetY: 0.1
+  speaker: "\u767D\u53D1\u5C11\u5973"
+  linesBefore:
+  - "\u4E3B\u89D2|\u63A5\u4E0B\u6765\u6211\u8BE5\u600E\u4E48\u505A"
+  - "\u767D\u53D1\u5C11\u5973|\u53BB\u89E3\u6551\u6211\u7684\uFF08\u4EC6\u4EBA\uFF09\u4EEC\u628A"
+  itemIds:
+  - item_relic_1
+  - item_relic_2
+  - item_relic_3
+  itemNames:
+  - "\u7D27\u5F20\u7684\u4EBA\u5076"
+  - "\u5938\u5F20\u7684\u4EBA\u5076"
+  - "\u4E0D\u5C51\u7684\u4EBA\u5076"
+  itemTexts:
+  - "\u522B\u76EF\u7740\u6211\u770B"
+  - "\u518D\u591A\u7ED9\u6211\u4E00\u4E9B\uFF0C\u6211\u8981\u66F4\u591A"
+  - "\u8FD9\u4E9B\u90FD\u662F\u6211\u7684\uFF0C\u4F60\u4EEC\u4E00\u70B9\u4E5F\u522B\u60F3"
+  hideToast: "\u5E2E\u6211\u628A\u5269\u4E0B\u7684\u4EBA\u5076\u627E\u56DE\u6765\u5427"
+  hideNpcWhenDone: 1
 --- !u!1 &802012502
 GameObject:
   m_ObjectHideFlags: 0
@@ -4317,43 +4350,3 @@ SceneRoots:
   - {fileID: 273355032}
   - {fileID: 1315832989}
   - {fileID: 5514002}
---- !u!114 &771200331
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 154770186}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3c9a71e8d64b4f0aa1b58d27c4e96f13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  requireFlag: tut02_done
-  doneFlag: relic_flow_done
-  npcRoot: {fileID: 154770186}
-  npc: {fileID: 0}
-  spawnOffsetX: -1.15
-  spawnOffsetY: 0.1
-  speaker: "\u767D\u53D1\u5C11\u5973"
-  linesBefore:
-  - "\u65C1\u767D|\u697C\u68AF\u4E0B\u9762\u7684\u706F\u8FD8\u4EAE\u7740\uFF0C\u5979\u4E00\u76F4\u7AD9\u5728\u90A3\u513F\u3002"
-  - "\u6211|\u2026\u2026\u6211\u56DE\u6765\u4E86\u3002"
-  - "\u767D\u53D1\u5C11\u5973|\u4F60\u56DE\u6765\u4E86\u3002"
-  - "\u6211|\u8FD9\u4E9B\u4E1C\u897F\uFF0C\u662F\u7559\u7ED9\u6211\u7684\u5417\uFF1F"
-  - "\u767D\u53D1\u5C11\u5973|\u62FF\u7740\u5427\u3002\u6253\u5F00\u80CC\u5305\u770B\u770B\u2014\u2014\u5B83\u4EEC\u5404\u81EA\u8BB0\u5F97\u4E00\u70B9\u4E8B\u60C5\u3002"
-  - "\u65C1\u767D|\u5979\u628A\u4E09\u6837\u4E1C\u897F\u653E\u8FDB\u4F60\u7684\u624B\u91CC\uFF0C\u6307\u5C16\u5F88\u51C9\u3002"
-  itemIds:
-  - item_relic_1
-  - item_relic_2
-  - item_relic_3
-  itemNames:
-  - "\u65E7\u94A5\u5319"
-  - "\u73BB\u7483\u7247"
-  - "\u6B8B\u7F3A\u7684\u7EB8"
-  itemTexts:
-  - "\u4E00\u628A\u65E9\u5C31\u4E0D\u914D\u9501\u7684\u94A5\u5319\uFF0C\u9F7F\u5F88\u6D45\u3002"
-  - "\u8FB9\u7F18\u78E8\u5F97\u5F88\u5706\u7684\u73BB\u7483\u7247\uFF0C\u5BF9\u7740\u5149\u4F1A\u6709\u4E00\u9053\u767D\u3002"
-  - "\u7EB8\u53EA\u5269\u534A\u5F20\uFF0C\u4E0A\u9762\u7684\u5B57\u8FF9\u88AB\u6C34\u6CE1\u5F00\u4E86\u3002"
-  hideToast: "\u2026\u2026\u5979\u8D70\u4E86\u3002"
-  hideNpcWhenDone: 1

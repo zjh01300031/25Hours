@@ -60,6 +60,8 @@ public class RelicReturnFlow : MonoBehaviour
         if (npc == null) npc = GetComponent<ChoiceNpc>();
 
         var progress = GameProgress.Ensure();
+        Debug.Log("[RelicFlow] 启动检查：requireFlag(" + requireFlag + ")=" + progress.HasFlag(requireFlag)
+                  + " doneFlag(" + doneFlag + ")=" + progress.HasFlag(doneFlag));
         if (!progress.HasFlag(requireFlag)) return;
         if (progress.HasFlag(doneFlag)) return;
 
