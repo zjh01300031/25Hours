@@ -45,7 +45,7 @@ public class DebugOverlay : MonoBehaviour
         string rbInfo = rb == null ? "无刚体"
             : string.Format("body={0} sim={1} sleep={2}", rb.bodyType, rb.simulated, rb.IsSleeping());
         label.text = string.Format(
-            "x {0:0.00}  y {1:0.00}  vx {2:0.00}  vy {3:0.00}\n踩地 {4}   输入 {5}   总锁 {6}\n摇杆轴 {7:0.00}   时间 {8:0.00}   脚本 {9}\n{10}   盒 {11}",
+            "x {0:0.00}  y {1:0.00}  vx {2:0.00}  vy {3:0.00}\n踩地 {4}   输入 {5}   总锁 {6}\n摇杆轴 {7:0.00}   时间 {8:0.00}   脚本 {9}\n{10}   盒 {11}\nU帧 {12}  F帧 {13}  F里的horizontal {14:0.00}  写入后vx {15:0.00}",
             p.x, p.y, v.x, v.y,
             player.IsGrounded ? "是" : "否",
             player.InputEnabled ? "开" : "关",
@@ -54,6 +54,7 @@ public class DebugOverlay : MonoBehaviour
             Time.timeScale,
             player.enabled ? "开" : "关",
             rbInfo,
-            box != null ? box.size.ToString() : "-");
+            box != null ? box.size.ToString() : "-",
+            player.dbgUpdateTicks, player.dbgFixedTicks, player.dbgLastHorizontal, player.dbgLastVelX);
     }
 }

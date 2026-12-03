@@ -68,6 +68,12 @@ public class ShelterPlayer : MonoBehaviour
     float nextStepTime;
     float airLock;
 
+
+    // ---- 调试 ----
+    [System.NonSerialized] public int dbgUpdateTicks;
+    [System.NonSerialized] public int dbgFixedTicks;
+    [System.NonSerialized] public float dbgLastHorizontal;
+    [System.NonSerialized] public float dbgLastVelX;
     float facing = 1f;
     Vector3 spriteBasePos;
     float walkTime;
@@ -147,6 +153,7 @@ public class ShelterPlayer : MonoBehaviour
 
     void Update()
     {
+        dbgUpdateTicks++;
         if (InputGate.Blocked) { if (rb != null) rb.velocity = new Vector2(0f, rb.velocity.y); return; }
         if (transform.position.y < -30f)
         {
@@ -206,6 +213,8 @@ public class ShelterPlayer : MonoBehaviour
 
     void FixedUpdate()
     {
+        dbgFixedTicks++;
+        dbgLastHorizontal = horizontal;
         if (Mathf.Abs(horizontal) > 0.01f && rb.IsSleeping()) rb.WakeUp();
         if (airLock > 0f) airLock -= Time.fixedDeltaTime;
 
@@ -248,6 +257,7 @@ public class ShelterPlayer : MonoBehaviour
         {
             rb.gravityScale = gravityScale;
             rb.velocity = new Vector2(horizontal * moveSpeed, rb.velocity.y);
+            dbgLastVelX = rb.velocity.x;
         }
 
         if (grounded) coyote = coyoteTime;
