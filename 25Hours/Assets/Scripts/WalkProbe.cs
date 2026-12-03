@@ -16,6 +16,7 @@ public class WalkProbe : MonoBehaviour
     }
 
     string scene = "Shelter_2F";
+    float atX = float.NaN, atY = float.NaN;
 
     // 不依赖场景里有没有 AppBoot：只要命令行带 -walkprobe，任何场景启动都会挂上
     static bool booted;
@@ -32,7 +33,11 @@ public class WalkProbe : MonoBehaviour
     {
         var args = Environment.GetCommandLineArgs();
         for (int i = 0; i < args.Length - 1; i++)
+        {
             if (args[i] == "-scene") scene = args[i + 1];
+            if (args[i] == "-atx") float.TryParse(args[i + 1], out atX);
+            if (args[i] == "-aty") float.TryParse(args[i + 1], out atY);
+        }
 
         DontDestroyOnLoad(gameObject);
         StartCoroutine(Run());
@@ -57,11 +62,33 @@ public class WalkProbe : MonoBehaviour
             yield break;
         }
 
+        if (!float.IsNaN(atX) && !float.IsNaN(atY))
+        {
+            player.Teleport(new Vector3(atX, atY, 0f));
+            yield return new WaitForSeconds(0.6f);
+        }
+
         Debug.Log("[走查] 场景=" + scene + " 起点=" + player.transform.position);
-        player.AutoMove = 1f;
+
+        // 先往右 3 秒，再往左 3 秒，两边都试
+        StartCoroutine(Walk(1f, 3f));
+        yield return new WaitForSeconds(3.2f);
+        StartCoroutine(Walk(-1f, 3f));
+        yield return new WaitForSeconds(3.2f);
+
+        Debug.Log("[走查] 结束 终点=" + player.transform.position);
+        Quit();
+        yield break;
+    }
+
+    IEnumerator Walk(float dir, float seconds)
+    {
+        var player = FindObjectOfType<ShelterPlayer>();
+        if (player == null) yield break;
+        player.AutoMove = dir;
 
         float t = 0f;
-        while (t < 6f)
+        while (t < seconds)
         {
             var p = player.transform.position;
             var v = player.Velocity;
@@ -89,8 +116,7 @@ public class WalkProbe : MonoBehaviour
             t += 0.5f;
         }
 
-        Debug.Log("[走查] 结束 终点=" + player.transform.position);
-        Quit();
+        player.AutoMove = 0f;
     }
 
     void Quit()

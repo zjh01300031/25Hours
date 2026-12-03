@@ -43,6 +43,10 @@ public class AppBoot : MonoBehaviour
 
         AttachPlayerAnim();
 
+        // F1 调试面板：坐标 / 速度 / 踩地 / 输入状态
+        if (FindObjectOfType<DebugOverlay>() == null)
+            new GameObject("调试面板").AddComponent<DebugOverlay>();
+
         // 白盒验收：-shotprobe 时截一张游戏画面
         if (ShotProbe.Requested)
         {
