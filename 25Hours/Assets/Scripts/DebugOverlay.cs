@@ -41,14 +41,19 @@ public class DebugOverlay : MonoBehaviour
         var p = player.transform.position;
         var v = player.Velocity;
         var box = player.GetComponent<BoxCollider2D>();
+        var rb = player.GetComponent<Rigidbody2D>();
+        string rbInfo = rb == null ? "无刚体"
+            : string.Format("body={0} sim={1} sleep={2}", rb.bodyType, rb.simulated, rb.IsSleeping());
         label.text = string.Format(
-            "x {0:0.00}  y {1:0.00}  vx {2:0.00}  vy {3:0.00}\n踩地 {4}   输入 {5}   总锁 {6}\n摇杆轴 {7:0.00}   手动 {8:0.00}\n碰撞盒 {9}",
+            "x {0:0.00}  y {1:0.00}  vx {2:0.00}  vy {3:0.00}\n踩地 {4}   输入 {5}   总锁 {6}\n摇杆轴 {7:0.00}   时间 {8:0.00}   脚本 {9}\n{10}   盒 {11}",
             p.x, p.y, v.x, v.y,
             player.IsGrounded ? "是" : "否",
             player.InputEnabled ? "开" : "关",
             InputGate.Blocked ? "开" : "关",
             Input.GetAxisRaw("Horizontal"),
-            player.AutoMove,
+            Time.timeScale,
+            player.enabled ? "开" : "关",
+            rbInfo,
             box != null ? box.size.ToString() : "-");
     }
 }

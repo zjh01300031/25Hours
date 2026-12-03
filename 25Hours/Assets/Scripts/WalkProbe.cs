@@ -68,6 +68,10 @@ public class WalkProbe : MonoBehaviour
             yield return new WaitForSeconds(0.6f);
         }
 
+        // 先干站 3 秒，让刚体有机会休眠，用来复现「站久了就动不了」
+        yield return new WaitForSeconds(3f);
+        var rb = player.GetComponent<Rigidbody2D>();
+        Debug.Log("[走查] 站着不动 3 秒后 sleeping=" + (rb != null ? rb.IsSleeping().ToString() : "-"));
         Debug.Log("[走查] 场景=" + scene + " 起点=" + player.transform.position);
 
         // 先往右 3 秒，再往左 3 秒，两边都试
