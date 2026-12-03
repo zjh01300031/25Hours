@@ -929,7 +929,7 @@ public class PuzzleController : EventRoomBase
         for (int i = 0; !guidedMode && i < skills.Length && i < skillButtons.Count; i++)
         {
             bool usable = skills[i].charges > 0;
-            skillChargeTexts[i].text = "*" + skills[i].charges;
+            skillChargeTexts[i].text = "×" + skills[i].charges;
             skillChargeTexts[i].color = usable ? accentColor : new Color(0.5f, 0.5f, 0.5f);
 
             var image = skillButtons[i].GetComponent<Image>();
