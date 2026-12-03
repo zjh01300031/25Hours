@@ -607,8 +607,9 @@ public class PuzzleController : EventRoomBase
     /// <summary>技能卡右下角的「× N」：大号加粗 + 深色描边，深色卡面上也看得清。</summary>
     Text MakeChargeLabel(RectTransform slot)
     {
-        var label = RuntimeUI.Label(slot, "次", "", 38, TextAnchor.MiddleCenter, accentColor, font,
-            new Vector2(220f, 46f), new Vector2(0f, -20f));
+        // 放到技能卡右边外面，不压住示意图
+        var label = RuntimeUI.Label(slot, "次", "", 38, TextAnchor.MiddleLeft, accentColor, font,
+            new Vector2(150f, 46f), new Vector2(123f, 0f));
         label.fontStyle = FontStyle.Bold;
         label.horizontalOverflow = HorizontalWrapMode.Overflow;
         label.verticalOverflow = VerticalWrapMode.Overflow;
@@ -928,7 +929,7 @@ public class PuzzleController : EventRoomBase
         for (int i = 0; !guidedMode && i < skills.Length && i < skillButtons.Count; i++)
         {
             bool usable = skills[i].charges > 0;
-            skillChargeTexts[i].text = "× " + skills[i].charges;
+            skillChargeTexts[i].text = "*" + skills[i].charges;
             skillChargeTexts[i].color = usable ? accentColor : new Color(0.5f, 0.5f, 0.5f);
 
             var image = skillButtons[i].GetComponent<Image>();
