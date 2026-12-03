@@ -159,6 +159,12 @@ public class MemoryIntro : MonoBehaviour
 
         index = Mathf.Clamp(from, 0, pages.Length - 1);
         reading = true;
+        // 以前在场景里把这些对象关过，这里强制打开，避免「黑屏没字」
+        if (background != null && !background.gameObject.activeSelf) background.gameObject.SetActive(true);
+        if (titleText != null && !titleText.gameObject.activeSelf) titleText.gameObject.SetActive(true);
+        if (bodyText != null && !bodyText.gameObject.activeSelf) bodyText.gameObject.SetActive(true);
+        if (pageText != null && !pageText.gameObject.activeSelf) pageText.gameObject.SetActive(true);
+        if (hintText != null && !hintText.gameObject.activeSelf) hintText.gameObject.SetActive(true);
         if (menuRoot != null) menuRoot.SetActive(false);
         if (background != null) background.enabled = true;
         ShowPage();
