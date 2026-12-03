@@ -15,6 +15,18 @@ public class PlayerAnim : MonoBehaviour
     Rigidbody2D body;
     int index;
     float timer;
+    Sprite originalSprite;
+    Vector3 originalScale;
+
+    void Awake()
+    {
+        if (target == null) target = GetComponent<SpriteRenderer>();
+        if (target != null)
+        {
+            originalSprite = target.sprite;
+            originalScale = target.transform.localScale;
+        }
+    }
 
     void Start()
     {
@@ -23,7 +35,7 @@ public class PlayerAnim : MonoBehaviour
 
         if (frames == null || frames.Length == 0)
         {
-            var all = Resources.LoadAll<Sprite>("Player");
+            var all = Resources.LoadAll<Sprite>("PlayerWalk");
             if (all != null && all.Length > 0)
             {
                 System.Array.Sort(all, (a, b) => string.CompareOrdinal(a.name, b.name));
@@ -31,8 +43,19 @@ public class PlayerAnim : MonoBehaviour
             }
         }
 
-        if (target != null && (frames != null && frames.Length > 0))
-            target.sprite = frames[0];
+        if (target == null || frames == null || frames.Length == 0) return;
+
+        // 新图的分辨率和原来那张不一样（PPU 不同），按世界高度把缩放补回去，
+        // 否则会变成「一张脸铺满屏幕」。
+        float wantH = originalSprite != null ? originalSprite.bounds.size.y * Mathf.Abs(originalScale.y) : 0f;
+        float haveH = frames[0].bounds.size.y * Mathf.Abs(originalScale.y);
+        if (wantH > 0.01f && haveH > 0.01f)
+        {
+            float k = wantH / haveH;
+            target.transform.localScale = new Vector3(originalScale.x * k, originalScale.y * k, originalScale.z);
+        }
+
+        target.sprite = frames[0];
     }
 
     void Update()
