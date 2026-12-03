@@ -124,6 +124,14 @@ public class RelicReturnFlow : MonoBehaviour
 
     void Update()
     {
+        // 调试：F9 直接播这段演出（不用先打教学二）
+        if (!running && Input.GetKeyDown(KeyCode.F9))
+        {
+            Debug.Log("[RelicFlow] F9 手动触发");
+            StartCoroutine(Run());
+            return;
+        }
+
         if (!reviewing || InventoryUI.Instance == null || !InventoryUI.Instance.ReviewActive) return;
         // 正在说物品的话时，空格交给对话框
         if (ShelterDialogue.IsOpen) return;
