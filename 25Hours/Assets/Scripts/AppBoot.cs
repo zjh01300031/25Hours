@@ -43,6 +43,8 @@ public class AppBoot : MonoBehaviour
 
         AttachPlayerAnim();
 
+        SanitizeGhostColliders();
+
         // F1 调试面板：坐标 / 速度 / 踩地 / 输入状态
         if (FindObjectOfType<DebugOverlay>() == null)
             new GameObject("调试面板").AddComponent<DebugOverlay>();
@@ -62,6 +64,28 @@ public class AppBoot : MonoBehaviour
             var probe = new GameObject("爬楼梯探针");
             probe.AddComponent<StairProbe>();
         }
+    }
+
+    /// <summary>
+    /// 兜底：场景里可能有早期白盒留下、没有渲染的「隐形墙」（墙2 / 中缝）。
+    /// 这些不该存在，一进来就关掉，避免编辑器里没重载场景时还被它们挡住。
+    /// </summary>
+    static void SanitizeGhostColliders()
+    {
+        var all = UnityEngine.Object.FindObjectsOfType<Collider2D>(true);
+        int killed = 0;
+        foreach (var c in all)
+        {
+            if (c == null) continue;
+            var n = c.gameObject.name;
+            if (n == "\u58992" || n == "\u4e2d\u7f1d")
+            {
+                c.enabled = false;
+                killed++;
+                Debug.Log("[清障] 关掉隐形碰撞：" + n);
+            }
+        }
+        if (killed > 0) Debug.Log("[清障] 一共关掉 " + killed + " 个隐形碰撞");
     }
 
     static void AttachPlayerAnim()
