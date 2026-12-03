@@ -5,6 +5,7 @@ using UnityEngine;
 /// AppBoot 在启动时自动挂到玩家的「图」上，不需要手动摆预制体。
 /// </summary>
 [DisallowMultipleComponent]
+[ExecuteAlways]
 public class PlayerAnim : MonoBehaviour
 {
     public SpriteRenderer target;
@@ -26,6 +27,46 @@ public class PlayerAnim : MonoBehaviour
             originalSprite = target.sprite;
             originalScale = target.transform.localScale;
         }
+    }
+
+    void OnEnable()
+    {
+        if (!Application.isPlaying) ApplyEditModeLook();
+    }
+
+    /// <summary>编辑器里也让 Scene 视图显示「游戏里那个样子」（第一帧 + 正确大小）。</summary>
+    void ApplyEditModeLook()
+    {
+        if (target == null) target = GetComponent<SpriteRenderer>();
+        if (target == null) return;
+        if (frames == null || frames.Length == 0)
+        {
+            var all = Resources.LoadAll<Sprite>("PlayerWalk");
+            if (all != null && all.Length > 0)
+            {
+                System.Array.Sort(all, (a, b) => string.CompareOrdinal(a.name, b.name));
+                frames = all;
+            }
+        }
+        if (frames == null || frames.Length == 0) return;
+
+        if (originalSprite == null)
+        {
+            originalSprite = target.sprite;
+            originalScale = target.transform.localScale;
+        }
+
+        float wantH = originalSprite != null ? originalSprite.bounds.size.y * Mathf.Abs(originalScale.y) : 1.45f;
+        float haveH = frames[0].bounds.size.y * Mathf.Abs(originalScale.y);
+        if (wantH > 0.01f && haveH > 0.01f)
+        {
+            float k = wantH / haveH;
+            var want = new Vector3(originalScale.x * k, originalScale.y * k, originalScale.z);
+            if ((target.transform.localScale - want).sqrMagnitude > 1e-8f)
+                target.transform.localScale = want;
+        }
+
+        if (target.sprite != frames[0]) target.sprite = frames[0];
     }
 
     void Start()

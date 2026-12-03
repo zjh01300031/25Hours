@@ -52,7 +52,16 @@ public class RoomPortal : MonoBehaviour
 
     void Start()
     {
-        if (GetComponent<SpriteRenderer>() == null)
+        // 如果场景里已经摆好了门片（工具/25小时/一次做完 会烘焙进去），就直接用它
+        var sr0 = GetComponent<SpriteRenderer>();
+        if (sr0 != null && sr0.sprite != null)
+        {
+            sr0.drawMode = SpriteDrawMode.Sliced;
+            sr0.size = size;
+            sr0.color = color;
+            if (sr0.sortingOrder < 20) sr0.sortingOrder = 20;
+        }
+        else if (GetComponent<SpriteRenderer>() == null)
         {
             var sr = gameObject.AddComponent<SpriteRenderer>();
             // 用 Unity 自带的那块九宫格图，Sliced 才能按 size 拉成一根门
