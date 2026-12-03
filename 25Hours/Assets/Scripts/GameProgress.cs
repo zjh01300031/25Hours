@@ -187,6 +187,14 @@ public class GameProgress : MonoBehaviour
             foreach (var id in all.Split('|'))
                 if (!string.IsNullOrEmpty(id)) PlayerPrefs.DeleteKey("25h.flag." + id);
         }
+        // 兼容早期没有记清单时写下的那几个 key
+        string[] legacy =
+        {
+            "tut01_done", "tut02_done", "relic_flow_done", "npc_reward_given",
+            "npc_talked_2f", "tut_all_done", "offering_event_01",
+        };
+        foreach (var id in legacy) PlayerPrefs.DeleteKey("25h.flag." + id);
+
         PlayerPrefs.DeleteKey("25h.flags.all");
         PlayerPrefs.Save();
     }
