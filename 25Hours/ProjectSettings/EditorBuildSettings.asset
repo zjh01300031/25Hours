@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: fa06bc254dcca3a4facce049b5b56c2d
   - enabled: 1
+    path: Assets/Scenes/Memory_Intro.unity
+    guid: 4026cefaf80e3e44a8c4b0fc488c1554
+  - enabled: 1
     path: Assets/Scenes/Shelter_L0.unity
     guid: cb20f5000f7cce34193f8f4c31e7c440
   - enabled: 1
@@ -50,4 +53,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Board_10.unity
     guid: 76e61a383ac3eef4fb363c0efda9d25b
+  - enabled: 1
+    path: Assets/Scenes/Board_Tutorial_01.unity
+    guid: 8ababd838b8dcba4ca43e54e16eb3afd
+  - enabled: 1
+    path: Assets/Scenes/Board_Tutorial_02.unity
+    guid: 55aecee2db3517c4ab45db1aa438b2f4
   m_configObjects: {}

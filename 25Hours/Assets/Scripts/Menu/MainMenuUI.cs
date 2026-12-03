@@ -11,6 +11,19 @@ using UnityEngine.UI;
 /// </summary>
 public class MainMenuUI : MonoBehaviour
 {
+    [Tooltip("点「开始游戏」进哪一场；留空就进第 0 层")]
+    public string startScene = "Memory_Intro";
+
+    string TargetScene
+    {
+        get
+        {
+            if (!string.IsNullOrEmpty(startScene) && Application.CanStreamedLevelBeLoaded(startScene))
+                return startScene;
+            return SceneNames.ShelterL0;
+        }
+    }
+
     [Header("面板")]
     public GameObject mainPanel;
     public GameObject settingsPanel;
@@ -144,7 +157,7 @@ public class MainMenuUI : MonoBehaviour
         leaving = true;
         SetButtonsInteractable(false);
 
-        SceneFade.FadeTo(SceneNames.ShelterL0, fadeDuration, holdBlack, 0.75f);
+        SceneFade.FadeTo(TargetScene, fadeDuration, holdBlack, 0.75f);
         yield break;
     }
 
