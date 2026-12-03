@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -106,15 +107,50 @@ public class PuzzleController : EventRoomBase
     readonly List<Text> skillTexts = new List<Text>();
     readonly List<Text> skillChargeTexts = new List<Text>();
 
+    // 编辑器预览里摆的尺寸/位置（运行时照着用，做到「Scene 改了就生效」）
+    Vector2 adoptBoardPos = new Vector2(-9999f, -9999f);
+    float adoptCell = 0f;
+    float adoptGap = 0f;
+
     Text coverageText;
     Text hintText;
+    Text legendText;
     Text winText;
     int[] initialCharges;
     string[] pendingLit;
     int selectedSkill = -1;
     bool finished;
 
-    int startX = -1, startY = -1;   // 设计稿给的起始格；<0 表示用默认
+    [Header("教学模式（由 BoardTutorial 控制，别手改）")]
+    public bool guidedMode = false;
+    KeyCode filterKey = KeyCode.None;
+
+    /// 教学关：只认这个键；传 KeyCode.None 解除
+    public void SetInputFilter(KeyCode key)
+    {
+        guidedMode = key != KeyCode.None;
+        filterKey = key;
+    }
+
+    /// 一键通关（教学关用）
+    public void ForceComplete()
+    {
+        if (finished) return;
+        for (int y = 0; y < board.Height; y++)
+            for (int x = 0; x < board.Width; x++)
+                board.SetLit(x, y, true);
+        Refresh();
+        finished = true;
+        StartCoroutine(WinRoutine());
+    }
+
+    bool Allowed(KeyCode k)
+    {
+        return !guidedMode || filterKey == KeyCode.None || filterKey == k;
+    }
+
+    public int startX = -1;          // 设计稿给的起始格；<0 表示用默认
+    public int startY = -1;
     int moveLimit;
     string[] mirrorCells;                  // 设计稿给的放技能次数上限；0 = 不限
     int movesUsed;
@@ -131,6 +167,8 @@ public class PuzzleController : EventRoomBase
     public bool allowDebugClear = true;
 
     Image avatarImage;
+    RectTransform boardRoot;
+    RectTransform background;
     Vector2Int cursor;
     float nextMove;
 
@@ -146,7 +184,6 @@ public class PuzzleController : EventRoomBase
     protected override void Start()
     {
         base.Start();
-        RemoveEditorPreview();
         BuildBoard();
         BuildUI();
         if (selectedSkill < 0 && skills.Length > 0) selectedSkill = 0;
@@ -167,6 +204,7 @@ public class PuzzleController : EventRoomBase
     void BuildBoard()
     {
         ApplyLayoutIfAny();
+        AdoptEditorLayout();
         FitCellsToScreen();
 
         if (skills == null || skills.Length == 0)
@@ -203,22 +241,192 @@ public class PuzzleController : EventRoomBase
 
     // ---------------- 界面 ----------------
 
+    /// <summary>把编辑器预览画布里摆好的位置/格子尺寸读进来，运行时照此摆放。</summary>
+    void AdoptEditorLayout()
+    {
+        var marker = FindObjectOfType<BoardPreviewMarker>(true);
+        if (marker == null) return;
+
+        var root = marker.transform;
+        Transform boardRoot = root.Find("棋盘");
+        if (boardRoot == null) boardRoot = root.Find("格子系统");
+        if (boardRoot == null)
+        {
+            var f = root.GetComponentsInChildren<RectTransform>(true)
+                .FirstOrDefault(r => r.name.StartsWith("格_0_0"));
+            if (f != null) boardRoot = f.parent;
+        }
+        if (boardRoot != null)
+        {
+            var rect = boardRoot.GetComponent<RectTransform>();
+            if (rect != null) adoptBoardPos = rect.anchoredPosition;
+        }
+
+        var first = root.GetComponentsInChildren<RectTransform>(true)
+            .FirstOrDefault(r => r.name.StartsWith("格_0_0"));
+        if (first != null)
+        {
+            adoptCell = first.sizeDelta.x;
+            var gaps = root.GetComponentsInChildren<RectTransform>(true)
+                .FirstOrDefault(r => r.name.StartsWith("格_1_0"));
+            if (gaps != null) adoptGap = Mathf.Abs(gaps.anchoredPosition.x - first.anchoredPosition.x) - adoptCell;
+        }
+
+        Debug.Log("[棋盘] 采用编辑器预览的布局：位置 " + adoptBoardPos + "，格子 " + adoptCell + "，间隙 " + adoptGap);
+    }
+
     void FitCellsToScreen()
     {
         // 棋盘落在覆盖率（y≈448）和技能条（y=-350）之间：可用区域 1660 × 640
-        const float usableW = 1660f;
-        const float usableH = 640f;
+        bool tut = guidedMode;
+        float usableW = tut ? 1180f : 1660f;
+        float usableH = tut ? 470f : 640f;
 
         // 总尺寸 = n*cell + (n-1)*gap，且 gap = 0.09*cell  →  cell = avail / (n + 0.09*(n-1))
         float cw = usableW / (width + 0.09f * Mathf.Max(0, width - 1));
         float ch = usableH / (height + 0.09f * Mathf.Max(0, height - 1));
 
-        cellSize = Mathf.Clamp(Mathf.Floor(Mathf.Min(cw, ch)), 34f, 120f);
+        cellSize = Mathf.Clamp(Mathf.Floor(Mathf.Min(cw, ch)), 34f, tut ? 150f : 120f);
         gap = Mathf.Max(3f, Mathf.Round(cellSize * 0.09f));
+
+        if (adoptCell > 1f) cellSize = adoptCell;
+        if (adoptGap > -1f && adoptGap < 200f) gap = Mathf.Max(0f, adoptGap);
+    }
+
+
+    /// <summary>教学关：直接接管场景里的编辑预览画布，做到「编辑时看到什么，进去就是什么」。</summary>
+    bool TryAdoptPreviewUI()
+    {
+        var marker = FindObjectOfType<BoardPreviewMarker>(true);
+        if (marker == null) return false;
+
+        var canvas = marker.GetComponent<Canvas>();
+        if (canvas == null) canvas = marker.GetComponentInParent<Canvas>();
+        if (canvas == null) return false;
+
+        canvas.sortingOrder = 50;
+        var root = canvas.transform;
+
+        background = root.Find("背景") as RectTransform;
+        boardRoot = root.Find("格子系统") as RectTransform;
+        if (boardRoot == null) return false;
+
+        var coverage = root.Find("覆盖率");
+        if (coverage != null)
+        {
+            coverageText = coverage.GetComponent<Text>();
+            if (coverageText != null) coverageText.gameObject.SetActive(false);
+        }
+        var hintObj = root.Find("提示");
+        if (hintObj != null)
+        {
+            hintText = hintObj.GetComponent<Text>();
+            if (hintText != null) hintText.gameObject.SetActive(false);
+        }
+        var legend = root.Find("图例");
+        if (legend != null) legend.gameObject.SetActive(false);
+        HideIfFound(root, "重置");
+        HideIfFound(root, "重置字");
+        // 预览里的技能槽是占位（固定三格），运行时按真实技能重建
+        foreach (var nm in new[] { "技能_微光", "技能_回响", "技能_共振" })
+        {
+            var old = root.Find(nm);
+            if (old != null) Destroy(old.gameObject);
+        }
+
+        if (!guidedMode)
+        {
+            float totalWidth = skills.Length * 230f + (skills.Length - 1) * 16f;
+            for (int i = 0; i < skills.Length; i++)
+            {
+                int index = i;
+                float x = -totalWidth * 0.5f + 115f + i * 246f;
+                var slot = RuntimeUI.Panel(root, "技能_" + skills[i].name,
+                    new Vector2(230f, 76f), new Vector2(x, -350f), new Color(0.18f, 0.20f, 0.25f, 1f));
+                var img2 = slot.GetComponent<Image>();
+                img2.raycastTarget = true;
+                var btn2 = slot.gameObject.AddComponent<Button>();
+                btn2.targetGraphic = img2;
+                btn2.onClick.AddListener(delegate { SelectSkill(index); });
+                skillButtons.Add(btn2);
+                BuildSkillIcon(slot, skills[i].shape);
+                skillChargeTexts.Add(RuntimeUI.Label(slot, "次", "", 24, TextAnchor.MiddleCenter,
+                    accentColor, font, new Vector2(220f, 30f), new Vector2(0f, -16f)));
+            }
+
+            var resetObj = root.Find("重置");
+            if (resetObj != null)
+            {
+                var rb = resetObj.GetComponent<Button>();
+                if (rb == null) rb = resetObj.gameObject.AddComponent<Button>();
+                rb.transition = Selectable.Transition.None;
+                rb.onClick.RemoveAllListeners();
+                rb.onClick.AddListener(delegate { ResetPuzzle(); });
+            }
+            var resetLabel = root.Find("重置字");
+            if (resetLabel != null) resetLabel.gameObject.SetActive(true);
+            HideIfFound(root, "重置");
+        }
+
+        // 格子：接管预览里那批（按名字解析坐标，按 y*width+x 的顺序填进列表）
+        var found = new System.Collections.Generic.Dictionary<int, Image>();
+        foreach (var img in boardRoot.GetComponentsInChildren<Image>(true))
+        {
+            var parts = img.name.Split('_');
+            if (parts.Length != 3 || parts[0] != "格") continue;
+            int cx, cy;
+            if (!int.TryParse(parts[1], out cx) || !int.TryParse(parts[2], out cy)) continue;
+            if (cx < 0 || cx >= width || cy < 0 || cy >= height) continue;
+            found[cy * width + cx] = img;
+
+            var btn = img.GetComponent<Button>();
+            if (btn == null) btn = img.gameObject.AddComponent<Button>();
+            btn.transition = Selectable.Transition.None;
+            int bx = cx, by = cy;
+            btn.onClick.RemoveAllListeners();
+            btn.onClick.AddListener(delegate { OnCellClicked(bx, by); });
+            img.raycastTarget = true;
+        }
+
+        cellImages.Clear();
+        for (int i = 0; i < width * height; i++)
+        {
+            Image img;
+            cellImages.Add(found.TryGetValue(i, out img) ? img : null);
+        }
+
+        Transform avatar = boardRoot.Find("小人");
+        if (avatar == null) avatar = root.Find("小人");
+        if (avatar == null)
+        {
+            foreach (var img in root.GetComponentsInChildren<Image>(true))
+            {
+                if (img.name == "小人") { avatar = img.transform; break; }
+            }
+        }
+        if (avatar != null) avatarImage = avatar.GetComponent<Image>();
+        if (avatarImage == null) return false;
+
+        winText = RuntimeUI.Label(root, "通关字", "", 56, TextAnchor.MiddleCenter,
+            new Color(1f, 0.93f, 0.68f, 0f), font, new Vector2(1200f, 120f), Vector2.zero);
+
+        SnapCursor();
+        Destroy(marker);
+        return true;
+    }
+
+
+
+    void HideIfFound(Transform root, string name)
+    {
+        var t = root.Find(name);
+        if (t != null) t.gameObject.SetActive(false);
     }
 
     void BuildUI()
     {
+        if (TryAdoptPreviewUI()) { Refresh(); return; }
+
         if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
         var canvas = RuntimeUI.CreateCanvas("棋盘UI", 50);
@@ -227,6 +435,7 @@ public class PuzzleController : EventRoomBase
         // 不再画顶部大字标题（人偶名放在覆盖率那一行里）
         coverageText = RuntimeUI.Label(canvas.transform, "覆盖率", "", 26,
             TextAnchor.MiddleCenter, accentColor, font, new Vector2(1200f, 44f), new Vector2(0f, 470f));
+        if (guidedMode) coverageText.gameObject.SetActive(false);
 
         // 棋盘
         var boardRoot = new GameObject("棋盘", typeof(RectTransform));
@@ -234,7 +443,9 @@ public class PuzzleController : EventRoomBase
         var boardRect = boardRoot.GetComponent<RectTransform>();
         boardRect.anchorMin = boardRect.anchorMax = new Vector2(0.5f, 0.5f);
         boardRect.pivot = new Vector2(0.5f, 0.5f);
-        boardRect.anchoredPosition = new Vector2(0f, 60f);
+        boardRect.anchoredPosition = adoptBoardPos.x > -9000f
+            ? adoptBoardPos
+            : new Vector2(0f, guidedMode ? 10f : 60f);
         boardRect.sizeDelta = new Vector2(width * cellSize + (width - 1) * gap,
                                           height * cellSize + (height - 1) * gap);
 
@@ -250,7 +461,11 @@ public class PuzzleController : EventRoomBase
 
                 var button = cell.gameObject.AddComponent<Button>();
                 button.targetGraphic = image;
-                button.onClick.AddListener(() => OnCellClicked(cx, cy));
+                button.onClick.AddListener(() =>
+        {
+            if (guidedMode) { SetHint("教学里只用键盘：跟着箭头按提示的键"); return; }
+            OnCellClicked(cx, cy);
+        });
 
                 var art = FindCellArt(cx, cy);
                 if (art != null)
@@ -280,6 +495,10 @@ public class PuzzleController : EventRoomBase
         avatarImage.color = new Color(0.9f, 0.33f, 0.28f, 1f);
         avatarImage.raycastTarget = false;
 
+        bool simple = guidedMode;   // 教学：只留棋盘 + 小人
+
+        if (!simple)
+        {
         // 技能按钮
         float totalWidth = skills.Length * 230f + (skills.Length - 1) * 16f;
         for (int i = 0; i < skills.Length; i++)
@@ -294,7 +513,11 @@ public class PuzzleController : EventRoomBase
 
             var button = slot.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
-            button.onClick.AddListener(() => SelectSkill(index));
+            button.onClick.AddListener(() =>
+        {
+            if (guidedMode) { SetHint("教学里只用键盘：跟着箭头按提示的键"); return; }
+            SelectSkill(index);
+        });
             skillButtons.Add(button);
 
             BuildSkillIcon(slot, skills[i].shape);
@@ -310,7 +533,11 @@ public class PuzzleController : EventRoomBase
         resetImage.raycastTarget = true;
         var resetButton = reset.gameObject.AddComponent<Button>();
         resetButton.targetGraphic = resetImage;
-        resetButton.onClick.AddListener(ResetPuzzle);
+        resetButton.onClick.AddListener(() =>
+        {
+            if (guidedMode) { SetHint("教学里只用键盘：跟着箭头按提示的键"); return; }
+            ResetPuzzle();
+        });
         RuntimeUI.Label(reset, "字", "重置 (R)", 26, TextAnchor.MiddleCenter, textColor, font,
             new Vector2(170f, 56f), Vector2.zero);
 
@@ -322,6 +549,8 @@ public class PuzzleController : EventRoomBase
         hintText = RuntimeUI.Label(canvas.transform, "提示", "WASD 移动：换方向走 1 格 = 1 次行动，同向连走免费　·　1-6 选技能 · ←→↑↓ 翻转 · 空格 释放（不扣行动）· Z 撤销 · R 重置 · Esc 退出", 24,
             TextAnchor.MiddleCenter, new Color(0.7f, 0.72f, 0.75f), font,
             new Vector2(1400f, 40f), new Vector2(0f, -430f));
+
+        }   // end !simple
 
         winText = RuntimeUI.Label(canvas.transform, "通关", "", 46, TextAnchor.MiddleCenter,
             accentColor, font, new Vector2(1200f, 70f), new Vector2(0f, 0f));
@@ -404,7 +633,7 @@ public class PuzzleController : EventRoomBase
         }
 
         selectedSkill = index;
-        var slotImage = skillButtons[index].GetComponent<Image>();
+        Image slotImage = index < skillButtons.Count ? skillButtons[index].GetComponent<Image>() : null;
         if (slotImage != null && isActiveAndEnabled) StartCoroutine(PulseRoutine(slotImage, 0f));
         SetHint("已选第 " + (index + 1) + " 个技能（看按钮上的小图案），空格或点格子放");
         Refresh();
@@ -412,6 +641,7 @@ public class PuzzleController : EventRoomBase
 
     void OnCellClicked(int x, int y)
     {
+        if (guidedMode) return;
         cursor = new Vector2Int(x, y);
         SnapCursor();
         CastAt(x, y);
@@ -680,7 +910,7 @@ public class PuzzleController : EventRoomBase
             }
         }
 
-        for (int i = 0; i < skills.Length; i++)
+        for (int i = 0; !guidedMode && i < skills.Length && i < skillButtons.Count; i++)
         {
             bool usable = skills[i].charges > 0;
             skillChargeTexts[i].text = "× " + skills[i].charges;
@@ -846,7 +1076,7 @@ public class PuzzleController : EventRoomBase
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape) && Allowed(KeyCode.Escape))
         {
             if (!finished) Leave();
             return;
@@ -854,46 +1084,46 @@ public class PuzzleController : EventRoomBase
 
         if (finished) return;
 
-        if (Input.GetKeyDown(KeyCode.R)) { ResetPuzzle(); return; }
+        if (Input.GetKeyDown(KeyCode.R) && Allowed(KeyCode.R)) { ResetPuzzle(); return; }
 
-        if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.RightArrow))
+        if ((Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.RightArrow)) && (Allowed(KeyCode.LeftArrow) || Allowed(KeyCode.RightArrow)))
         {
             FlipHorizontal();
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.DownArrow))
+        if ((Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.DownArrow)) && (Allowed(KeyCode.UpArrow) || Allowed(KeyCode.DownArrow)))
         {
             FlipVertical();
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.Z)) { Undo(); return; }
+        if (Input.GetKeyDown(KeyCode.Z) && Allowed(KeyCode.Z)) { Undo(); return; }
 
-        if (allowDebugClear && Input.GetKeyDown(KeyCode.Tab))
+        if (allowDebugClear && Input.GetKeyDown(KeyCode.Tab) && Allowed(KeyCode.Tab))
         {
             DebugClear();
             return;
         }
 
         for (int i = 0; i < skills.Length && i < 9; i++)
-            if (Input.GetKeyDown(KeyCode.Alpha1 + i)) SelectSkill(i);
+            if (Input.GetKeyDown(KeyCode.Alpha1 + i) && Allowed(KeyCode.Alpha1 + i)) SelectSkill(i);
 
         AnimateAvatar();
         if (castCooldown > 0f) castCooldown -= Time.deltaTime;
 
-        bool left = Input.GetKey(KeyCode.A);
-        bool right = Input.GetKey(KeyCode.D);
-        bool up = Input.GetKey(KeyCode.W);
-        bool down = Input.GetKey(KeyCode.S);
+        bool left = Input.GetKey(KeyCode.A) && Allowed(KeyCode.A);
+        bool right = Input.GetKey(KeyCode.D) && Allowed(KeyCode.D);
+        bool up = Input.GetKey(KeyCode.W) && Allowed(KeyCode.W);
+        bool down = Input.GetKey(KeyCode.S) && Allowed(KeyCode.S);
 
         int dx = right ? 1 : (left ? -1 : 0);
         int dy = up ? 1 : (down ? -1 : 0);
         if (dx != 0 && dy != 0) dy = 0;   // 斜着按就先走横向
 
         bool pressedNow =
-            Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D) ||
-            Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S);
+            (Input.GetKeyDown(KeyCode.A) && Allowed(KeyCode.A)) || (Input.GetKeyDown(KeyCode.D) && Allowed(KeyCode.D)) ||
+            (Input.GetKeyDown(KeyCode.W) && Allowed(KeyCode.W)) || (Input.GetKeyDown(KeyCode.S) && Allowed(KeyCode.S));
 
         if ((dx != 0 || dy != 0) && (pressedNow || Time.time >= nextMove))
         {
@@ -901,7 +1131,7 @@ public class PuzzleController : EventRoomBase
             nextMove = Time.time + (pressedNow ? 0.26f : moveRepeat);
         }
 
-        if (Input.GetKeyDown(KeyCode.Space) && castCooldown <= 0f)
+        if (Input.GetKeyDown(KeyCode.Space) && castCooldown <= 0f && Allowed(KeyCode.Space))
         {
             CastSelected();
             castCooldown = CastInterval;

@@ -49,6 +49,13 @@ public class ChoiceNpc : InteractableBase
     [Tooltip("和她说上话之后打一个标记（给门/通道当解锁条件用），留空 = 不打")]
     public string setFlagOnTalk = "";
 
+    [Header("说完话之后：进教学关（留空不进）")]
+    public string tutorialScene = "";
+
+    [Header("三个教学都做完后，再和她说话给的东西")]
+    public string[] rewardItemIds = new string[0];
+    public string rewardToast = "拿到了三个人偶";
+
     public override void Interact(ShelterPlayer player)
     {
         if (!string.IsNullOrEmpty(requireEventId)
@@ -58,6 +65,10 @@ public class ChoiceNpc : InteractableBase
             else Debug.Log("[NPC] " + lockedToast);
             return;
         }
+
+        // 没有选项时直接说 Talk Lines（不然会弹一个空面板，按空格没反应）
+        var list = Available();
+        if (list.Count == 0) { Say(talkLines); return; }
 
         ChoiceUI.Open(this, font);
     }
@@ -97,17 +108,41 @@ public class ChoiceNpc : InteractableBase
 
         MarkTalked();   // 说过话就记一笔，二层的通道靠这个解锁
 
-        if (!string.IsNullOrEmpty(afterTalkHint)) StartCoroutine(HintAfterDialogue());
+        StartCoroutine(HintAfterDialogue());
     }
 
-    /// <summary>等对话关掉之后，屏幕中间出那行大字。</summary>
+    /// <summary>等对话关掉之后，屏幕中间出那行大字，然后决定：进教学关 / 发奖励。</summary>
     IEnumerator HintAfterDialogue()
     {
         yield return null;
         while (ShelterDialogue.IsOpen) yield return null;
 
         yield return new WaitForSecondsRealtime(0.25f);
-        CenterHint.Show(afterTalkHint);
+        if (!string.IsNullOrEmpty(afterTalkHint)) CenterHint.Show(afterTalkHint);
+
+        // 三个教学都做完了 → 给三个人偶
+        var progress = GameProgress.Ensure();
+        if (progress.HasFlag("tut_all_done") && !progress.HasFlag("npc_reward_given"))
+        {
+            for (int i = 0; i < rewardItemIds.Length; i++)
+            {
+                if (string.IsNullOrEmpty(rewardItemIds[i])) continue;
+                progress.AddItem(rewardItemIds[i], 1, "人偶 " + (i + 1));
+            }
+            progress.SetFlag("npc_reward_given");
+            if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(rewardToast);
+            else Debug.Log("[NPC] " + rewardToast);
+            yield break;
+        }
+
+        // 还没进教学 → 直接进教学一
+        if (!string.IsNullOrEmpty(tutorialScene)
+            && !progress.HasFlag("tut_all_done")
+            && !progress.HasFlag("tut01_done")
+            && Application.CanStreamedLevelBeLoaded(tutorialScene))
+        {
+            SceneFade.FadeTo(tutorialScene, 0.5f, 0.35f, 0.9f);
+        }
     }
 }
 

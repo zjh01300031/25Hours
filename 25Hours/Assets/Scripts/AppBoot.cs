@@ -16,6 +16,7 @@ public class AppBoot : MonoBehaviour
 
     void Awake()
     {
+        if (TutorialShot.Requested) new GameObject("TutShot").AddComponent<TutorialShot>();
         QualitySettings.vSyncCount = 1;
         Application.targetFrameRate = -1;
         Time.fixedDeltaTime = 1f / 60f;

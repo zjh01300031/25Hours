@@ -23,6 +23,7 @@ public static class BoardPreview
         var canvas = canvasGo.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 49;
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
 
         var scaler = canvasGo.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -35,6 +36,7 @@ public static class BoardPreview
     static void Board(PuzzleController c, Font font, Transform root)
     {
         Panel(root, "背景", new Vector2(4000f, 3000f), Vector2.zero, c.frameColor);
+        if (!c.guidedMode)
         Label(root, "覆盖率", "行动 " + (c.MoveLimit > 0 ? c.MoveLimit + " / " + c.MoveLimit : "不限") + "　·　点亮 0 / " + (c.width * c.height), 28, font, c.accentColor, new Vector2(1200f, 44f), new Vector2(0f, 470f));
 
         float step = c.cellSize + c.gap;
@@ -70,12 +72,15 @@ public static class BoardPreview
         }
 
         // 小人站中间
-        var avatar = Panel(grid.transform, "小人", new Vector2(c.cellSize * 0.5f, c.cellSize * 0.72f), new Vector2(0f, c.cellSize * 0.3f), Color.white);
+        Vector2 avatarPos = (c.startX >= 0 && c.startY >= 0) ? new Vector2((c.startX - (c.width - 1) * 0.5f) * (c.cellSize + c.gap), (c.startY - (c.height - 1) * 0.5f) * (c.cellSize + c.gap)) : Vector2.zero;
+        var avatar = Panel(grid.transform, "小人", new Vector2(c.cellSize * 0.62f, c.cellSize * 0.62f), avatarPos, Color.white);
         var avatarImage = avatar.GetComponent<Image>();
         avatarImage.sprite = c.avatarSprite;
         avatarImage.type = Image.Type.Simple;
         avatarImage.color = new Color(0.9f, 0.33f, 0.28f, 1f);
 
+        if (!c.guidedMode)
+        {
         // 技能条
         var names = new[] { "微光", "回响", "共振" };
         var charges = new[] { 6, 4, 2 };
@@ -95,6 +100,7 @@ public static class BoardPreview
 
         Label(root, "提示", "WASD 移动：换方向走 1 格 = 1 次行动，同向连走免费　·　1-6 选技能 · ←→↑↓ 翻转 · 空格 释放 · Z 撤销 · Esc 退出", 24, font,
             new Color(0.7f, 0.72f, 0.75f), new Vector2(1400f, 40f), new Vector2(0f, -430f));
+        }
     }
 
     static void Icon(Transform slot, int index, Color on)

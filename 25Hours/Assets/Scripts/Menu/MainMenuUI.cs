@@ -45,6 +45,17 @@ public class MainMenuUI : MonoBehaviour
 
     void Start()
     {
+        var args = System.Environment.GetCommandLineArgs();
+        foreach (var a in args)
+            if (a.ToLowerInvariant() == "-tutshot")
+            {
+                UnityEngine.SceneManagement.SceneManager.LoadScene("Board_Tutorial_01");
+                return;
+            }
+    }
+
+    void StartOld()
+    {
         if (ShotProbe.Requested) new GameObject("截图探针").AddComponent<ShotProbe>();
         if (StairProbe.Requested) new GameObject("爬楼梯探针").AddComponent<StairProbe>();
 
