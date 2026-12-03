@@ -55,6 +55,8 @@ public class PuzzleController : EventRoomBase
     /// <summary>开场对话/演出期间锁住棋盘输入（BoardIntro 用）。</summary>
     [HideInInspector] public bool inputLocked = false;
 
+    [Tooltip("不显示最上面那行状态字（剩余步数/点亮数）")] public bool hideStatusLine = true;
+
     public float cellSize = 112f;
     public float gap = 10f;
     public Color litColor = new Color(0.92f, 0.26f, 0.24f);
@@ -319,7 +321,7 @@ public class PuzzleController : EventRoomBase
         {
             coverageText = coverage.GetComponent<Text>();
             // 非教学关要显示「剩余 N 步」（之前这里一律关掉，顶部就什么都不显示了）
-            if (coverageText != null) coverageText.gameObject.SetActive(!guidedMode);
+            if (coverageText != null) coverageText.gameObject.SetActive(!hideStatusLine && !guidedMode);
         }
         var hintObj = root.Find("提示");
         if (hintObj != null)
@@ -438,7 +440,7 @@ public class PuzzleController : EventRoomBase
         // 不再画顶部大字标题（人偶名放在覆盖率那一行里）
         coverageText = RuntimeUI.Label(canvas.transform, "覆盖率", "", 26,
             TextAnchor.MiddleCenter, accentColor, font, new Vector2(1200f, 44f), new Vector2(0f, 470f));
-        if (guidedMode) coverageText.gameObject.SetActive(false);
+        if (hideStatusLine || guidedMode) coverageText.gameObject.SetActive(false);
 
         // 棋盘
         var boardRoot = new GameObject("棋盘", typeof(RectTransform));
@@ -944,7 +946,7 @@ public class PuzzleController : EventRoomBase
         int lit = board.LitCount;
         int playable = board.PlayableCount;
         int percent = Mathf.RoundToInt(board.Coverage * 100f);
-        if (coverageText != null)
+        if (coverageText != null && coverageText.gameObject.activeSelf)
         {
             string who = string.IsNullOrEmpty(BoardSession.DollName) ? "" : BoardSession.DollName + "　·　";
             int left = moveLimit > 0 ? Mathf.Max(0, moveLimit - movesUsed) : -1;
