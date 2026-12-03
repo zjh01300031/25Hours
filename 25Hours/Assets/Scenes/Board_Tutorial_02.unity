@@ -4190,7 +4190,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   board: {fileID: 816612543}
-  flag: tut_all_done
+  flag: tut02_done
 --- !u!4 &1610218156
 Transform:
   m_ObjectHideFlags: 0

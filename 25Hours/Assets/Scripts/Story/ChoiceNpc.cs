@@ -49,8 +49,21 @@ public class ChoiceNpc : InteractableBase
     [Tooltip("和她说上话之后打一个标记（给门/通道当解锁条件用），留空 = 不打")]
     public string setFlagOnTalk = "";
 
-    [Header("说完话之后：进教学关（留空不进）")]
-    public string tutorialScene = "";
+    [Header("说完话之后：按顺序进教学关（留空 = 这一关不存在/跳过）")]
+    [Tooltip("第一条教学：只在她还没教过你的时候进（tut01_done 之前）")]
+    public string tutorialScene = "Board_Tutorial_01";
+    [Tooltip("第二条教学：教完第一关、回第0层再找她时进")]
+    public string tutorialScene2 = "Board_Tutorial_02";
+    [Tooltip("第三条教学（有就填，没有留空）")]
+    public string tutorialScene3 = "";
+
+    [Header("第一关做完之后，再找她说的台词（留空就用 Talk Lines）")]
+    [TextArea(1, 4)]
+    public string[] talkLinesAfterTut01 = new string[0];
+
+    [Header("第二关做完之后，再找她说的台词（留空就用 Talk Lines）")]
+    [TextArea(1, 4)]
+    public string[] talkLinesAfterTut02 = new string[0];
 
     [Header("三个教学都做完后，再和她说话给的东西")]
     public string[] rewardItemIds = new string[0];
@@ -66,11 +79,43 @@ public class ChoiceNpc : InteractableBase
             return;
         }
 
-        // 没有选项时直接说 Talk Lines（不然会弹一个空面板，按空格没反应）
+        // 没有选项时直接说当前阶段的台词（不然会弹一个空面板，按空格没反应）
         var list = Available();
-        if (list.Count == 0) { Say(talkLines); return; }
+        if (list.Count == 0) { Say(LinesForStage()); return; }
 
         ChoiceUI.Open(this, font);
+    }
+
+    /// <summary>0 = 还没做教学一；1 = 做完一没做二；2 = 做完二没做三；3 = 全做完。</summary>
+    public int Stage()
+    {
+        var p = GameProgress.Ensure();
+        if (!p.HasFlag("tut01_done")) return 0;
+        if (!p.HasFlag("tut02_done")) return 1;
+        if (!p.HasFlag("tut03_done")) return 2;
+        return 3;
+    }
+
+    /// <summary>按阶段挑台词：过了一关就说「下一段」的话。</summary>
+    public string[] LinesForStage()
+    {
+        int stage = Stage();
+        if (stage == 1 && talkLinesAfterTut01 != null && talkLinesAfterTut01.Length > 0)
+            return talkLinesAfterTut01;
+        if (stage == 2 && talkLinesAfterTut02 != null && talkLinesAfterTut02.Length > 0)
+            return talkLinesAfterTut02;
+        return talkLines;
+    }
+
+    public string SceneForStage()
+    {
+        switch (Stage())
+        {
+            case 0: return tutorialScene;
+            case 1: return tutorialScene2;
+            case 2: return tutorialScene3;
+            default: return "";
+        }
     }
 
     public List<Option> Available()
@@ -96,7 +141,9 @@ public class ChoiceNpc : InteractableBase
 
     public void Say(string[] lines)
     {
-        var use = (lines != null && lines.Length > 0) ? lines : talkLines;
+        var fallback = LinesForStage();
+        var use = (lines != null && lines.Length > 0) ? lines
+                : (fallback != null && fallback.Length > 0 ? fallback : talkLines);
         if (use == null || use.Length == 0)
         {
             if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast("（还没填文字）");
@@ -120,9 +167,11 @@ public class ChoiceNpc : InteractableBase
         yield return new WaitForSecondsRealtime(0.25f);
         if (!string.IsNullOrEmpty(afterTalkHint)) CenterHint.Show(afterTalkHint);
 
-        // 三个教学都做完了 → 给三个人偶
         var progress = GameProgress.Ensure();
-        if (progress.HasFlag("tut_all_done") && !progress.HasFlag("npc_reward_given"))
+        int stage = Stage();
+
+        // 三个教学都做完了 → 给三个人偶
+        if (stage >= 3 && !progress.HasFlag("npc_reward_given"))
         {
             for (int i = 0; i < rewardItemIds.Length; i++)
             {
@@ -135,13 +184,16 @@ public class ChoiceNpc : InteractableBase
             yield break;
         }
 
-        // 还没进教学 → 直接进教学一
-        if (!string.IsNullOrEmpty(tutorialScene)
-            && !progress.HasFlag("tut_all_done")
-            && !progress.HasFlag("tut01_done")
-            && Application.CanStreamedLevelBeLoaded(tutorialScene))
+        // 还没教完 → 进这一阶段对应的教学关
+        string next = SceneForStage();
+        if (!string.IsNullOrEmpty(next) && Application.CanStreamedLevelBeLoaded(next))
         {
-            SceneFade.FadeTo(tutorialScene, 0.5f, 0.35f, 0.9f);
+            Debug.Log("[NPC] 进入教学关：" + next + "（阶段 " + stage + "）");
+            SceneFade.FadeTo(next, 0.5f, 0.35f, 0.9f);
+        }
+        else if (!string.IsNullOrEmpty(next))
+        {
+            Debug.LogWarning("[NPC] 教学关不在 Build Settings：" + next);
         }
     }
 }

@@ -55,6 +55,8 @@ public class MemoryIntro : MonoBehaviour
     float reveal;
     string currentText = "";
     bool leaving;
+    string authoredBody;
+    string authoredTitle;
 
     static void EnsureEventSystem()
     {
@@ -66,6 +68,13 @@ public class MemoryIntro : MonoBehaviour
             typeof(UnityEngine.EventSystems.StandaloneInputModule));
         go.transform.SetParent(null);
         Debug.Log("[回忆] 场景里没有 EventSystem，已自动补一个");
+    }
+
+    void Awake()
+    {
+        // 记下场景里手打的内容：Pages 里没填文字时就用它们
+        if (bodyText != null) authoredBody = bodyText.text;
+        if (titleText != null) authoredTitle = titleText.text;
     }
 
     void Start()
@@ -164,8 +173,8 @@ public class MemoryIntro : MonoBehaviour
             background.color = p.background != null ? Color.white : p.backgroundColor;
             background.preserveAspect = false;
         }
-        if (titleText != null) titleText.text = string.IsNullOrEmpty(p.title) ? "" : p.title;
-        currentText = p.text ?? "";
+        if (titleText != null) titleText.text = string.IsNullOrEmpty(p.title) ? authoredTitle : p.title;
+        currentText = string.IsNullOrEmpty(p.text) ? (authoredBody ?? "") : p.text;
         reveal = 0f;
         if (bodyText != null) bodyText.text = "";
         if (pageText != null) pageText.text = (index + 1) + " / " + pages.Length;

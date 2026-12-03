@@ -1166,7 +1166,7 @@ MonoBehaviour:
   - name: "\u56DB\u65B9"
     shape: 6
     charges: 2
-  returnScene: Board_Tutorial_02
+  returnScene: Shelter_L0
   avatarSprite: {fileID: 21300000, guid: 66ea56d65f3d1f140998a480c23ee002, type: 3}
   moveRepeat: 0.14
   font: {fileID: 12800000, guid: 367ad0adafc1591488c121c9838778e3, type: 3}
