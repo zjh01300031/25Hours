@@ -60,7 +60,7 @@ public class RoomPortal : MonoBehaviour
         var px = new Color32[64];
         for (int i = 0; i < px.Length; i++) px[i] = new Color32(255, 255, 255, 255);
         tex.SetPixels32(px); tex.Apply();
-        sr.sprite = Sprite.Create(tex, new Rect(0, 0, 8, 8), new Vector2(0.5f, 0.5f), 8f);
+        sr.sprite = Sprite.Create(tex, new Rect(0, 0, 8, 8), new Vector2(0.5f, 0.5f), 8f, 0, SpriteMeshType.FullRect);
             sr.drawMode = SpriteDrawMode.Sliced;
             sr.size = size;
             sr.color = color;
