@@ -733,7 +733,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\xD7 2"
+  m_Text: "× 3"
 --- !u!222 &257728045
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3793,7 +3793,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u884C\u52A8 \u4E0D\u9650\u3000\xB7\u3000\u70B9\u4EAE 0 / 16"
+  m_Text: "剩余 6 步　·　点亮 0 / 15　·　0%"
 --- !u!222 &1384402149
 CanvasRenderer:
   m_ObjectHideFlags: 0
