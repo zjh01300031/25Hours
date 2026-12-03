@@ -130,16 +130,24 @@ public class RelicReturnFlow : MonoBehaviour
 
     void Update()
     {
-        // 调试：F9 直接播这段演出（不用先打教学二）
+        // 调试：F9 直接播这段演出（不用先打教学二）；F10 打印状态
         if (!running && Input.GetKeyDown(KeyCode.F9))
         {
             Debug.Log("[RelicFlow] F9 手动触发");
             StartCoroutine(Run());
             return;
         }
+        if (!running && Input.GetKeyDown(KeyCode.F10))
+        {
+            Debug.Log("[RelicFlow] 诊断 prevScene=" + PlayerPrefs.GetString("25h.prevScene", "(无)")
+                      + " curScene=" + PlayerPrefs.GetString("25h.curScene", "(无)")
+                      + " tut01=" + GameProgress.Ensure().HasFlag("tut01_done")
+                      + " tut02=" + GameProgress.Ensure().HasFlag("tut02_done")
+                      + " done=" + GameProgress.Ensure().HasFlag(doneFlag)
+                      + " flags=" + GameProgress.Ensure().FlagList());
+        }
 
         if (!reviewing || InventoryUI.Instance == null || !InventoryUI.Instance.ReviewActive) return;
-        // 正在说物品的话时，空格交给对话框
         if (ShelterDialogue.IsOpen) return;
 
         if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))

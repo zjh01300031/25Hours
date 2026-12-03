@@ -168,6 +168,8 @@ public class GameProgress : MonoBehaviour
     public void SetFlag(string flagId)
     {
         if (string.IsNullOrEmpty(flagId)) return;
+        PlayerPrefs.SetString("25h.flag." + flagId, "1");
+        PlayerPrefs.Save();
         if (!flags.Add(flagId)) return;
         Save();
     }
@@ -175,7 +177,16 @@ public class GameProgress : MonoBehaviour
     /// <summary>有没有打过这个标记。</summary>
     public bool HasFlag(string flagId)
     {
-        return !string.IsNullOrEmpty(flagId) && flags.Contains(flagId);
+        if (string.IsNullOrEmpty(flagId)) return false;
+        if (flags.Contains(flagId)) return true;
+        return PlayerPrefs.GetString("25h.flag." + flagId, "") == "1";
+    }
+
+    /// <summary>把当前所有标记拼成一行，调试用。</summary>
+    public string FlagList()
+    {
+        var list = new System.Collections.Generic.List<string>(flags);
+        return list.Count == 0 ? "(空)" : string.Join(",", list.ToArray());
     }
 
     public bool IsEventCleared(string eventId)
