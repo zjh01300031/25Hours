@@ -37,7 +37,7 @@ public static class BoardPreview
     {
         Panel(root, "背景", new Vector2(4000f, 3000f), Vector2.zero, c.frameColor);
         if (!c.guidedMode)
-        Label(root, "覆盖率", "行动 " + (c.MoveLimit > 0 ? c.MoveLimit + " / " + c.MoveLimit : "不限") + "　·　点亮 0 / " + (c.width * c.height), 28, font, c.accentColor, new Vector2(1200f, 44f), new Vector2(0f, 470f));
+        Label(root, "覆盖率", "剩余 " + (c.MoveLimit > 0 ? c.MoveLimit + " 步" : "不限") + "　·　点亮 0 / 0　·　0%", 28, font, c.accentColor, new Vector2(1200f, 44f), new Vector2(0f, 470f));
 
         float step = c.cellSize + c.gap;
         var grid = new GameObject("格子系统", typeof(RectTransform));
@@ -84,13 +84,16 @@ public static class BoardPreview
         // 技能条
         var names = new[] { "微光", "回响", "共振" };
         var charges = new[] { 6, 4, 2 };
-        float totalWidth = names.Length * 230f + (names.Length - 1) * 16f;
+        float totalWidth = names.Length * 230f + (names.Length - 1) * 120f;
         for (int i = 0; i < names.Length; i++)
         {
-            float x = -totalWidth * 0.5f + 115f + i * 246f;
+            float x = -totalWidth * 0.5f + 115f + i * 350f;
             var slot = Panel(root, "技能_" + names[i], new Vector2(230f, 76f), new Vector2(x, -350f), new Color(0.22f, 0.25f, 0.31f, 1f));
             Icon(slot, i, c.accentColor);
-            Label(slot, "次", "× " + charges[i], 24, font, c.accentColor, new Vector2(220f, 30f), new Vector2(0f, -16f));
+            var chargeLabel = Label(slot, "次", "×" + charges[i], 36, font, c.accentColor, new Vector2(110f, 46f), new Vector2(120f, 0f));
+            chargeLabel.fontStyle = FontStyle.Bold;
+            chargeLabel.alignment = TextAnchor.MiddleLeft;
+            chargeLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
         }
 
         Panel(root, "重置", new Vector2(170f, 56f), new Vector2(820f, -350f), new Color(0.22f, 0.25f, 0.31f, 1f));
