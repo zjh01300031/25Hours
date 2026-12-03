@@ -120,6 +120,19 @@ public class AppBoot : MonoBehaviour
             InventoryUI.IsOpen ||
             BoardGate.IsOpen;
 
+        // 时间被停住（timeScale=0）也会让 FixedUpdate 停摆：人不会动、但摇杆轴照常有数
+        if (Time.timeScale <= 0.001f && !panelOpen)
+        {
+            lockTimer += Time.unscaledDeltaTime;
+            if (lockTimer > 1f)
+            {
+                Time.timeScale = 1f;
+                Debug.LogWarning("[输入守卫] 时间被停住了（timeScale=0），已恢复");
+                lockTimer = 0f;
+            }
+            return;
+        }
+
         bool locked = InputGate.Blocked || (playerLocked());
         if (!locked || panelOpen) { lockTimer = 0f; return; }
 
