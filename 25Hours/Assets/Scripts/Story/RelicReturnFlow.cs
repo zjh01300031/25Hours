@@ -23,12 +23,17 @@ public class RelicReturnFlow : MonoBehaviour
     public float spawnOffsetY = 0.1f;
 
     [Header("对话")]
+    [Tooltip("默认说话人；想一句一换人就在台词前写「名字|」")]
     public string speaker = "白发少女";
+    [Tooltip("每行可以写「名字|台词」，名字可以是 旁白 / 我 / 白发少女")]
     [TextArea(2, 4)] public string[] linesBefore =
     {
-        "……你回来了。",
-        "手里这几样东西，你带着吧。",
-        "打开背包看看，它们各自记得一点事情。",
+        "旁白|楼梯下面的灯还亮着，她一直站在那儿。",
+        "我|……我回来了。",
+        "白发少女|你回来了。",
+        "我|这些东西，是留给我的吗？",
+        "白发少女|拿着吧。打开背包看看——它们各自记得一点事情。",
+        "旁白|她把三样东西放进你的手里，指尖很凉。",
     };
 
     [Header("拿到的东西")]
