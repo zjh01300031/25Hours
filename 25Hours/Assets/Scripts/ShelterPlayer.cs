@@ -74,6 +74,14 @@ public class ShelterPlayer : MonoBehaviour
 
     void Awake()
     {
+        AwakeBody();
+        // 站着不动时刚体会自动休眠；休眠状态下给 velocity 是没用的（人就不动了）。
+        // 这个项目一直是「短促输入 + 瞬移」，不需要休眠，直接禁掉。
+        if (rb != null) rb.sleepMode = RigidbodySleepMode2D.NeverSleep;
+    }
+
+    void AwakeBody()
+    {
         rb = GetComponent<Rigidbody2D>();
         box = GetComponent<BoxCollider2D>();
         if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
@@ -198,6 +206,7 @@ public class ShelterPlayer : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (Mathf.Abs(horizontal) > 0.01f && rb.IsSleeping()) rb.WakeUp();
         if (airLock > 0f) airLock -= Time.fixedDeltaTime;
 
         var checkPos = groundCheck != null ? groundCheck.position : transform.position + Vector3.down * 0.78f;
