@@ -39,6 +39,7 @@ public class MemoryIntro : MonoBehaviour
     public Text pageText;
     public Text hintText;
     public GameObject menuRoot;
+    [Tooltip("读回忆时要一起藏起来的东西（比如大标题、装饰）")] public GameObject[] hideWhileReading = new GameObject[0];
     public Button buttonStart;
     public Button buttonContinue;
     public Button buttonQuit;
@@ -92,6 +93,21 @@ public class MemoryIntro : MonoBehaviour
         buttonContinue.interactable = can;
         var label = buttonContinue.GetComponentInChildren<Text>();
         if (label != null) label.text = can ? "继续回忆" : "继续回忆（暂无）";
+    }
+
+    /// <summary>读回忆时藏起主菜单与装饰。</summary>
+    void SetReadingVisuals(bool reading)
+    {
+        if (menuRoot != null) menuRoot.SetActive(!reading);
+        if (hideWhileReading != null)
+            foreach (var go in hideWhileReading) if (go != null) go.SetActive(!reading);
+    }
+
+    /// <summary>主菜单点「开始回忆」时调用：藏起菜单，从头开始播。</summary>
+    public void PlayFromMenu()
+    {
+        SetReadingVisuals(true);
+        StartMemory();
     }
 
     public void StartMemory()

@@ -135,6 +135,17 @@ public class MainMenuUI : MonoBehaviour
 
     void StartGame()
     {
+        // 回忆已经并进主菜单时：不切场景，就在原地播
+        var memory = FindObjectOfType<MemoryIntro>();
+        if (memory != null)
+        {
+            if (mainPanel != null) mainPanel.SetActive(false);
+            if (settingsPanel != null) settingsPanel.SetActive(false);
+            if (aboutPanel != null) aboutPanel.SetActive(false);
+            memory.PlayFromMenu();
+            return;
+        }
+
         if (leaving) return;
         // 新游戏：先把存档删掉，免得继承上一次的进度
         if (File.Exists(GameProgress.SavePath)) File.Delete(GameProgress.SavePath);
