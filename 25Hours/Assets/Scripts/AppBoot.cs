@@ -107,8 +107,49 @@ public class AppBoot : MonoBehaviour
         anim.target = target;
     }
 
+    // ---------------- 输入守卫 ----------------
+    // 任何流程把输入锁上以后如果没解锁（对话没弹出 / 面板异常退出），
+    // 这里兜底恢复，避免出现「人站着怎么按都不动」。
+    float lockTimer;
+
+    void GuardInput()
+    {
+        bool panelOpen =
+            ShelterDialogue.IsOpen ||
+            ChoiceUI.IsOpen ||
+            InventoryUI.IsOpen ||
+            BoardGate.IsOpen;
+
+        bool locked = InputGate.Blocked || (playerLocked());
+        if (!locked || panelOpen) { lockTimer = 0f; return; }
+
+        lockTimer += Time.unscaledDeltaTime;
+        if (lockTimer < 1.5f) return;
+
+        if (InputGate.Blocked)
+        {
+            InputGate.Blocked = false;
+            Debug.LogWarning("[输入守卫] 没有面板打开却锁着输入，已解锁");
+        }
+
+        var pl = FindObjectOfType<ShelterPlayer>();
+        if (pl != null && !pl.InputEnabled)
+        {
+            pl.InputEnabled = true;
+            Debug.LogWarning("[输入守卫] 玩家输入被关着却没面板，已打开");
+        }
+        lockTimer = 0f;
+    }
+
+    bool playerLocked()
+    {
+        var pl = FindObjectOfType<ShelterPlayer>();
+        return pl != null && !pl.InputEnabled;
+    }
+
     void Update()
     {
+        GuardInput();
         if (!logFps) return;
 
         frames++;
