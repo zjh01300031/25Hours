@@ -318,13 +318,14 @@ public class PuzzleController : EventRoomBase
         if (coverage != null)
         {
             coverageText = coverage.GetComponent<Text>();
-            if (coverageText != null) coverageText.gameObject.SetActive(false);
+            // 非教学关要显示「剩余 N 步」（之前这里一律关掉，顶部就什么都不显示了）
+            if (coverageText != null) coverageText.gameObject.SetActive(!guidedMode);
         }
         var hintObj = root.Find("提示");
         if (hintObj != null)
         {
             hintText = hintObj.GetComponent<Text>();
-            if (hintText != null) hintText.gameObject.SetActive(false);
+            if (hintText != null) hintText.gameObject.SetActive(!guidedMode);
         }
         var legend = root.Find("图例");
         if (legend != null) legend.gameObject.SetActive(false);
