@@ -339,11 +339,11 @@ public class PuzzleController : EventRoomBase
 
         if (!guidedMode)
         {
-            float totalWidth = skills.Length * 230f + (skills.Length - 1) * 16f;
+            float totalWidth = skills.Length * 230f + (skills.Length - 1) * 120f;
             for (int i = 0; i < skills.Length; i++)
             {
                 int index = i;
-                float x = -totalWidth * 0.5f + 115f + i * 246f;
+                float x = -totalWidth * 0.5f + 115f + i * 350f;
                 var slot = RuntimeUI.Panel(root, "技能_" + skills[i].name,
                     new Vector2(230f, 76f), new Vector2(x, -350f), new Color(0.18f, 0.20f, 0.25f, 1f));
                 var img2 = slot.GetComponent<Image>();
@@ -502,11 +502,11 @@ public class PuzzleController : EventRoomBase
         if (!simple)
         {
         // 技能按钮
-        float totalWidth = skills.Length * 230f + (skills.Length - 1) * 16f;
+        float totalWidth = skills.Length * 230f + (skills.Length - 1) * 120f;
         for (int i = 0; i < skills.Length; i++)
         {
             int index = i;
-            float x = -totalWidth * 0.5f + 115f + i * 246f;
+            float x = -totalWidth * 0.5f + 115f + i * 350f;
 
             var slot = RuntimeUI.Panel(canvas.transform, "技能_" + skills[i].name,
                 new Vector2(230f, 76f), new Vector2(x, -350f), new Color(0.18f, 0.20f, 0.25f, 1f));
@@ -608,8 +608,8 @@ public class PuzzleController : EventRoomBase
     Text MakeChargeLabel(RectTransform slot)
     {
         // 放到技能卡右边外面，不压住示意图
-        var label = RuntimeUI.Label(slot, "次", "", 38, TextAnchor.MiddleLeft, accentColor, font,
-            new Vector2(150f, 46f), new Vector2(123f, 0f));
+        var label = RuntimeUI.Label(slot, "次", "", 36, TextAnchor.MiddleLeft, accentColor, font,
+            new Vector2(110f, 46f), new Vector2(120f, 0f));
         label.fontStyle = FontStyle.Bold;
         label.horizontalOverflow = HorizontalWrapMode.Overflow;
         label.verticalOverflow = VerticalWrapMode.Overflow;
