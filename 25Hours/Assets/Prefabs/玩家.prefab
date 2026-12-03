@@ -239,7 +239,7 @@ MonoBehaviour:
   interactableMask:
     serializedVersion: 2
     m_Bits: 512
-  interactKey: 101
+  interactKey: 32
 --- !u!1 &8456490890793602565
 GameObject:
   m_ObjectHideFlags: 0

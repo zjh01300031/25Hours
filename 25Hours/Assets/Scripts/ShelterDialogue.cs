@@ -21,6 +21,7 @@ public class ShelterDialogue : MonoBehaviour
     public float charsPerSecond = 45f;
 
     string[] lines;
+    string defaultSpeaker = "";
     int index;
     int openedFrame;
     float reveal;
@@ -38,6 +39,7 @@ public class ShelterDialogue : MonoBehaviour
         if (newLines == null || newLines.Length == 0) return;
 
         lines = newLines;
+        defaultSpeaker = speaker;
         index = 0;
         openedFrame = Time.frameCount;
         if (speakerText != null) speakerText.text = string.IsNullOrEmpty(speaker) ? "……" : speaker;
@@ -55,9 +57,20 @@ public class ShelterDialogue : MonoBehaviour
         BeginLine();
     }
 
+    /// <summary>一行写法：「名字|台词」。没有竖线就用 Show 传进来的默认名字。</summary>
     void BeginLine()
     {
-        currentLine = lines[index] ?? "";
+        string raw = lines[index] ?? "";
+        string who = defaultSpeaker;
+        int bar = raw.IndexOf('|');
+        if (bar > 0)
+        {
+            who = raw.Substring(0, bar).Trim();
+            raw = raw.Substring(bar + 1);
+        }
+
+        if (speakerText != null) speakerText.text = string.IsNullOrEmpty(who) ? "……" : who;
+        currentLine = raw;
         reveal = 0f;
         if (bodyText != null) bodyText.text = "";
     }
