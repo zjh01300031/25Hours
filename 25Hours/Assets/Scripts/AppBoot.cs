@@ -30,6 +30,10 @@ public class AppBoot : MonoBehaviour
             };
         }
 
+        // 每次启动（含编辑器里按 ▶）都从干净进度开始：
+        // 把上一次运行写进 PlayerPrefs 的剧情标记清掉，避免「一进来就好像已经打完教学二」
+        GameProgress.ClearPersistedFlags();
+
         if (TutorialShot.Requested) new GameObject("TutShot").AddComponent<TutorialShot>();
         QualitySettings.vSyncCount = 1;
         Application.targetFrameRate = -1;

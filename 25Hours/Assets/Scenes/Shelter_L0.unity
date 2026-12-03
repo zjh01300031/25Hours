@@ -650,7 +650,8 @@ MonoBehaviour:
   talkLinesAfterTut01:
   - "\u4E3B\u89D2|\u6211\u660E\u767D\u4E86"
   - "\u767D\u53D1\u5C11\u5973|\u90A3\u4F60\u81EA\u5DF1\u8BD5\u8BD5\u5427"
-  talkLinesAfterTut02: []
+  talkLinesAfterTut02:
+  - 
   rewardItemIds:
   - item_doll_1
   - item_doll_2
