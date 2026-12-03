@@ -41,6 +41,8 @@ public class AppBoot : MonoBehaviour
 
         logFps = Array.IndexOf(Environment.GetCommandLineArgs(), "-fps") >= 0;
 
+        AttachPlayerAnim();
+
         // 白盒验收：-shotprobe 时截一张游戏画面
         if (ShotProbe.Requested)
         {
@@ -53,6 +55,25 @@ public class AppBoot : MonoBehaviour
             var probe = new GameObject("爬楼梯探针");
             probe.AddComponent<StairProbe>();
         }
+    }
+
+    static void AttachPlayerAnim()
+    {
+        var player = UnityEngine.Object.FindObjectOfType<ShelterPlayer>();
+        if (player == null) return;
+        if (player.GetComponentInChildren<PlayerAnim>(true) != null) return;
+
+        var renderers = player.GetComponentsInChildren<SpriteRenderer>(true);
+        SpriteRenderer target = null;
+        foreach (var r in renderers)
+        {
+            if (r.gameObject.name == "图") { target = r; break; }
+        }
+        if (target == null && renderers.Length > 0) target = renderers[0];
+        if (target == null) return;
+
+        var anim = target.gameObject.AddComponent<PlayerAnim>();
+        anim.target = target;
     }
 
     void Update()
