@@ -55,8 +55,22 @@ public class MemoryIntro : MonoBehaviour
     string currentText = "";
     bool leaving;
 
+    static void EnsureEventSystem()
+    {
+        if (UnityEngine.EventSystems.EventSystem.current != null) return;
+        if (Object.FindObjectOfType<UnityEngine.EventSystems.EventSystem>() != null) return;
+
+        var go = new GameObject("EventSystem",
+            typeof(UnityEngine.EventSystems.EventSystem),
+            typeof(UnityEngine.EventSystems.StandaloneInputModule));
+        go.transform.SetParent(null);
+        Debug.Log("[回忆] 场景里没有 EventSystem，已自动补一个");
+    }
+
     void Start()
     {
+        EnsureEventSystem();
+
         if (menuRoot != null) menuRoot.SetActive(true);
         if (background != null) background.enabled = false;
         if (titleText != null) titleText.text = "第 25 小时";

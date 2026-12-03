@@ -29,6 +29,11 @@ public static class MemorySceneBuilder
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = new Color(0.04f, 0.045f, 0.06f);
 
+        // 事件系统（没有它按钮点不动）
+        new GameObject("EventSystem",
+            typeof(UnityEngine.EventSystems.EventSystem),
+            typeof(UnityEngine.EventSystems.StandaloneInputModule));
+
         // 画布
         var canvasGo = new GameObject("UI", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         var canvas = canvasGo.GetComponent<Canvas>();
@@ -92,9 +97,9 @@ public static class MemorySceneBuilder
         menuBg.type = Image.Type.Sliced;
         menuBg.color = new Color(0.09f, 0.10f, 0.13f, 0.92f);
 
-        var btnStart = NewButton(menu, "开始", font, new Vector2(0f, 120f), new Vector2(440f, 96f));
-        var btnContinue = NewButton(menu, "继续", font, new Vector2(0f, 0f), new Vector2(440f, 96f));
-        var btnQuit = NewButton(menu, "退出", font, new Vector2(0f, -120f), new Vector2(440f, 96f));
+        var btnStart = NewButton(menu, "开始回忆", font, new Vector2(0f, 120f), new Vector2(440f, 96f));
+        var btnContinue = NewButton(menu, "继续回忆", font, new Vector2(0f, 0f), new Vector2(440f, 96f));
+        var btnQuit = NewButton(menu, "退出故事", font, new Vector2(0f, -120f), new Vector2(440f, 96f));
 
         // 逻辑组件
         var logic = new GameObject("回忆");
