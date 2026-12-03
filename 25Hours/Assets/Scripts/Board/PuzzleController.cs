@@ -353,8 +353,7 @@ public class PuzzleController : EventRoomBase
                 btn2.onClick.AddListener(delegate { SelectSkill(index); });
                 skillButtons.Add(btn2);
                 BuildSkillIcon(slot, skills[i].shape);
-                skillChargeTexts.Add(RuntimeUI.Label(slot, "次", "", 24, TextAnchor.MiddleCenter,
-                    accentColor, font, new Vector2(220f, 30f), new Vector2(0f, -16f)));
+                skillChargeTexts.Add(MakeChargeLabel(slot));
             }
 
             var resetObj = root.Find("重置");
@@ -525,8 +524,7 @@ public class PuzzleController : EventRoomBase
 
             BuildSkillIcon(slot, skills[i].shape);
 
-            skillChargeTexts.Add(RuntimeUI.Label(slot, "次", "", 24,
-                TextAnchor.MiddleCenter, accentColor, font, new Vector2(220f, 30f), new Vector2(0f, -16f)));
+            skillChargeTexts.Add(MakeChargeLabel(slot));
         }
 
         // 重置
@@ -605,6 +603,20 @@ public class PuzzleController : EventRoomBase
     }
 
     // ---------------- 交互 ----------------
+
+    /// <summary>技能卡右下角的「× N」：大号加粗 + 深色描边，深色卡面上也看得清。</summary>
+    Text MakeChargeLabel(RectTransform slot)
+    {
+        var label = RuntimeUI.Label(slot, "次", "", 38, TextAnchor.MiddleCenter, accentColor, font,
+            new Vector2(220f, 46f), new Vector2(0f, -20f));
+        label.fontStyle = FontStyle.Bold;
+        label.horizontalOverflow = HorizontalWrapMode.Overflow;
+        label.verticalOverflow = VerticalWrapMode.Overflow;
+        var outline = label.gameObject.AddComponent<Outline>();
+        outline.effectColor = new Color(0.02f, 0.03f, 0.05f, 1f);
+        outline.effectDistance = new Vector2(2f, -2f);
+        return label;
+    }
 
     /// <summary>技能按钮里画一个 3×3 的小图：亮起来的那几格就是这个技能会点亮的位置。</summary>
     void BuildSkillIcon(RectTransform slot, PuzzleShape shape)
@@ -935,12 +947,12 @@ public class PuzzleController : EventRoomBase
             string who = string.IsNullOrEmpty(BoardSession.DollName) ? "" : BoardSession.DollName + "　·　";
             int left = moveLimit > 0 ? Mathf.Max(0, moveLimit - movesUsed) : -1;
 
-            string actionPart = left >= 0
-                ? "行动 " + left + " / " + moveLimit + "　·　"
-                : "行动 不限　·　";
+            string actionPart = left > 0
+                ? "剩余 " + left + " 步　·　"
+                : (left == 0 ? "步数已用完　·　" : "步数不限　·　");
 
             coverageText.text = actionPart + who + "点亮 " + lit + " / " + playable
-                + (moveLimit <= 0 ? "　·　" + percent + "%" : "");
+                + "　·　" + percent + "%";
 
             // 行动次数快用完时整行变色提醒
             coverageText.color = left == 0 ? new Color(0.95f, 0.42f, 0.38f)
