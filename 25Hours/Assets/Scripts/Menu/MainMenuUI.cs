@@ -58,6 +58,7 @@ public class MainMenuUI : MonoBehaviour
 
     void Start()
     {
+        // 打包自测用：-tutshot 直接跳教学一
         var args = System.Environment.GetCommandLineArgs();
         foreach (var a in args)
             if (a.ToLowerInvariant() == "-tutshot")
@@ -65,9 +66,11 @@ public class MainMenuUI : MonoBehaviour
                 UnityEngine.SceneManagement.SceneManager.LoadScene("Board_Tutorial_01");
                 return;
             }
+
+        Initialize();
     }
 
-    void StartOld()
+    void Initialize()
     {
         if (ShotProbe.Requested) new GameObject("截图探针").AddComponent<ShotProbe>();
         if (StairProbe.Requested) new GameObject("爬楼梯探针").AddComponent<StairProbe>();
