@@ -77,7 +77,7 @@ public class ShelterDialogue : MonoBehaviour
 
     void Update()
     {
-        if (InputGate.Blocked) return;
+        // 对话框本身是「逃离键」，任何时候都要能推进/关闭
         if (!IsOpen) return;
         if (Time.frameCount == openedFrame) return;
 

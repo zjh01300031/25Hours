@@ -93,7 +93,9 @@ public class RelicReturnFlow : MonoBehaviour
         if (ShelterDialogue.Instance != null && linesBefore != null && linesBefore.Length > 0)
         {
             ShelterDialogue.Instance.Show(speaker, linesBefore);
-            while (ShelterDialogue.IsOpen) yield return null;
+            float guard = 0f;
+            while (ShelterDialogue.IsOpen && guard < 60f) { guard += Time.unscaledDeltaTime; yield return null; }
+            if (ShelterDialogue.IsOpen) { Debug.LogWarning("[RelicFlow] 对话超时，强制关闭"); ShelterDialogue.Instance.Close(); }
         }
         yield return new WaitForSeconds(0.25f);
 
@@ -116,8 +118,12 @@ public class RelicReturnFlow : MonoBehaviour
 
         reviewing = true;
         InventoryUI.Instance.BeginReview(itemIds, itemTexts, () => Finish(progress));
-        while (reviewing && InventoryUI.Instance != null && InventoryUI.Instance.ReviewActive)
+        float reviewGuard = 0f;
+        while (reviewing && InventoryUI.Instance != null && InventoryUI.Instance.ReviewActive && reviewGuard < 180f)
+        {
+            reviewGuard += Time.unscaledDeltaTime;
             yield return null;
+        }
 
         Finish(progress);
     }
