@@ -49,6 +49,9 @@ public class AppBoot : MonoBehaviour
             new GameObject("截图探针").AddComponent<ShotProbe>();
         }
 
+        // 走路探针：-walkprobe 时自动进二层往右走，每 0.5s 打一行
+        if (WalkProbe.Requested) new GameObject("走路探针").AddComponent<WalkProbe>();
+
         // 白盒验收：-stairprobe 时挂一个爬楼梯探针，测完自动退出
         if (StairProbe.Requested)
         {

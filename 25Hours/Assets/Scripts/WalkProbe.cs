@@ -1,0 +1,104 @@
+using System;
+using System.Collections;
+using System.Text;
+using UnityEngine;
+
+/// <summary>
+/// 走路探针（只在命令行带 -walkprobe 时挂上）：
+/// 直接进二层，按住「往右走」，每 0.5 秒打一行位置/速度/受阻情况，
+/// 用来定位「走到中间走不动」到底是碰撞挡住、还是脚本把输入锁了。
+/// </summary>
+public class WalkProbe : MonoBehaviour
+{
+    public static bool Requested
+    {
+        get { return Array.IndexOf(Environment.GetCommandLineArgs(), "-walkprobe") >= 0; }
+    }
+
+    string scene = "Shelter_2F";
+
+    // 不依赖场景里有没有 AppBoot：只要命令行带 -walkprobe，任何场景启动都会挂上
+    static bool booted;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void AutoBoot()
+    {
+        if (!Requested || booted) return;
+        booted = true;
+        new GameObject("走路探针").AddComponent<WalkProbe>();
+    }
+
+    void Awake()
+    {
+        var args = Environment.GetCommandLineArgs();
+        for (int i = 0; i < args.Length - 1; i++)
+            if (args[i] == "-scene") scene = args[i + 1];
+
+        DontDestroyOnLoad(gameObject);
+        StartCoroutine(Run());
+    }
+
+    IEnumerator Run()
+    {
+        yield return null;
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != scene)
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene(scene);
+            yield return null;
+            yield return null;
+        }
+        yield return new WaitForSeconds(1.2f);
+
+        var player = FindObjectOfType<ShelterPlayer>();
+        if (player == null)
+        {
+            Debug.Log("[走查] 场景里没有 ShelterPlayer");
+            Quit();
+            yield break;
+        }
+
+        Debug.Log("[走查] 场景=" + scene + " 起点=" + player.transform.position);
+        player.AutoMove = 1f;
+
+        float t = 0f;
+        while (t < 6f)
+        {
+            var p = player.transform.position;
+            var v = player.Velocity;
+            var body = player.GetComponent<BoxCollider2D>();
+            string hit = "none";
+
+            if (body != null)
+            {
+                var b = body.bounds;
+                var probe = new Vector2(b.center.x + b.extents.x + 0.06f, b.center.y);
+                var hits = Physics2D.OverlapBoxAll(probe, new Vector2(0.1f, b.size.y * 0.9f), 0f);
+                var sb = new StringBuilder();
+                foreach (var h in hits)
+                {
+                    if (h == body) continue;
+                    sb.Append(h.name + "(L" + h.gameObject.layer + ",trig=" + (h.isTrigger ? 1 : 0) + ",x=" + h.bounds.center.x.ToString("0.00") + ") ");
+                }
+                if (sb.Length > 0) hit = sb.ToString();
+            }
+
+            Debug.Log(string.Format("[走查] t={0:0.0} pos=({1:0.00},{2:0.00}) vx={3:0.00} input={4} gate={5} blocked={6} 前方={7}",
+                t, p.x, p.y, v.x, player.InputEnabled, player.AutoMove, InputGate.Blocked, hit));
+
+            yield return new WaitForSeconds(0.5f);
+            t += 0.5f;
+        }
+
+        Debug.Log("[走查] 结束 终点=" + player.transform.position);
+        Quit();
+    }
+
+    void Quit()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+}
