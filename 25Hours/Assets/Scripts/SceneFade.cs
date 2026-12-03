@@ -106,6 +106,10 @@ public class Fader : MonoBehaviour
         yield return FadeTo(1f, fadeOut);
         yield return new WaitForSecondsRealtime(hold);
 
+        // 记一下「从哪个场景离开的」，剧情触发要用
+        PlayerPrefs.SetString("25h.lastScene", UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+        PlayerPrefs.Save();
+
         SceneManager.LoadScene(sceneName);
         yield return null;              // 让新场景的 Start 跑完一帧
 

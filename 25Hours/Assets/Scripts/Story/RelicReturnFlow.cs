@@ -60,10 +60,15 @@ public class RelicReturnFlow : MonoBehaviour
         if (npc == null) npc = GetComponent<ChoiceNpc>();
 
         var progress = GameProgress.Ensure();
-        Debug.Log("[RelicFlow] 启动检查：requireFlag(" + requireFlag + ")=" + progress.HasFlag(requireFlag)
+        string last = PlayerPrefs.GetString("25h.lastScene", "");
+        bool fromTutorial2 = last == "Board_Tutorial_02";
+        bool flagOk = progress.HasFlag(requireFlag) || fromTutorial2;
+        Debug.Log("[RelicFlow] 启动检查：lastScene=" + last + " requireFlag(" + requireFlag + ")="
+                  + progress.HasFlag(requireFlag) + " fromTutorial2=" + fromTutorial2
                   + " doneFlag(" + doneFlag + ")=" + progress.HasFlag(doneFlag));
-        if (!progress.HasFlag(requireFlag)) return;
+        if (!flagOk) return;
         if (progress.HasFlag(doneFlag)) return;
+        if (fromTutorial2) progress.SetFlag(requireFlag);   // 从教学二回来就补上标记
 
         StartCoroutine(Run());
     }
