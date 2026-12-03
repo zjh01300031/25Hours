@@ -78,13 +78,25 @@ public class RelicReturnFlow : MonoBehaviour
         if (running) yield break;
         running = true;
 
+        // 等一帧：让 ShelterPlayer.Start() 先把「回到避难所的落点」处理完，
+        // 否则我们的瞬移会被玩家自己的 Start 覆盖，看起来就还站在出生点。
+        yield return null;
+        yield return null;
+        ShelterFlow.ConsumeReturnPoint();
+
         InputGate.Blocked = true;
         var player = FindObjectOfType<ShelterPlayer>();
         if (player != null)
         {
             player.InputEnabled = false;
-            player.Teleport(new Vector3(npcRoot.transform.position.x + spawnOffsetX,
-                                        npcRoot.transform.position.y + spawnOffsetY, 0f));
+            var target = new Vector3(npcRoot.transform.position.x + spawnOffsetX,
+                                     npcRoot.transform.position.y + spawnOffsetY, 0f);
+            player.Teleport(target);
+            Debug.Log("[RelicFlow] 传送到 NPC 旁 目标=" + target + " 实际=" + player.transform.position);
+        }
+        else
+        {
+            Debug.LogWarning("[RelicFlow] 场上找不到 ShelterPlayer，没法瞬移");
         }
         if (ShelterHUD.Instance != null) ShelterHUD.Instance.SetPrompt(null);
 
