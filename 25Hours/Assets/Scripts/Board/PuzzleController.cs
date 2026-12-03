@@ -52,6 +52,9 @@ public class PuzzleController : EventRoomBase
     [Tooltip("白盒阶段：勾上就不管行动次数，随便走（上线前关掉）")]
     public bool ignoreMoveLimit = false;
 
+    /// <summary>开场对话/演出期间锁住棋盘输入（BoardIntro 用）。</summary>
+    [HideInInspector] public bool inputLocked = false;
+
     public float cellSize = 112f;
     public float gap = 10f;
     public Color litColor = new Color(0.92f, 0.26f, 0.24f);
@@ -1083,6 +1086,7 @@ public class PuzzleController : EventRoomBase
         }
 
         if (finished) return;
+        if (inputLocked) return;
 
         if (Input.GetKeyDown(KeyCode.R) && Allowed(KeyCode.R)) { ResetPuzzle(); return; }
 

@@ -1,0 +1,30 @@
+{
+  "width": 4,
+  "height": 4,
+  "startX": 0,
+  "startY": 0,
+  "moveLimit": 6,
+  "blockedCells": [
+    "1,2"
+  ],
+  "voidCells": [],
+  "obstacleCells": [
+    "1,2"
+  ],
+  "mirrorCells": [],
+  "toggleCells": false,
+  "clearThreshold": 1.0,
+  "skills": [
+    {
+      "name": "四方",
+      "shape": "Square2",
+      "charges": 3
+    },
+    {
+      "name": "九宫",
+      "shape": "Square3",
+      "charges": 1
+    }
+  ],
+  "litCells": []
+}

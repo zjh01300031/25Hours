@@ -1984,7 +1984,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   eventId: tut_02
   placeholderColor: {r: 1, g: 0.62, b: 0.28, a: 0.9}
-  layoutJson: {fileID: 0}
+  layoutJson: {fileID: 4900000, guid: 3b7d1e5a9c2f4b8e8d1a6c0f2b5e7a94, type: 3}
   width: 4
   height: 4
   blockedCells: []
@@ -2017,9 +2017,29 @@ MonoBehaviour:
   textColor: {r: 0.92, g: 0.92, b: 0.9, a: 1}
   accentColor: {r: 1, g: 0.78, b: 0.45, a: 1}
   guidedMode: 0
-  startX: -1
-  startY: -1
+  startX: 0
+  startY: 0
+  moveLimit: 6
   allowDebugClear: 1
+--- !u!114 &300000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 816612542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1f8a2d7b3e4a6f9d0c8b1a4e2f6c73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  board: {fileID: 816612543}
+  speaker: "\u4e3b\u89d2"
+  lines:
+  - "\u7ebf\u7d22\u5c31\u5728\u8fd9\u91cc\u3002"
+  - "\u5148\u628a\u8fd9\u5757\u5730\u65b9\u7167\u4eae\u5427\u3002"
+  font: {fileID: 12800000, guid: 367ad0adafc1591488c121c9838778e3, type: 3}
+  lockBoardWhileTalking: 1
 --- !u!4 &816612544
 Transform:
   m_ObjectHideFlags: 0
