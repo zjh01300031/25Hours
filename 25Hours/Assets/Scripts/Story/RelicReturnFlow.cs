@@ -1,0 +1,142 @@
+using System.Collections;
+using UnityEngine;
+
+/// <summary>
+/// 教学二打完回到第 0 层时触发的一段演出：
+/// 自动落到 NPC 身边 → 自动开对话 → 拿到三件物品 → 自动翻背包逐件查看 → 看完 NPC 消失。
+/// 整个过程只有剧情按键有效，其它操作全部锁住。
+/// </summary>
+[DisallowMultipleComponent]
+public class RelicReturnFlow : MonoBehaviour
+{
+    [Header("触发条件")]
+    [Tooltip("需要先完成的标记（教学二打完）")]
+    public string requireFlag = "tut02_done";
+    [Tooltip("这段演出已经放过的标记")]
+    public string doneFlag = "relic_flow_done";
+
+    [Header("NPC")]
+    public GameObject npcRoot;
+    public ChoiceNpc npc;
+    [Tooltip("玩家落在 NPC 左边多少（负=左）")]
+    public float spawnOffsetX = -1.15f;
+    public float spawnOffsetY = 0.1f;
+
+    [Header("对话")]
+    public string speaker = "白发少女";
+    [TextArea(2, 4)] public string[] linesBefore =
+    {
+        "……你回来了。",
+        "手里这几样东西，你带着吧。",
+        "打开背包看看，它们各自记得一点事情。",
+    };
+
+    [Header("拿到的东西")]
+    public string[] itemIds = { "item_relic_1", "item_relic_2", "item_relic_3" };
+    public string[] itemNames = { "旧钥匙", "玻璃片", "残缺的纸" };
+    [TextArea(2, 4)]
+    public string[] itemTexts =
+    {
+        "一把早就不配锁的钥匙，齿很浅。",
+        "边缘磨得很圆的玻璃片，对着光会有一道白。",
+        "纸只剩半张，上面的字迹被水泡开了。",
+    };
+
+    [Header("收尾")]
+    public string hideToast = "……她走了。";
+    public bool hideNpcWhenDone = true;
+
+    bool running;
+    bool reviewing;
+
+    void Start()
+    {
+        if (npcRoot == null) npcRoot = gameObject;
+        if (npc == null) npc = GetComponent<ChoiceNpc>();
+
+        var progress = GameProgress.Ensure();
+        if (!progress.HasFlag(requireFlag)) return;
+        if (progress.HasFlag(doneFlag)) return;
+
+        StartCoroutine(Run());
+    }
+
+    IEnumerator Run()
+    {
+        if (running) yield break;
+        running = true;
+
+        InputGate.Blocked = true;
+        var player = FindObjectOfType<ShelterPlayer>();
+        if (player != null)
+        {
+            player.InputEnabled = false;
+            player.Teleport(new Vector3(npcRoot.transform.position.x + spawnOffsetX,
+                                        npcRoot.transform.position.y + spawnOffsetY, 0f));
+        }
+        if (ShelterHUD.Instance != null) ShelterHUD.Instance.SetPrompt(null);
+
+        yield return new WaitForSeconds(0.35f);
+
+        if (ShelterDialogue.Instance != null && linesBefore != null && linesBefore.Length > 0)
+        {
+            ShelterDialogue.Instance.Show(speaker, linesBefore);
+            while (ShelterDialogue.IsOpen) yield return null;
+        }
+        yield return new WaitForSeconds(0.25f);
+
+        // 发东西
+        var progress = GameProgress.Ensure();
+        for (int i = 0; i < itemIds.Length; i++)
+        {
+            string id = itemIds[i];
+            string nm = i < itemNames.Length ? itemNames[i] : id;
+            progress.AddItem(id, 1, nm);
+        }
+
+        yield return new WaitForSeconds(0.15f);
+
+        if (InventoryUI.Instance == null)
+        {
+            Finish(progress);
+            yield break;
+        }
+
+        reviewing = true;
+        InventoryUI.Instance.BeginReview(itemIds, itemTexts, () => Finish(progress));
+        while (reviewing && InventoryUI.Instance != null && InventoryUI.Instance.ReviewActive)
+            yield return null;
+
+        Finish(progress);
+    }
+
+    void Update()
+    {
+        if (!reviewing || InventoryUI.Instance == null || !InventoryUI.Instance.ReviewActive) return;
+        // 正在说物品的话时，空格交给对话框
+        if (ShelterDialogue.IsOpen) return;
+
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+            InventoryUI.Instance.ReviewMove(-1);
+        else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+            InventoryUI.Instance.ReviewMove(1);
+        else if (Input.GetKeyDown(KeyCode.Space))
+            InventoryUI.Instance.ReviewView();
+    }
+
+    void Finish(GameProgress progress)
+    {
+        if (!running) return;
+        running = false;
+        reviewing = false;
+
+        if (hideNpcWhenDone && npcRoot != null) npcRoot.SetActive(false);
+        if (progress != null) progress.SetFlag(doneFlag);
+
+        InputGate.Blocked = false;
+        var player = FindObjectOfType<ShelterPlayer>();
+        if (player != null) player.InputEnabled = true;
+        if (!string.IsNullOrEmpty(hideToast) && ShelterHUD.Instance != null)
+            ShelterHUD.Instance.Toast(hideToast);
+    }
+}

@@ -41,6 +41,16 @@ public class InventoryUI : MonoBehaviour
     static readonly List<string> names = new List<string>();
     static readonly List<int> counts = new List<int>();
     static List<Text> rows = new List<Text>();
+    static List<Image> rowIcons = new List<Image>();
+
+    public static InventoryUI Instance { get { return instance; } }
+
+    // ── 检视模式（剧情里自动翻背包用） ───────────────
+    public bool ReviewActive { get; private set; }
+    static string[] reviewIds;
+    static string[] reviewTexts;
+    static bool[] reviewSeen;
+    static System.Action reviewDone;
     static Text footer;
     static int index;
     static ShelterPlayer player;
@@ -126,6 +136,21 @@ public class InventoryUI : MonoBehaviour
 
         rows = RuntimeUI.Rows(panel, font, 26, 46f, 680f, 140f);
 
+        // 每行左边留一个图标位（没有图片就空着，不影响布局）
+        for (int i = 0; i < rows.Count; i++)
+        {
+            var go = new GameObject("图标", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(rows[i].transform.parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(38f, 38f);
+            rt.anchoredPosition = new Vector2(-330f, rows[i].rectTransform.anchoredPosition.y);
+            var img = go.GetComponent<Image>();
+            img.enabled = false;
+            img.preserveAspect = true;
+            rowIcons.Add(img);
+        }
+
         RuntimeUI.Label(panel, "空提示", "（还没有东西）", 24, TextAnchor.MiddleCenter,
             new Color(0.6f, 0.62f, 0.68f), font, new Vector2(680f, 30f), new Vector2(0f, 60f)).name = "空提示";
 
@@ -167,7 +192,15 @@ public class InventoryUI : MonoBehaviour
             rows[i].gameObject.SetActive(true);
             bool on = i == index;
             string count = counts[i] > 1 ? "  ×" + counts[i] : "";
-            rows[i].text = (on ? "▶  " : "　  ") + names[i] + count;
+            rows[i].text = (on ? "▶    " : "　    ") + names[i] + count;
+
+            if (i < rowIcons.Count)
+            {
+                var icon = ItemIcons.Load(ids[i]);
+                rowIcons[i].sprite = icon;
+                rowIcons[i].enabled = icon != null;
+                rowIcons[i].color = on ? Color.white : new Color(1f, 1f, 1f, 0.65f);
+            }
             rows[i].color = on ? new Color(1f, 0.9f, 0.55f) : new Color(0.78f, 0.8f, 0.85f);
         }
 
@@ -223,5 +256,84 @@ public class InventoryUI : MonoBehaviour
         {
             ShelterHUD.Instance.Toast(text != null ? text : "「" + name + "」现在还用不上");
         }
+    }
+
+    // ══════════ 检视模式 ══════════
+    public void BeginReview(string[] itemIds, string[] texts, System.Action onDone)
+    {
+        EnsureUI();
+        reviewIds = itemIds ?? new string[0];
+        reviewTexts = texts ?? new string[0];
+        reviewSeen = new bool[reviewIds.Length];
+        reviewDone = onDone;
+        ReviewActive = true;
+
+        ids.Clear(); names.Clear(); counts.Clear();
+        var progress = GameProgress.Ensure();
+        for (int i = 0; i < reviewIds.Length; i++)
+        {
+            ids.Add(reviewIds[i]);
+            names.Add(progress.ItemName(reviewIds[i]));
+            counts.Add(1);
+        }
+        index = 0;
+
+        IsOpen = true;
+        panel.gameObject.SetActive(true);
+        Refresh();
+
+        player = FindObjectOfType<ShelterPlayer>();
+        if (player != null) player.InputEnabled = false;
+        if (ShelterHUD.Instance != null) ShelterHUD.Instance.SetPrompt(null);
+        if (footer != null) footer.text = "W / S 选择　空格 查看　（看完三个就会收起来）";
+    }
+
+    public void ReviewMove(int delta)
+    {
+        if (!ReviewActive || ids.Count == 0) return;
+        index = (index + delta + ids.Count) % ids.Count;
+        Refresh();
+        if (footer != null) footer.text = "「" + names[index] + "」　W / S 选择　空格 查看";
+    }
+
+    /// <summary>查看当前物品：说一句话；全部看完返回 true 并自动收尾。</summary>
+    public bool ReviewView()
+    {
+        if (!ReviewActive || ids.Count == 0) return false;
+
+        string id = ids[index];
+        string name = names[index];
+        string text = null;
+        for (int i = 0; i < reviewIds.Length && i < reviewTexts.Length; i++)
+        {
+            if (reviewIds[i] == id) { text = reviewTexts[i]; break; }
+        }
+        if (string.IsNullOrEmpty(text)) text = "「" + name + "」——看不太懂，但心里有点发紧。";
+
+        if (ShelterDialogue.Instance != null)
+            ShelterDialogue.Instance.Show(name, new[] { text });
+        else if (ShelterHUD.Instance != null)
+            ShelterHUD.Instance.Toast(text);
+
+        for (int i = 0; i < reviewIds.Length; i++)
+            if (reviewIds[i] == id) reviewSeen[i] = true;
+
+        bool all = true;
+        for (int i = 0; i < reviewSeen.Length; i++) if (!reviewSeen[i]) { all = false; break; }
+        if (all) { EndReview(); return true; }
+        return false;
+    }
+
+    public void EndReview()
+    {
+        if (!ReviewActive) return;
+        ReviewActive = false;
+        IsOpen = false;
+        if (panel != null) panel.gameObject.SetActive(false);
+        if (player != null) player.InputEnabled = true;
+
+        var done = reviewDone;
+        reviewDone = null;
+        if (done != null) done();
     }
 }
