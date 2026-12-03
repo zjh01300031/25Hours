@@ -14,8 +14,22 @@ public class AppBoot : MonoBehaviour
     int frames;
     float worst;
 
+    static bool sceneHook;
+
     void Awake()
     {
+        if (!sceneHook)
+        {
+            sceneHook = true;
+            PlayerPrefs.SetString("25h.curScene", UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += (sc, mode) =>
+            {
+                PlayerPrefs.SetString("25h.prevScene", PlayerPrefs.GetString("25h.curScene", ""));
+                PlayerPrefs.SetString("25h.curScene", sc.name);
+                PlayerPrefs.Save();
+            };
+        }
+
         if (TutorialShot.Requested) new GameObject("TutShot").AddComponent<TutorialShot>();
         QualitySettings.vSyncCount = 1;
         Application.targetFrameRate = -1;

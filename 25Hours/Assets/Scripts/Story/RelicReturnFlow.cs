@@ -60,7 +60,7 @@ public class RelicReturnFlow : MonoBehaviour
         if (npc == null) npc = GetComponent<ChoiceNpc>();
 
         var progress = GameProgress.Ensure();
-        string last = PlayerPrefs.GetString("25h.lastScene", "");
+        string last = PlayerPrefs.GetString("25h.prevScene", PlayerPrefs.GetString("25h.lastScene", ""));
         bool fromTutorial2 = last == "Board_Tutorial_02";
         bool flagOk = progress.HasFlag(requireFlag) || fromTutorial2;
         Debug.Log("[RelicFlow] 启动检查：lastScene=" + last + " requireFlag(" + requireFlag + ")="

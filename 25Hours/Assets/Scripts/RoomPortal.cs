@@ -56,7 +56,11 @@ public class RoomPortal : MonoBehaviour
         {
             var sr = gameObject.AddComponent<SpriteRenderer>();
             // 用 Unity 自带的那块九宫格图，Sliced 才能按 size 拉成一根门
-            sr.sprite = Resources.GetBuiltinResource<Sprite>("UI/Skin/UISprite.psd");
+            var tex = new Texture2D(8, 8, TextureFormat.RGBA32, false);
+        var px = new Color32[64];
+        for (int i = 0; i < px.Length; i++) px[i] = new Color32(255, 255, 255, 255);
+        tex.SetPixels32(px); tex.Apply();
+        sr.sprite = Sprite.Create(tex, new Rect(0, 0, 8, 8), new Vector2(0.5f, 0.5f), 8f);
             sr.drawMode = SpriteDrawMode.Sliced;
             sr.size = size;
             sr.color = color;
