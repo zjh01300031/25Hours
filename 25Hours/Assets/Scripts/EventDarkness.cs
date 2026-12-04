@@ -27,6 +27,17 @@ public class EventDarkness : MonoBehaviour
 
     void Start()
     {
+        // 事件一打完之后，这层不再黑暗
+        if (GameProgress.Ensure().IsEventCleared("board_01"))
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+        Init();
+    }
+
+    void Init()
+    {
         cam = Camera.main;
         if (cam != null)
         {

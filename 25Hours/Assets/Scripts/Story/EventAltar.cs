@@ -117,6 +117,7 @@ public class EventAltar : InteractableBase
         if (done) { if (floatText != null) floatText.text = ""; return; }
 
         bool near = InRange();
+        if (near) LockMove(true);   // 碰到祭台就不能再走，只能交互
         if (floatCanvas != null && floatCanvas.gameObject.activeSelf != (near && !busy))
         {
             floatCanvas.gameObject.SetActive(near && !busy);
@@ -195,6 +196,14 @@ public class EventAltar : InteractableBase
             SayClose();
             yield return null;
         }
+    }
+
+    void LockMove(bool lockIt)
+    {
+        var top = FindObjectOfType<TopDownPlayer>();
+        if (top != null) top.inputEnabled = !lockIt;
+        var sp = FindObjectOfType<ShelterPlayer>();
+        if (sp != null) sp.InputEnabled = !lockIt;
     }
 
     void SayOpen(string line)
