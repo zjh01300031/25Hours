@@ -1,0 +1,435 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+/// <summary>
+/// 事件里的祭台：靠近出字 → 空格逐句 → 二选一 → 各自的台词 → 再一段对话 →
+/// 投入背包里的一件东西（有提示）→ 进入指定棋盘。
+///
+/// 所有文字都是 Inspector 字段；面板 / 浮空字 / 判定圈都是运行时自建。
+/// </summary>
+public class EventAltar : InteractableBase
+{
+    [Header("靠近时的浮空字")]
+    [TextArea(1, 3)] public string approachLine = "石台上有一个浅浅的凹槽。";
+    public int floatFontSize = 40;
+    public float floatTextHeight = 1.25f;
+    public float floatTextWidth = 6f;
+    public Color floatTextColor = new Color(0.98f, 0.90f, 0.70f, 1f);
+
+    [Header("第一段对话（空格一句一句过）")]
+    public string speaker = "旁白";
+    [TextArea(1, 3)] public string[] lines = new string[]
+    {
+        "石台是暖的，像刚有人把手放在上面。",
+        "凹槽的形状很奇怪，不像钥匙孔。",
+    };
+
+    [Header("二选一")]
+    public string choiceTitle = "你要怎么做？";
+    public string optionA = "把手放上去";
+    public string optionB = "先看看别处";
+    [TextArea(1, 3)] public string[] replyA = new string[]
+    {
+        "石台抖了一下，像在回应你。",
+    };
+    [TextArea(1, 3)] public string[] replyB = new string[]
+    {
+        "你绕了一圈，什么也没找到。",
+        "最后还是把手放了回去。",
+    };
+
+    [Header("选完之后的收束对话")]
+    [TextArea(1, 3)] public string[] afterLines = new string[]
+    {
+        "凹槽里出现一道光，似乎在等什么东西。",
+    };
+
+    [Header("投入物品")]
+    public string offerTitle = "投入一件物品";
+    public string offerHint = "W / S 选择　空格 投入　Esc 取消";
+    public string emptyBagText = "背包里空空的，什么也没有。";
+    [TextArea(1, 3)] public string offerText = "东西沉下去了。石台亮了一瞬。";
+
+    [Header("进入棋盘")]
+    public string targetScene = "Board_01";
+    public string doneFlag = "event_altar_done";
+
+    [Header("外观（运行时自动搭）")]
+    public float detectRadius = 2.2f;
+    public Color bodyColor = new Color(0.80f, 0.74f, 0.55f, 1f);
+    public Color glowColor = new Color(1f, 0.88f, 0.55f, 0.30f);
+    public Vector2 size = new Vector2(1.0f, 0.7f);
+
+    // ---- 运行时 ----
+    Transform visual;
+    SpriteRenderer body;
+    SpriteRenderer glow;
+    Canvas floatCanvas;
+    Text floatText;
+    Canvas choiceCanvas;
+    RectTransform choicePanel;
+    Text choiceTitleText;
+    readonly List<Text> optionRows = new List<Text>();
+    Canvas offerCanvas;
+    RectTransform offerPanel;
+    Text offerTitleText;
+    Text offerHintText;
+    readonly List<Text> offerRows = new List<Text>();
+
+    readonly List<string> pickIds = new List<string>();
+    readonly List<string> pickNames = new List<string>();
+
+    bool busy;
+    bool offering;
+    bool done;
+    int cursor;
+
+    static Sprite whiteSprite;
+    static Font fontCache;
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        var col = GetComponent<CircleCollider2D>();
+        if (col == null) col = gameObject.AddComponent<CircleCollider2D>();
+        col.isTrigger = true;
+        col.radius = detectRadius;
+
+        MakeVisual();
+        MakeFloatText();
+    }
+
+    void Start()
+    {
+        done = GameProgress.Ensure().HasFlag(doneFlag);
+    }
+
+    void Update()
+    {
+        if (done) { if (floatText != null) floatText.text = ""; return; }
+
+        bool near = InRange();
+        if (floatCanvas != null && floatCanvas.gameObject.activeSelf != (near && !busy))
+        {
+            floatCanvas.gameObject.SetActive(near && !busy);
+            if (floatText != null) floatText.text = approachLine;
+        }
+
+        if (offering) { UpdateOffer(); return; }
+        if (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) { UpdateChoice(); return; }
+
+        if (near && !busy && !ShelterDialogue.IsOpen && Input.GetKeyDown(KeyCode.Space))
+        {
+            StartCoroutine(Run(FindObjectOfType<ShelterPlayer>()));
+        }
+    }
+
+    public override void Interact(ShelterPlayer player)
+    {
+        if (done || busy) return;
+        StartCoroutine(Run(player));
+    }
+
+    IEnumerator Run(ShelterPlayer player)
+    {
+        busy = true;
+        InputGate.Blocked = true;
+        if (player != null) player.InputEnabled = false;
+        var top = FindObjectOfType<TopDownPlayer>();
+        if (top != null) top.inputEnabled = false;
+
+        yield return ShowDialogue(lines);
+        yield return null;
+
+        // ---- 二选一 ----
+        OpenChoice();
+        while (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) yield return null;
+        var chosen = cursor == 0 ? replyA : replyB;
+
+        yield return null;
+        yield return ShowDialogue(chosen);
+        yield return null;
+        yield return ShowDialogue(afterLines);
+        yield return null;
+
+        // ---- 投物 ----
+        bool offered = false;
+        OpenOffer();
+        while (offering) yield return null;
+        offered = cursor >= 0 && pickIds.Count > 0;
+
+        if (offered)
+        {
+            if (ShelterDialogue.Instance != null)
+                ShelterDialogue.Instance.Show(speaker, new[] { offerText });
+            GameProgress.Ensure().SetFlag(doneFlag);
+            done = true;
+            yield return new WaitForSeconds(0.2f);
+            while (ShelterDialogue.IsOpen) yield return null;
+            SceneFade.FadeTo(targetScene, 0.5f, 0.5f, 0.8f);
+            yield break;
+        }
+
+        InputGate.Blocked = false;
+        if (player != null) player.InputEnabled = true;
+        var top2 = FindObjectOfType<TopDownPlayer>();
+        if (top2 != null) top2.inputEnabled = true;
+        busy = false;
+    }
+
+    IEnumerator ShowDialogue(string[] list)
+    {
+        if (list == null || list.Length == 0) yield break;
+        var dlg = ShelterDialogue.Instance;
+        if (dlg == null) yield break;
+        dlg.Show(speaker, list);
+        float guard = 0f;
+        while (ShelterDialogue.IsOpen && guard < 120f) { guard += Time.unscaledDeltaTime; yield return null; }
+        if (ShelterDialogue.IsOpen) dlg.Close();
+    }
+
+    // ---------------- 二选一面板 ----------------
+    void OpenChoice()
+    {
+        if (choiceCanvas == null) BuildChoice();
+        choiceTitleText.text = choiceTitle;
+        optionRows[0].text = "   " + optionA;
+        optionRows[1].text = "   " + optionB;
+        cursor = 0;
+        choiceCanvas.gameObject.SetActive(true);
+        RefreshChoice();
+    }
+
+    void UpdateChoice()
+    {
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) { cursor = 0; RefreshChoice(); }
+        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) { cursor = 1; RefreshChoice(); }
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))
+        {
+            choiceCanvas.gameObject.SetActive(false);
+        }
+    }
+
+    void RefreshChoice()
+    {
+        for (int i = 0; i < optionRows.Count; i++)
+        {
+            optionRows[i].color = i == cursor ? new Color(1f, 0.88f, 0.55f, 1f) : new Color(0.75f, 0.76f, 0.78f, 1f);
+        }
+    }
+
+    // ---------------- 投物面板 ----------------
+    void OpenOffer()
+    {
+        if (offerCanvas == null) BuildOffer();
+        pickIds.Clear(); pickNames.Clear();
+        var prog = GameProgress.Ensure();
+        if (prog != null)
+        {
+            foreach (var kv in prog.Items)
+            {
+                pickIds.Add(kv.Key);
+                pickNames.Add(prog.ItemName(kv.Key) + "  ×" + kv.Value);
+            }
+        }
+
+        offerTitleText.text = offerTitle;
+        offerHintText.text = offerHint;
+        for (int i = 0; i < offerRows.Count; i++)
+        {
+            bool on = i < pickNames.Count;
+            offerRows[i].gameObject.SetActive(on);
+            if (on) offerRows[i].text = "   " + pickNames[i];
+        }
+
+        if (pickNames.Count == 0)
+        {
+            offerTitleText.text = offerTitle + "　（" + emptyBagText + "）";
+        }
+
+        cursor = -1;
+        offering = true;
+        offerCanvas.gameObject.SetActive(true);
+        RefreshOffer();
+    }
+
+    void UpdateOffer()
+    {
+        if (pickNames.Count == 0)
+        {
+            if (Input.GetKeyDown(KeyCode.Escape)) { CloseOffer(); }
+            return;
+        }
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) { cursor = (cursor <= 0) ? pickNames.Count - 1 : cursor - 1; RefreshOffer(); }
+        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) { cursor = (cursor + 1) % pickNames.Count; RefreshOffer(); }
+        if (Input.GetKeyDown(KeyCode.Escape)) { cursor = -1; CloseOffer(); return; }
+        if (Input.GetKeyDown(KeyCode.Space) && cursor >= 0)
+        {
+            GameProgress.Ensure().RemoveItem(pickIds[cursor], 1);
+            CloseOffer();
+        }
+    }
+
+    void CloseOffer()
+    {
+        offering = false;
+        if (offerCanvas != null) offerCanvas.gameObject.SetActive(false);
+    }
+
+    void RefreshOffer()
+    {
+        for (int i = 0; i < offerRows.Count; i++)
+        {
+            if (!offerRows[i].gameObject.activeSelf) continue;
+            offerRows[i].color = i == cursor ? new Color(1f, 0.88f, 0.55f, 1f) : new Color(0.78f, 0.79f, 0.82f, 1f);
+        }
+    }
+
+    // ---------------- 搭 UI ----------------
+    void MakeVisual()
+    {
+        if (visual != null) return;
+        var root = new GameObject("图");
+        root.transform.SetParent(transform, false);
+        root.transform.localPosition = new Vector3(0f, size.y * 0.5f, 0f);
+        visual = root.transform;
+
+        var g = new GameObject("光");
+        g.transform.SetParent(visual, false);
+        glow = g.AddComponent<SpriteRenderer>();
+        glow.sprite = GlowSprite();
+        glow.color = glowColor;
+        glow.sortingOrder = 4;
+        g.transform.localScale = new Vector3(size.x * 2.2f, size.y * 2.2f, 1f);
+
+        var b = new GameObject("台");
+        b.transform.SetParent(visual, false);
+        body = b.AddComponent<SpriteRenderer>();
+        body.sprite = WhiteSprite();
+        body.color = bodyColor;
+        body.sortingOrder = 5;
+        b.transform.localScale = new Vector3(size.x, size.y, 1f);
+    }
+
+    void MakeFloatText()
+    {
+        if (floatCanvas != null) return;
+        var go = new GameObject("浮字");
+        go.transform.SetParent(transform, false);
+        go.transform.localPosition = new Vector3(0f, size.y + floatTextHeight, 0f);
+        floatCanvas = go.AddComponent<Canvas>();
+        floatCanvas.renderMode = RenderMode.WorldSpace;
+        var rt = (RectTransform)go.transform;
+        rt.localScale = Vector3.one * 0.0035f;
+        rt.sizeDelta = new Vector2(floatTextWidth * 100f, 260f);
+        floatText = RuntimeUI.Label(go.transform, "字", "", floatFontSize, TextAnchor.MiddleCenter,
+            floatTextColor, UiFont(), new Vector2(floatTextWidth * 100f, 260f), Vector2.zero);
+        floatCanvas.gameObject.SetActive(false);
+    }
+
+    ShelterPlayer NearestPlayer()
+    {
+        var p = FindObjectOfType<ShelterPlayer>();
+        if (p != null)
+        {
+            float d1 = Vector2.Distance(p.transform.position, transform.position);
+            if (d1 <= detectRadius + 0.6f) return p;
+        }
+        var top = FindObjectOfType<TopDownPlayer>();
+        if (top != null)
+        {
+            float d2 = Vector2.Distance(top.transform.position, transform.position);
+            if (d2 <= detectRadius + 0.6f) return null; // 俯视关卡里用 below 的 InRange 判断
+        }
+        return null;
+    }
+
+    bool InRange()
+    {
+        var p = FindObjectOfType<ShelterPlayer>();
+        if (p != null && Vector2.Distance(p.transform.position, transform.position) <= detectRadius + 0.6f) return true;
+        var top = FindObjectOfType<TopDownPlayer>();
+        if (top != null && Vector2.Distance(top.transform.position, transform.position) <= detectRadius + 0.6f) return true;
+        return false;
+    }
+
+    void BuildChoice()
+    {
+        choiceCanvas = RuntimeUI.CreateCanvas("祭台选项", 300);
+        choicePanel = RuntimeUI.Panel(choiceCanvas.transform, "底板",
+            new Vector2(760f, 300f), Vector2.zero, new Color(0.04f, 0.05f, 0.07f, 0.94f));
+        choiceTitleText = RuntimeUI.Label(choicePanel, "标题", "", 34, TextAnchor.MiddleCenter,
+            new Color(0.95f, 0.90f, 0.78f, 1f), UiFont(), new Vector2(700f, 60f), new Vector2(0f, 100f));
+        optionRows.Clear();
+        for (int i = 0; i < 2; i++)
+        {
+            var row = RuntimeUI.Label(choicePanel, "选项_" + i, "", 32, TextAnchor.MiddleLeft,
+                new Color(0.78f, 0.79f, 0.82f, 1f), UiFont(), new Vector2(660f, 56f), new Vector2(0f, 20f - i * 62f));
+            optionRows.Add(row);
+        }
+        RuntimeUI.Label(choicePanel, "提示", "W / S 选择　空格 确定", 22, TextAnchor.MiddleCenter,
+            new Color(0.6f, 0.62f, 0.66f, 1f), UiFont(), new Vector2(700f, 40f), new Vector2(0f, -120f));
+        choiceCanvas.gameObject.SetActive(false);
+    }
+
+    void BuildOffer()
+    {
+        offerCanvas = RuntimeUI.CreateCanvas("祭台投入", 310);
+        offerPanel = RuntimeUI.Panel(offerCanvas.transform, "底板",
+            new Vector2(760f, 520f), Vector2.zero, new Color(0.04f, 0.05f, 0.07f, 0.95f));
+        offerTitleText = RuntimeUI.Label(offerPanel, "标题", "", 32, TextAnchor.MiddleCenter,
+            new Color(0.95f, 0.90f, 0.78f, 1f), UiFont(), new Vector2(700f, 56f), new Vector2(0f, 210f));
+        offerHintText = RuntimeUI.Label(offerPanel, "提示", "", 22, TextAnchor.MiddleCenter,
+            new Color(0.6f, 0.62f, 0.66f, 1f), UiFont(), new Vector2(700f, 40f), new Vector2(0f, -215f));
+        offerRows.Clear();
+        for (int i = 0; i < 8; i++)
+        {
+            var row = RuntimeUI.Label(offerPanel, "物品_" + i, "", 30, TextAnchor.MiddleLeft,
+                new Color(0.78f, 0.79f, 0.82f, 1f), UiFont(), new Vector2(640f, 48f), new Vector2(0f, 150f - i * 46f));
+            offerRows.Add(row);
+        }
+        offerCanvas.gameObject.SetActive(false);
+    }
+
+    static Font UiFont()
+    {
+        if (fontCache != null) return fontCache;
+        fontCache = Resources.Load<Font>("Fonts/SimHei");
+        if (fontCache == null) fontCache = UnityEngine.Font.CreateDynamicFontFromOSFont("SimHei", 40);
+        return fontCache;
+    }
+
+    static Sprite WhiteSprite()
+    {
+        if (whiteSprite != null) return whiteSprite;
+        var tex = new Texture2D(4, 4, TextureFormat.RGBA32, false);
+        var px = new Color32[16];
+        for (int i = 0; i < px.Length; i++) px[i] = new Color32(255, 255, 255, 255);
+        tex.SetPixels32(px); tex.Apply(); tex.filterMode = FilterMode.Bilinear;
+        whiteSprite = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f, 0, SpriteMeshType.FullRect);
+        return whiteSprite;
+    }
+
+    static Sprite GlowSprite()
+    {
+        const int N = 64;
+        var tex = new Texture2D(N, N, TextureFormat.RGBA32, false);
+        var px = new Color32[N * N];
+        for (int y = 0; y < N; y++)
+            for (int x = 0; x < N; x++)
+            {
+                float nx = (x + 0.5f) / N * 2f - 1f;
+                float ny = (y + 0.5f) / N * 2f - 1f;
+                float d = Mathf.Sqrt(nx * nx + ny * ny);
+                float a = Mathf.Clamp01(1f - d);
+                a = a * a;
+                px[y * N + x] = new Color32(255, 255, 255, (byte)(a * 255f));
+            }
+        tex.SetPixels32(px); tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), N, 0, SpriteMeshType.FullRect);
+    }
+}

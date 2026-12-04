@@ -47,6 +47,19 @@ public class ShotRunner : MonoBehaviour
             yield return null;
         }
 
+        // -altar：把玩家挪到祭台旁边，方便截图看效果
+        if (!string.IsNullOrEmpty(Arg("-altar")))
+        {
+            var altar = FindObjectOfType<EventAltar>();
+            var top = FindObjectOfType<TopDownPlayer>();
+            if (altar != null && top != null)
+            {
+                top.transform.position = altar.transform.position + new Vector3(-1.4f, 0f, 0f);
+                Debug.Log("[截图] 玩家挪到祭台旁 " + top.transform.position);
+            }
+            yield return new WaitForSeconds(0.8f);
+        }
+
         if (string.IsNullOrEmpty(path)) yield break;
         Debug.Log("[截图] 启动 " + path + " scene=" + SceneManager.GetActiveScene().name);
         yield return new WaitForSeconds(1.8f);
