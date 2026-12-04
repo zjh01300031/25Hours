@@ -3369,8 +3369,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1851004354}
   - component: {fileID: 1851004355}
-  m_Layer: 0
-  m_Name: GameObject
+  m_Layer: 8
+  m_Name: 平台顶_落脚
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

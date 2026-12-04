@@ -76,6 +76,9 @@ public class ShelterPlayer : MonoBehaviour
     [System.NonSerialized] public float dbgLastVelX;
     [System.NonSerialized] public string dbgFixedInfo = "";
     [System.NonSerialized] public bool dbgLogMove;
+    Vector2 lastFixedPos;
+    float stuckTimer;
+    bool stuckWarned;
     float dbgLogTimer;
     float facing = 1f;
     Vector3 spriteBasePos;
@@ -282,6 +285,27 @@ public class ShelterPlayer : MonoBehaviour
                     rb.velocity.x, rb.velocity.y, rb.position.x, rb.position.y,
                     InputEnabled, InputGate.Blocked, Time.timeScale, rb.simulated, rb.IsSleeping()));
             }
+        }
+
+        // 兜底：速度明明不是 0，位置却不动（物理没积分 / 被冻住），就手动推着走
+        float moved = (rb.position - lastFixedPos).magnitude;
+        lastFixedPos = rb.position;
+        if (Mathf.Abs(horizontal) > 0.01f && rb.velocity.magnitude > 0.5f && moved < 0.0005f)
+        {
+            stuckTimer += Time.fixedDeltaTime;
+            if (stuckTimer > 0.25f)
+            {
+                rb.position = rb.position + new Vector2(horizontal * moveSpeed * Time.fixedDeltaTime, 0f);
+                if (!stuckWarned)
+                {
+                    stuckWarned = true;
+                    Debug.LogWarning("[移动兜底] 刚体没在积分，改成手动位移");
+                }
+            }
+        }
+        else
+        {
+            stuckTimer = 0f;
         }
 
         if (grounded) coyote = coyoteTime;
