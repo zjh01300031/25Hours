@@ -3431,6 +3431,86 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2000000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2000000002}
+  - component: {fileID: 2000000003}
+  m_Layer: 9
+  m_Name: "\u796D\u53F0"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2000000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.5, y: -2.95, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u8749\u86F9"
+  verb: "\u67E5\u770B"
+  highlight: {fileID: 0}
+  approachLine: "\u5FAE\u5F31\u7684\u706F\u5149\u968F\u7740\u98A4\u52A8\u7684\u6C14\u606F\u5FFD\u660E\u5FFD\u6697"
+  floatFontSize: 88
+  floatTextHeight: 1
+  floatTextWidth: 6
+  floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
+  speaker: ' '
+  lines:
+  - "\u4F60\uFF1A\u6709\u4EC0\u4E48\u4E0D\u5F97\u4E86\u7684\u4E1C\u897F\u5728\u524D\u9762\uFF0C\u73B0\u5728\u597D\u50CF\u8FC7\u4E0D\u53BB\n\uFF08\u6307\u5C16\u6709\u4E9B\u53D1\u75D2\uFF09"
+  - "\u65C1\u767D\uFF1A\u8981\u518D\u9760\u8FD1\u4E9B\u5417"
+  choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
+  optionA: "\u7F13\u6162\u9760\u8FD1"
+  optionB: "\u5C0F\u5FC3\u4F38\u624B"
+  replyA:
+  - "\u4E00\u56E2\u9ED1\u5F71\u6084\u6084\u5730\u547C\u5438\u7740"
+  replyB:
+  - "\u4E00\u9897\u6BDB\u8338\u7684\u5FC3\u810F\u5C0F\u5FC3\u5730\u8DF3\u52A8\u7740"
+  afterLines:
+  - "\u624B\u4E2D\u7684\u4EBA\u5076\u4EEC\u4F3C\u4E4E\u6709\u4E9B\u6643\u52A8"
+  - "\u4F60\uFF1A\uFF01\uFF01\uFF01"
+  - "\u5B83\uFF1A\u597D\u4EAE\uFF0C\u4E0D\u8981\u518D\u8FC7\u6765\u4E86"
+  - "\u4F60\uFF1A\u770B\u6765\u5C31\u662F\u8FD9\u91CC\u4E86"
+  - "\u4F60\uFF1A\u4E0D\u77E5\u9053\u600E\u4E48\u8FC7\u53BB"
+  - "\u4F60\uFF1A\u4E5F\u8BB8\u662F\u65F6\u5019\u7528\u8FD9\u4EBA\u5076\u4E86"
+  offerTitle: "\u9009\u62E9\u54EA\u4E2A\u4EBA\u5076"
+  offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
+  emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
+  offerText: "\u7D27\u5F20\u7684\u4EBA\u5076\u88AB\u4F60\u4E22\u4E86\u8FDB\u53BB"
+  targetScene: Board_01
+  doneFlag: event_altar_done
+  detectRadius: 2.2
+  bodyColor: {r: 0.8, g: 0.74, b: 0.55, a: 1}
+  glowColor: {r: 1, g: 0.88, b: 0.55, a: 0.3}
+  size: {x: 1, y: 0.7}
 --- !u!1 &2065580311
 GameObject:
   m_ObjectHideFlags: 0
@@ -3643,79 +3723,4 @@ SceneRoots:
   - {fileID: 828338465}
   - {fileID: 1518194281}
   - {fileID: 1900000002}
---- !u!1 &2000000001
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2000000002}
-  - component: {fileID: 2000000003}
-  m_Layer: 9
-  m_Name: "\u796D\u53F0"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2000000002
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000001}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.5, y: -2.95, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2000000003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  displayName: "\u796D\u53F0"
-  verb: "\u67E5\u770B"
-  highlight: {fileID: 0}
-  approachLine: "\u77F3\u53F0\u4E0A\u6709\u4E00\u4E2A\u6D45\u6D45\u7684\u51F9\u69FD\u3002"
-  floatFontSize: 40
-  floatTextHeight: 1.25
-  floatTextWidth: 6
-  floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
-  speaker: "\u65C1\u767D"
-  lines:
-  - "\u77F3\u53F0\u662F\u6696\u7684\uFF0C\u50CF\u521A\u6709\u4EBA\u628A\u624B\u653E\u5728\u4E0A\u9762\u3002"
-  - "\u51F9\u69FD\u7684\u5F62\u72B6\u5F88\u5947\u602A\uFF0C\u4E0D\u50CF\u94A5\u5319\u5B54\u3002"
-  choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
-  optionA: "\u628A\u624B\u653E\u4E0A\u53BB"
-  optionB: "\u5148\u770B\u770B\u522B\u5904"
-  replyA:
-  - "\u77F3\u53F0\u6296\u4E86\u4E00\u4E0B\uFF0C\u50CF\u5728\u56DE\u5E94\u4F60\u3002"
-  replyB:
-  - "\u4F60\u7ED5\u4E86\u4E00\u5708\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u627E\u5230\u3002"
-  - "\u6700\u540E\u8FD8\u662F\u628A\u624B\u653E\u4E86\u56DE\u53BB\u3002"
-  afterLines:
-  - "\u51F9\u69FD\u91CC\u51FA\u73B0\u4E00\u9053\u5149\uFF0C\u4F3C\u4E4E\u5728\u7B49\u4EC0\u4E48\u4E1C\u897F\u3002"
-  offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
-  offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
-  emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
-  offerText: "\u4E1C\u897F\u6C89\u4E0B\u53BB\u4E86\u3002\u77F3\u53F0\u4EAE\u4E86\u4E00\u77AC\u3002"
-  targetScene: Board_01
-  doneFlag: event_altar_done
-  detectRadius: 2.2
-  bodyColor: {r: 0.8, g: 0.74, b: 0.55, a: 1}
-  glowColor: {r: 1, g: 0.88, b: 0.55, a: 0.3}
-  size: {x: 1, y: 0.7}
+  - {fileID: 2000000002}

@@ -86,6 +86,7 @@ public class EventAltar : InteractableBase
     bool offering;
     bool done;
     int cursor;
+    int armFrame;   // 面板刚打开的这几帧不收按键，免得对话那一记空格顺带选了
 
     static Sprite whiteSprite;
     static Font fontCache;
@@ -200,12 +201,14 @@ public class EventAltar : InteractableBase
         optionRows[0].text = "   " + optionA;
         optionRows[1].text = "   " + optionB;
         cursor = 0;
+        armFrame = Time.frameCount + 2;
         choiceCanvas.gameObject.SetActive(true);
         RefreshChoice();
     }
 
     void UpdateChoice()
     {
+        if (Time.frameCount <= armFrame) return;
         if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) { cursor = 0; RefreshChoice(); }
         if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) { cursor = 1; RefreshChoice(); }
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))
@@ -253,12 +256,14 @@ public class EventAltar : InteractableBase
 
         cursor = -1;
         offering = true;
+        armFrame = Time.frameCount + 2;
         offerCanvas.gameObject.SetActive(true);
         RefreshOffer();
     }
 
     void UpdateOffer()
     {
+        if (Time.frameCount <= armFrame) return;
         if (pickNames.Count == 0)
         {
             if (Input.GetKeyDown(KeyCode.Escape)) { CloseOffer(); }
