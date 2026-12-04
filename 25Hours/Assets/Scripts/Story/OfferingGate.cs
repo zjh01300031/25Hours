@@ -54,6 +54,11 @@ public class OfferingGate : InteractableBase
     [Tooltip("献过之后记一个标记，留空则不记（下次进来又是满的）")]
     public string doneFlag = "offering_event_01";
 
+    [Tooltip("要等这个标记完成才能交互（空 = 一开始就能）")]
+    public string requireFlag = "tut02_done";
+    [Tooltip("还没解锁时说的那句话（空 = 不提示）")]
+    public string lockedLine = "石台还没有反应。这里似乎还不到时候。";
+
     [Header("外观（运行时自动搭）")]
     public Vector2 size = new Vector2(0.8f, 1.5f);
     public Color bodyColor = new Color(0.86f, 0.72f, 0.42f, 1f);
@@ -144,9 +149,15 @@ public class OfferingGate : InteractableBase
             floatCanvas.gameObject.SetActive(near);
     }
 
+    bool Unlocked()
+    {
+        if (string.IsNullOrEmpty(requireFlag)) return true;
+        return GameProgress.Ensure().HasFlag(requireFlag);
+    }
+
     public override bool CanInteract
     {
-        get { return !done; }
+        get { return !done; }   // 锁着也给提示条，按下去只说一句
     }
 
     public override void Interact(ShelterPlayer player)
@@ -154,6 +165,12 @@ public class OfferingGate : InteractableBase
         if (done)
         {
             if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(doneText);
+            return;
+        }
+        if (!Unlocked())
+        {
+            if (!string.IsNullOrEmpty(lockedLine) && ShelterHUD.Instance != null)
+                ShelterHUD.Instance.Toast(lockedLine);
             return;
         }
 
@@ -316,11 +333,11 @@ public class OfferingGate : InteractableBase
         if (panelCanvas != null) return;
 
         panelCanvas = RuntimeUI.CreateCanvas("献祭面板", 75);
-        panelCanvas.transform.SetParent(transform, false);
-        panelCanvas.transform.localScale = Vector3.one * Mathf.Max(0.2f, panelScale);
 
         panel = RuntimeUI.Panel(panelCanvas.transform, "面板", new Vector2(820f, 560f), Vector2.zero,
             new Color(0.05f, 0.06f, 0.08f, 0.96f));
+        // 想整体缩放就缩面板本身，别动画布
+        panel.localScale = Vector3.one * Mathf.Max(0.2f, panelScale);
 
         titleText = RuntimeUI.Label(panel, "标题", panelTitle, 34, TextAnchor.MiddleCenter,
             new Color(0.98f, 0.84f, 0.46f), ResolveFont(), new Vector2(740f, 48f), new Vector2(0f, 240f));
