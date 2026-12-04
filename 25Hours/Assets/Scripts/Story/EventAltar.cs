@@ -323,16 +323,19 @@ public class EventAltar : InteractableBase
     void MakeFloatText()
     {
         if (floatCanvas != null) return;
-        var go = new GameObject("浮字");
-        go.transform.SetParent(transform, false);
-        go.transform.localPosition = new Vector3(0f, size.y + floatTextHeight, 0f);
-        floatCanvas = go.AddComponent<Canvas>();
-        floatCanvas.renderMode = RenderMode.WorldSpace;
-        var rt = (RectTransform)go.transform;
-        rt.localScale = Vector3.one * 0.0035f;
-        rt.sizeDelta = new Vector2(floatTextWidth * 100f, 260f);
-        floatText = RuntimeUI.Label(go.transform, "字", "", floatFontSize, TextAnchor.MiddleCenter,
-            floatTextColor, UiFont(), new Vector2(floatTextWidth * 100f, 260f), Vector2.zero);
+        // 屏幕下方固定位置（和底部提示条同一层），Overlay 画布最稳，不会被场景贴图盖住
+        floatCanvas = RuntimeUI.CreateCanvas("祭台浮字", 96);
+        var rt = (RectTransform)floatCanvas.transform;
+        rt.sizeDelta = new Vector2(1920f, 1080f);
+
+        floatText = RuntimeUI.Label(floatCanvas.transform, "字", "", floatFontSize, TextAnchor.MiddleCenter,
+            floatTextColor, UiFont(), new Vector2(1500f, 220f), new Vector2(0f, -250f));
+        floatText.lineSpacing = 1.25f;
+
+        var shadow = floatText.gameObject.AddComponent<Shadow>();
+        shadow.effectColor = new Color(0f, 0f, 0f, 0.9f);
+        shadow.effectDistance = new Vector2(2f, -2f);
+
         floatCanvas.gameObject.SetActive(false);
     }
 
@@ -366,7 +369,7 @@ public class EventAltar : InteractableBase
     {
         choiceCanvas = RuntimeUI.CreateCanvas("祭台选项", 300);
         choicePanel = RuntimeUI.Panel(choiceCanvas.transform, "底板",
-            new Vector2(760f, 300f), Vector2.zero, new Color(0.04f, 0.05f, 0.07f, 0.94f));
+            new Vector2(900f, 330f), new Vector2(0f, -170f), new Color(0.04f, 0.05f, 0.07f, 1f));
         choiceTitleText = RuntimeUI.Label(choicePanel, "标题", "", 34, TextAnchor.MiddleCenter,
             new Color(0.95f, 0.90f, 0.78f, 1f), UiFont(), new Vector2(700f, 60f), new Vector2(0f, 100f));
         optionRows.Clear();
@@ -385,7 +388,7 @@ public class EventAltar : InteractableBase
     {
         offerCanvas = RuntimeUI.CreateCanvas("祭台投入", 310);
         offerPanel = RuntimeUI.Panel(offerCanvas.transform, "底板",
-            new Vector2(760f, 520f), Vector2.zero, new Color(0.04f, 0.05f, 0.07f, 0.95f));
+            new Vector2(880f, 560f), new Vector2(0f, -60f), new Color(0.04f, 0.05f, 0.07f, 1f));
         offerTitleText = RuntimeUI.Label(offerPanel, "标题", "", 32, TextAnchor.MiddleCenter,
             new Color(0.95f, 0.90f, 0.78f, 1f), UiFont(), new Vector2(700f, 56f), new Vector2(0f, 210f));
         offerHintText = RuntimeUI.Label(offerPanel, "提示", "", 22, TextAnchor.MiddleCenter,
