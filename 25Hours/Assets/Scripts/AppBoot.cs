@@ -35,6 +35,7 @@ public class AppBoot : MonoBehaviour
         GameProgress.ClearPersistedFlags();
 
         if (TutorialShot.Requested) new GameObject("TutShot").AddComponent<TutorialShot>();
+        if (ShotRunner.Requested) ShotRunner.Spawn();
         QualitySettings.vSyncCount = 1;
         Application.targetFrameRate = -1;
         Time.fixedDeltaTime = 1f / 60f;
@@ -42,6 +43,7 @@ public class AppBoot : MonoBehaviour
         logFps = Array.IndexOf(Environment.GetCommandLineArgs(), "-fps") >= 0;
 
         AttachPlayerAnim();
+        AttachEventDarkness();
 
         SanitizeGhostColliders();
 
@@ -86,6 +88,16 @@ public class AppBoot : MonoBehaviour
             }
         }
         if (killed > 0) Debug.Log("[清障] 一共关掉 " + killed + " 个隐形碰撞");
+    }
+
+    /// <summary>事件场景：黑屏 + 主角身边一圈亮。</summary>
+    static void AttachEventDarkness()
+    {
+        string sc = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        if (sc != "Event_01" && sc != "Event_02") return;
+        if (UnityEngine.Object.FindObjectOfType<EventDarkness>() != null) return;
+        new GameObject("事件暗场").AddComponent<EventDarkness>();
+        Debug.Log("[暗场] 已经在 " + sc + " 挂上");
     }
 
     static void AttachPlayerAnim()
@@ -179,4 +191,5 @@ public class AppBoot : MonoBehaviour
             worst = 0f;
         }
     }
+
 }

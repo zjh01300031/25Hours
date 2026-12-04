@@ -1,0 +1,121 @@
+using UnityEngine;
+
+/// <summary>
+/// 事件场景「只有身边亮」：一张中间透明、四周全黑的正方形贴图盖在相机前面，
+/// 洞的中心每帧跟着玩家。纯 2D 贴图实现，不依赖光照/管线。
+/// </summary>
+public class EventDarkness : MonoBehaviour
+{
+    [Tooltip("洞的半径（世界单位）")]
+    public float radius = 3.2f;
+
+    [Tooltip("边缘过渡宽度（世界单位）")]
+    public float softness = 1.6f;
+
+    [Tooltip("最黑处的不透明度")]
+    [Range(0f, 1f)] public float darkness = 1f;
+
+    [Tooltip("要盖住场景里所有东西，给个比它们都高的值")]
+    public int sortingOrder = 120;
+
+    SpriteRenderer sr;
+    Camera cam;
+    Transform camT;
+    ShelterPlayer player;
+    TopDownPlayer topDown;
+    float cacheRadius = -1f, cacheSoft = -1f, cacheSize = -1f;
+
+    void Start()
+    {
+        cam = Camera.main;
+        if (cam != null)
+        {
+            camT = cam.transform;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = Color.black;
+        }
+        Build();
+        FindPlayer();
+    }
+
+    void Build()
+    {
+        if (cam == null) return;
+        var go = new GameObject("暗场");
+        go.transform.SetParent(transform, false);
+        sr = go.AddComponent<SpriteRenderer>();
+        sr.color = new Color(0f, 0f, 0f, darkness);
+        sr.sortingOrder = sortingOrder;
+        sr.sprite = MakeMask(radius, softness, Size());
+        cacheRadius = radius; cacheSoft = softness; cacheSize = Size();
+    }
+
+    float Size()
+    {
+        if (cam == null) return 30f;
+        float h = cam.orthographicSize * 2f;
+        float w = h * cam.aspect;
+        return Mathf.Sqrt(w * w + h * h) + 4f;   // 正方形，盖满整个对角线
+    }
+
+    static Sprite MakeMask(float r, float soft, float worldSize)
+    {
+        const int N = 256;
+        var tex = new Texture2D(N, N, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.filterMode = FilterMode.Bilinear;
+
+        float half = N * 0.5f;
+        float halfWorld = worldSize * 0.5f;
+        float holeFrac = Mathf.Clamp(r / Mathf.Max(0.01f, halfWorld), 0f, 0.99f);
+        float softFrac = Mathf.Max(0.002f, soft / Mathf.Max(0.01f, halfWorld));
+
+        var px = new Color32[N * N];
+        for (int y = 0; y < N; y++)
+        {
+            for (int x = 0; x < N; x++)
+            {
+                float dx = (x + 0.5f - half) / half;
+                float dy = (y + 0.5f - half) / half;
+                float d = Mathf.Sqrt(dx * dx + dy * dy);     // 0=中心, 1=边缘
+                float a = Mathf.Clamp01((d - holeFrac) / softFrac);
+                px[y * N + x] = new Color32(0, 0, 0, (byte)(a * 255f));
+            }
+        }
+        tex.SetPixels32(px);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), N, 0, SpriteMeshType.FullRect);
+    }
+
+    void FindPlayer()
+    {
+        player = FindObjectOfType<ShelterPlayer>();
+        topDown = FindObjectOfType<TopDownPlayer>();
+    }
+
+    void LateUpdate()
+    {
+        if (cam == null || sr == null) return;
+        if (player == null && topDown == null) FindPlayer();
+
+        float size = Size();
+        if (!Mathf.Approximately(cacheRadius, radius) || !Mathf.Approximately(cacheSoft, softness)
+            || !Mathf.Approximately(cacheSize, size))
+        {
+            cacheRadius = radius; cacheSoft = softness; cacheSize = size;
+            sr.sprite = MakeMask(radius, softness, size);
+        }
+
+        if (sr.transform.parent != camT)
+        {
+            sr.transform.SetParent(camT, false);
+            sr.transform.localRotation = Quaternion.identity;
+        }
+        sr.transform.localScale = new Vector3(size, size, 1f);
+
+        Transform who = player != null ? player.transform : (topDown != null ? topDown.transform : camT);
+        // 相机没旋转没缩放 → 玩家在相机空间的 xy 就是「相对画面中心」的偏移
+        Vector3 local = camT.InverseTransformPoint(new Vector3(who.position.x, who.position.y, camT.position.z));
+        sr.transform.localPosition = new Vector3(local.x, local.y, 1f);
+    }
+}
