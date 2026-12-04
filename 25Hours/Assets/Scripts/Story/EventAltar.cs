@@ -69,6 +69,9 @@ public class EventAltar : InteractableBase
     SpriteRenderer glow;
     Canvas floatCanvas;
     Text floatText;
+    Canvas sayCanvas;
+    Text saySpeaker;
+    Text sayBody;
     Canvas choiceCanvas;
     RectTransform choicePanel;
     Text choiceTitleText;
@@ -143,7 +146,7 @@ public class EventAltar : InteractableBase
         var top = FindObjectOfType<TopDownPlayer>();
         if (top != null) top.inputEnabled = false;
 
-        yield return ShowDialogue(lines);
+        yield return SayLines(lines);
         yield return null;
 
         // ---- 二选一 ----
@@ -152,9 +155,9 @@ public class EventAltar : InteractableBase
         var chosen = cursor == 0 ? replyA : replyB;
 
         yield return null;
-        yield return ShowDialogue(chosen);
+        yield return SayLines(chosen);
         yield return null;
-        yield return ShowDialogue(afterLines);
+        yield return SayLines(afterLines);
         yield return null;
 
         // ---- 投物 ----
@@ -165,12 +168,9 @@ public class EventAltar : InteractableBase
 
         if (offered)
         {
-            if (ShelterDialogue.Instance != null)
-                ShelterDialogue.Instance.Show(speaker, new[] { offerText });
+            yield return SayLines(new[] { offerText });
             GameProgress.Ensure().SetFlag(doneFlag);
             done = true;
-            yield return new WaitForSeconds(0.2f);
-            while (ShelterDialogue.IsOpen) yield return null;
             SceneFade.FadeTo(targetScene, 0.5f, 0.5f, 0.8f);
             yield break;
         }
@@ -182,15 +182,54 @@ public class EventAltar : InteractableBase
         busy = false;
     }
 
-    IEnumerator ShowDialogue(string[] list)
+    IEnumerator SayLines(string[] list)
     {
         if (list == null || list.Length == 0) yield break;
-        var dlg = ShelterDialogue.Instance;
-        if (dlg == null) yield break;
-        dlg.Show(speaker, list);
-        float guard = 0f;
-        while (ShelterDialogue.IsOpen && guard < 120f) { guard += Time.unscaledDeltaTime; yield return null; }
-        if (ShelterDialogue.IsOpen) dlg.Close();
+        foreach (var line in list)
+        {
+            if (string.IsNullOrEmpty(line)) continue;
+            SayOpen(line);
+            armFrame = Time.frameCount + 2;
+            while (Time.frameCount <= armFrame || !(Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
+                yield return null;
+            SayClose();
+            yield return null;
+        }
+    }
+
+    void SayOpen(string line)
+    {
+        if (sayCanvas == null) BuildSay();
+        saySpeaker.text = speaker;
+        sayBody.text = line;
+        sayCanvas.gameObject.SetActive(true);
+    }
+
+    void SayClose()
+    {
+        if (sayCanvas != null) sayCanvas.gameObject.SetActive(false);
+    }
+
+    void BuildSay()
+    {
+        sayCanvas = RuntimeUI.CreateCanvas("祭台对话", 320);
+        var rt = (RectTransform)sayCanvas.transform;
+        rt.sizeDelta = new Vector2(1920f, 1080f);
+
+        var panel = RuntimeUI.Panel(sayCanvas.transform, "对话框",
+            new Vector2(1360f, 240f), new Vector2(0f, -300f), new Color(0.04f, 0.05f, 0.07f, 1f));
+
+        saySpeaker = RuntimeUI.Label(panel, "名字", "", 28, TextAnchor.UpperLeft,
+            new Color(0.95f, 0.86f, 0.62f, 1f), UiFont(), new Vector2(1240f, 40f), new Vector2(0f, 78f));
+
+        sayBody = RuntimeUI.Label(panel, "台词", "", 34, TextAnchor.UpperLeft,
+            new Color(0.93f, 0.93f, 0.95f, 1f), UiFont(), new Vector2(1240f, 120f), new Vector2(0f, 0f));
+        sayBody.lineSpacing = 1.2f;
+
+        RuntimeUI.Label(panel, "提示", "空格 继续", 22, TextAnchor.LowerRight,
+            new Color(0.6f, 0.62f, 0.66f, 1f), UiFont(), new Vector2(1240f, 34f), new Vector2(0f, -88f));
+
+        sayCanvas.gameObject.SetActive(false);
     }
 
     // ---------------- 二选一面板 ----------------

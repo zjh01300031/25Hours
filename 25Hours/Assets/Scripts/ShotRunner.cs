@@ -60,6 +60,14 @@ public class ShotRunner : MonoBehaviour
             yield return new WaitForSeconds(0.8f);
         }
 
+        // -altartalk：自动开一次祭台流程，方便截图看对话/选项
+        if (!string.IsNullOrEmpty(Arg("-altartalk")))
+        {
+            var altar2 = FindObjectOfType<EventAltar>();
+            if (altar2 != null) altar2.Interact(null);
+            yield return new WaitForSeconds(1.0f);
+        }
+
         if (string.IsNullOrEmpty(path)) yield break;
         Debug.Log("[截图] 启动 " + path + " scene=" + SceneManager.GetActiveScene().name);
         yield return new WaitForSeconds(1.8f);
