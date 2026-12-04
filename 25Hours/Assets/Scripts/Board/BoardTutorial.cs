@@ -98,6 +98,9 @@ public class BoardTutorial : MonoBehaviour
         if (done || steps.Length == 0) return;
         if (index >= steps.Length) return;
         if (board != null && board.IsCleared) { Finish(); return; }
+        // 开场独白还挂着的时候，空格是在翻台词，不算「按了这一步的键」
+        if (BoardIntro.Talking) return;
+        if (board != null && board.inputLocked) return;
 
         if (!Input.GetKeyDown(steps[index].key)) return;
         index++;

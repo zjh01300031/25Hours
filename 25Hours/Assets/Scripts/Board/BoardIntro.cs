@@ -13,6 +13,9 @@ public class BoardIntro : MonoBehaviour
     public Font font;
     public bool lockBoardWhileTalking = true;
 
+    /// <summary>开场独白是否还挂着（其他脚本据此忽略按键）。</summary>
+    public static bool Talking { get; private set; }
+
     Canvas canvas;
     Text speakerText;
     Text bodyText;
@@ -24,6 +27,7 @@ public class BoardIntro : MonoBehaviour
         if (board == null) board = FindObjectOfType<PuzzleController>();
         if (lines == null || lines.Length == 0) { Finish(); return; }
         if (lockBoardWhileTalking && board != null) board.inputLocked = true;
+        Talking = true;
         Build();
         Show(0);
     }
@@ -101,6 +105,7 @@ public class BoardIntro : MonoBehaviour
     {
         if (canvas != null) Destroy(canvas.gameObject);
         canvas = null;
+        Talking = false;
         if (board != null) board.inputLocked = false;
         enabled = false;
     }
