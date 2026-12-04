@@ -75,6 +75,8 @@ public class ShelterPlayer : MonoBehaviour
     [System.NonSerialized] public float dbgLastHorizontal;
     [System.NonSerialized] public float dbgLastVelX;
     [System.NonSerialized] public string dbgFixedInfo = "";
+    [System.NonSerialized] public bool dbgLogMove;
+    float dbgLogTimer;
     float facing = 1f;
     Vector3 spriteBasePos;
     float walkTime;
@@ -155,6 +157,7 @@ public class ShelterPlayer : MonoBehaviour
     void Update()
     {
         dbgUpdateTicks++;
+        if (Input.GetKeyDown(KeyCode.F2)) { dbgLogMove = !dbgLogMove; Debug.Log("[移动日志] " + (dbgLogMove ? "开" : "关")); }
         if (InputGate.Blocked) { if (rb != null) rb.velocity = new Vector2(0f, rb.velocity.y); return; }
         if (transform.position.y < -30f)
         {
@@ -266,6 +269,19 @@ public class ShelterPlayer : MonoBehaviour
             rb.gravityScale = gravityScale;
             rb.velocity = new Vector2(horizontal * moveSpeed, rb.velocity.y);
             dbgLastVelX = rb.velocity.x;
+        }
+
+        if (dbgLogMove)
+        {
+            dbgLogTimer += Time.fixedDeltaTime;
+            if (dbgLogTimer >= 0.25f)
+            {
+                dbgLogTimer = 0f;
+                Debug.Log(string.Format("[移动] h={0:0.00} touch={1} g={2} n=({3:0.00},{4:0.00}) slope={5:0.00} onSlope={6} gs={7:0.00} vel=({8:0.00},{9:0.00}) pos=({10:0.00},{11:0.00}) in={12} gate={13} ts={14:0.00} sim={15} sleep={16}",
+                    horizontal, touching, grounded, cast.normal.x, cast.normal.y, slope, onSlope, rb.gravityScale,
+                    rb.velocity.x, rb.velocity.y, rb.position.x, rb.position.y,
+                    InputEnabled, InputGate.Blocked, Time.timeScale, rb.simulated, rb.IsSleeping()));
+            }
         }
 
         if (grounded) coyote = coyoteTime;
