@@ -56,5 +56,6 @@ public class DebugOverlay : MonoBehaviour
             rbInfo,
             box != null ? box.size.ToString() : "-",
             player.dbgUpdateTicks, player.dbgFixedTicks, player.dbgLastHorizontal, player.dbgLastVelX);
+        label.text += "\n" + player.dbgFixedInfo;
     }
 }

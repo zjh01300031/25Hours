@@ -74,6 +74,7 @@ public class ShelterPlayer : MonoBehaviour
     [System.NonSerialized] public int dbgFixedTicks;
     [System.NonSerialized] public float dbgLastHorizontal;
     [System.NonSerialized] public float dbgLastVelX;
+    [System.NonSerialized] public string dbgFixedInfo = "";
     float facing = 1f;
     Vector3 spriteBasePos;
     float walkTime;
@@ -245,6 +246,13 @@ public class ShelterPlayer : MonoBehaviour
         }
 
         bool onSlope = grounded && Mathf.Abs(slope) > 0.25f;
+
+        if (Time.frameCount % 10 == 0)
+        {
+            dbgFixedInfo = string.Format("touch={0} g={1} n=({2:0.00},{3:0.00}) slope={4:0.00} onSlope={5} gs={6:0.00} vel=({7:0.00},{8:0.00}) pos=({9:0.00},{10:0.00})",
+                touching, grounded, cast.normal.x, cast.normal.y, slope, onSlope, rb.gravityScale,
+                rb.velocity.x, rb.velocity.y, rb.position.x, rb.position.y);
+        }
 
         if (onSlope)
         {
