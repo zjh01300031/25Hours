@@ -53,6 +53,16 @@ public class EventAltar : InteractableBase
     public string emptyBagText = "背包里空空的，什么也没有。";
     [TextArea(1, 3)] public string offerText = "东西沉下去了。石台亮了一瞬。";
 
+    [Header("打完之后（棋盘 1 通关再来）")]
+    [Tooltip("这时候靠近显示的名字")]
+    public string brokenTitle = "破碎的蛹";
+    [Tooltip("这时候按空格说的台词")]
+    [TextArea(1, 3)] public string[] brokenLines = new string[]
+    {
+        "蛹壳裂开了，里面是空的。",
+        "只剩一点温热的壳，还贴在手心里。",
+    };
+
     [Header("进入棋盘")]
     public string targetScene = "Board_01";
     public string doneFlag = "event_altar_done";
@@ -114,10 +124,32 @@ public class EventAltar : InteractableBase
 
     void Update()
     {
-        if (done) { if (floatText != null) floatText.text = ""; return; }
+        // 献过东西之后，如果棋盘还没打完就不再多说；打完了走下面的「破碎的蛹」分支
+        if (done && !GameProgress.Ensure().IsEventCleared("board_01"))
+        {
+            if (floatCanvas != null) floatCanvas.gameObject.SetActive(false);
+            return;
+        }
 
         bool near = InRange();
-        if (near) LockMove(true);   // 碰到祭台就不能再走，只能交互
+        bool cleared = GameProgress.Ensure().IsEventCleared("board_01");
+
+        if (cleared)
+        {
+            LockMove(false);               // 通关之后随便走
+            if (floatCanvas != null && floatCanvas.gameObject.activeSelf != (near && !busy))
+            {
+                floatCanvas.gameObject.SetActive(near && !busy);
+                if (floatText != null) floatText.text = brokenTitle;
+            }
+            if (near && !busy && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
+            {
+                StartCoroutine(RunBroken());
+            }
+            return;
+        }
+
+        if (near) LockMove(true);   // 没通关时：碰到祭台就不能再走，只能交互
         if (floatCanvas != null && floatCanvas.gameObject.activeSelf != (near && !busy))
         {
             floatCanvas.gameObject.SetActive(near && !busy);
@@ -196,6 +228,13 @@ public class EventAltar : InteractableBase
             SayClose();
             yield return null;
         }
+    }
+
+    IEnumerator RunBroken()
+    {
+        busy = true;
+        yield return SayLines(brokenLines);
+        busy = false;
     }
 
     void LockMove(bool lockIt)
