@@ -65,6 +65,8 @@ public class EventAltar : InteractableBase
 
     [Header("进入棋盘")]
     public string targetScene = "Board_01";
+    [Tooltip("哪块棋盘通关之后，这里变成「破碎的蛹」")]
+    public string boardEventId = "board_01";
     public string doneFlag = "event_altar_done";
 
     [Header("外观（运行时自动搭）")]
@@ -125,14 +127,14 @@ public class EventAltar : InteractableBase
     void Update()
     {
         // 献过东西之后，如果棋盘还没打完就不再多说；打完了走下面的「破碎的蛹」分支
-        if (done && !GameProgress.Ensure().IsEventCleared("board_01"))
+        if (done && !GameProgress.Ensure().IsEventCleared(boardEventId))
         {
             if (floatCanvas != null) floatCanvas.gameObject.SetActive(false);
             return;
         }
 
         bool near = InRange();
-        bool cleared = GameProgress.Ensure().IsEventCleared("board_01");
+        bool cleared = GameProgress.Ensure().IsEventCleared(boardEventId);
 
         if (cleared)
         {
