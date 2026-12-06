@@ -3598,6 +3598,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1920523278
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1920523280}
+  - component: {fileID: 1920523279}
+  m_Layer: 0
+  m_Name: "\u51FA\u751F\u70B9"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1920523279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1920523278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75af26b4cbad3904ca9fae455e656c4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  applyOnStart: 1
+--- !u!4 &1920523280
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1920523278}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.6, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1929198703
 GameObject:
   m_ObjectHideFlags: 0
@@ -3802,33 +3848,6 @@ Transform:
   - {fileID: 2073142903}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1660057539 &9223372036854775807
-SceneRoots:
-  m_ObjectHideFlags: 0
-  m_Roots:
-  - {fileID: 1884846909}
-  - {fileID: 1929198705}
-  - {fileID: 1796360651}
-  - {fileID: 2122491243}
-  - {fileID: 839965928}
-  - {fileID: 154770188}
-  - {fileID: 1818952215}
-  - {fileID: 1360241599}
-  - {fileID: 820532367}
-  - {fileID: 1896003310}
-  - {fileID: 173886762}
-  - {fileID: 434229285}
-  - {fileID: 328042481}
-  - {fileID: 1106897625}
-  - {fileID: 542186816}
-  - {fileID: 624915653}
-  - {fileID: 1427951939}
-  - {fileID: 1547356825}
-  - {fileID: 273355032}
-  - {fileID: 1315832989}
-  - {fileID: 5514002}
-  - {fileID: 923678172}
-  - {fileID: 1127029554}
 --- !u!1 &2300000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -3841,7 +3860,7 @@ GameObject:
   - component: {fileID: 2300000003}
   - component: {fileID: 2300000004}
   m_Layer: 9
-  m_Name: "\u796D\u53F0\u005F\u8D70\u5411\u6DF1\u5904"
+  m_Name: "\u796D\u53F0_\u8D70\u5411\u6DF1\u5904"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3874,21 +3893,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: "\u796D\u53F0\u005F\u8D70\u5411\u6DF1\u5904"
+  displayName: "\u796D\u53F0_\u8D70\u5411\u6DF1\u5904"
   verb: "\u67E5\u770B"
+  highlight: {fileID: 0}
   approachLine: "\u77F3\u53F0\u4E0A\u6709\u4E00\u4E2A\u6D45\u6D45\u7684\u51F9\u69FD\u3002"
+  floatFontSize: 40
+  floatTextHeight: 1.25
+  floatTextWidth: 6
+  floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
   speaker: "\u4E3B\u89D2"
   lines: []
+  choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
+  optionA: "\u628A\u624B\u653E\u4E0A\u53BB"
+  optionB: "\u5148\u770B\u770B\u522B\u5904"
+  replyA:
+  - "\u77F3\u53F0\u6296\u4E86\u4E00\u4E0B\uFF0C\u50CF\u5728\u56DE\u5E94\u4F60\u3002"
+  replyB:
+  - "\u4F60\u7ED5\u4E86\u4E00\u5708\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u627E\u5230\u3002"
+  - "\u6700\u540E\u8FD8\u662F\u628A\u624B\u653E\u4E86\u56DE\u53BB\u3002"
   afterLines: []
+  requiredItemId: 
+  wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
+  offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
+  offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
+  emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
+  offerText: "\u4E1C\u897F\u6C89\u4E0B\u53BB\u4E86\u3002\u77F3\u53F0\u4EAE\u4E86\u4E00\u77AC\u3002"
+  requireClearedEventId: event_01
+  lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51B0\u7684\u3002\u5F97\u5148\u628A\u90A3\u4E09\u5757\u5730\u65B9\u8D70\u5B8C\u3002"
+  showBody: 1
   brokenTitle: "\u788E\u88C2\u7684\u77F3\u53F0"
   brokenLines: []
   targetScene: Event_02
   boardEventId: 
   doneFlag: event2_door_done
-  requireClearedEventId: event_01
-  lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51B0\u7684\u3002\u5F97\u5148\u628A\u90A3\u4E09\u5757\u5730\u65B9\u8D70\u5B8C\u3002"
-  showBody: 1
   detectRadius: 2.2
+  bodyColor: {r: 0.8, g: 0.74, b: 0.55, a: 1}
+  glowColor: {r: 1, g: 0.88, b: 0.55, a: 0.3}
+  size: {x: 1, y: 0.7}
   autoGuessRequiredItem: 0
 --- !u!58 &2300000004
 CircleCollider2D:
@@ -3907,9 +3948,50 @@ CircleCollider2D:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0.4}
   serializedVersion: 2
   m_Radius: 2.2
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1884846909}
+  - {fileID: 1929198705}
+  - {fileID: 1796360651}
+  - {fileID: 2122491243}
+  - {fileID: 839965928}
+  - {fileID: 154770188}
+  - {fileID: 1818952215}
+  - {fileID: 1360241599}
+  - {fileID: 820532367}
+  - {fileID: 1896003310}
+  - {fileID: 173886762}
+  - {fileID: 434229285}
+  - {fileID: 328042481}
+  - {fileID: 1106897625}
+  - {fileID: 542186816}
+  - {fileID: 624915653}
+  - {fileID: 1427951939}
+  - {fileID: 1547356825}
+  - {fileID: 273355032}
+  - {fileID: 1315832989}
+  - {fileID: 5514002}
+  - {fileID: 923678172}
+  - {fileID: 1127029554}
+  - {fileID: 2300000002}
+  - {fileID: 1920523280}
