@@ -13,6 +13,7 @@ using UnityEngine;
 public static class ItemIcons
 {
     static readonly Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();
+    static readonly HashSet<string> warned = new HashSet<string>();
 
     public static Sprite Load(string itemId)
     {
@@ -43,6 +44,17 @@ public static class ItemIcons
                     s = Resources.Load<Sprite>("Items/" + name);
                     if (s == null) s = Resources.Load<Sprite>("Items/" + name.Replace(" ", ""));
                 }
+            }
+        }
+
+        if (s == null)
+        {
+            // 兜底：统一用「未知人偶」占位图，免得背包里空一块
+            s = Resources.Load<Sprite>("Items/doll_generic");
+            if (!warned.Contains(itemId))
+            {
+                warned.Add(itemId);
+                Debug.Log("[背包] " + itemId + " 没有专属图标，先用占位图（把图放到 Assets/Resources/Items/" + itemId + ".png 就有了）");
             }
         }
 

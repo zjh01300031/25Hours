@@ -199,6 +199,7 @@ public class InventoryUI : MonoBehaviour
                 var icon = ItemIcons.Load(ids[i]);
                 rowIcons[i].sprite = icon;
                 rowIcons[i].enabled = icon != null;
+                if (icon == null) Debug.Log("[背包] 这一行没有图：" + ids[i]);
                 rowIcons[i].color = on ? Color.white : new Color(1f, 1f, 1f, 0.65f);
             }
             rows[i].color = on ? new Color(1f, 0.9f, 0.55f) : new Color(0.78f, 0.8f, 0.85f);
