@@ -13,6 +13,7 @@ using UnityEngine.UI;
 public class EventAltar : InteractableBase
 {
     [Header("靠近时的浮空字")]
+    [Tooltip("靠近时要不要浮出这行字（关掉就只剩底部提示条）")] public bool showApproachLine = true;
     [TextArea(1, 3)] public string approachLine = "石台上有一个浅浅的凹槽。";
     public int floatFontSize = 40;
     public float floatTextHeight = 1.25f;
@@ -211,9 +212,10 @@ public class EventAltar : InteractableBase
         }
 
         if (near) LockMove(true);   // 没通关时：碰到祭台就不能再走，只能交互
-        if (floatCanvas != null && floatCanvas.gameObject.activeSelf != (near && !busy))
+        bool showApproach = near && !busy && showApproachLine;
+        if (floatCanvas != null && floatCanvas.gameObject.activeSelf != showApproach)
         {
-            floatCanvas.gameObject.SetActive(near && !busy);
+            floatCanvas.gameObject.SetActive(showApproach);
             if (floatText != null) floatText.text = approachLine;
         }
 
