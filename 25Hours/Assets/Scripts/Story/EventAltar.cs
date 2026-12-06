@@ -56,6 +56,11 @@ public class EventAltar : InteractableBase
     public string offerHint = "W / S 选择　空格 投入　Esc 取消";
     public string emptyBagText = "背包里空空的，什么也没有。";
     [TextArea(1, 3)] public string offerText = "东西沉下去了。石台亮了一瞬。";
+    [Tooltip("要先把哪个棋盘/事件打完才能用（留空 = 一开始就能用）")]
+    public string requireClearedEventId = "";
+    [Tooltip("没打完时靠近显示的台词")]
+    public string lockedLine = "石台还是凉的。这里还差一点什么。";
+
     [Tooltip("关掉就不画石台方块（美术图里已经有石头时用）")]
     public bool showBody = true;
 
@@ -167,6 +172,16 @@ public class EventAltar : InteractableBase
         bool near = InRange();
         bool cleared = GameProgress.Ensure().IsEventCleared(boardEventId);
 
+        if (Locked())
+        {
+            LockMove(false);
+            bool showLocked = near && !busy;
+            if (floatCanvas != null && floatCanvas.gameObject.activeSelf != showLocked)
+                floatCanvas.gameObject.SetActive(showLocked);
+            if (floatText != null && showLocked) floatText.text = lockedLine;
+            return;
+        }
+
         if (cleared)
         {
             LockMove(false);               // 通关之后随便走
@@ -198,7 +213,23 @@ public class EventAltar : InteractableBase
         }
     }
 
+    public bool Locked()
+    {
+        if (string.IsNullOrEmpty(requireClearedEventId)) return false;
+        return !GameProgress.Ensure().IsEventCleared(requireClearedEventId);
+    }
+
     public override void Interact(ShelterPlayer player)
+    {
+        if (Locked())
+        {
+            if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(lockedLine);
+            return;
+        }
+        InteractBody(player);
+    }
+
+    void InteractBody(ShelterPlayer player)
     {
         if (done || busy) return;
         StartCoroutine(Run(player));
