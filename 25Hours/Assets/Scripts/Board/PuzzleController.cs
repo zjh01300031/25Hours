@@ -94,6 +94,43 @@ public class PuzzleController : EventRoomBase
     public Color textColor = new Color(0.92f, 0.92f, 0.90f);
     public Color accentColor = new Color(1f, 0.78f, 0.45f);
 
+    [Header("预点亮（选好技能、还没放的时候先看会亮哪几格）")]
+    public bool previewBeforeCast = true;
+    [Tooltip("还没亮、这次会被点亮的格子")] public Color previewColor = new Color(1f, 0.84f, 0.42f, 1f);
+    [Tooltip("本来就亮着、这次会重叠覆盖的格子")] public Color previewOverlapColor = new Color(0.78f, 0.60f, 0.30f, 1f);
+    [Range(0f, 1f)] public float previewBlend = 0.75f;
+
+    readonly HashSet<int> previewFresh = new HashSet<int>();
+    readonly HashSet<int> previewOverlap = new HashSet<int>();
+
+    bool IsPreviewing
+    {
+        get
+        {
+            return previewBeforeCast && !finished && selectedSkill >= 0
+                   && skills != null && selectedSkill < skills.Length
+                   && skills[selectedSkill].charges > 0;
+        }
+    }
+
+    void CollectPreview()
+    {
+        previewFresh.Clear();
+        previewOverlap.Clear();
+        if (!IsPreviewing) return;
+
+        var offsets = FlippedOffsets(skills[selectedSkill].shape);
+        var covered = board.Expand(offsets, cursor);
+        for (int i = 0; i < covered.Count; i++)
+        {
+            var c = covered[i];
+            int key = c.y * width + c.x;
+            if (board.IsLit(c.x, c.y)) previewOverlap.Add(key);
+            else previewFresh.Add(key);
+        }
+    }
+
+
     /// <summary>覆盖率变化时触发：(0~1 的覆盖率, 亮格数, 可用格数)</summary>
     public event Action<float, int, int> CoverageChanged;
 
@@ -942,6 +979,8 @@ public class PuzzleController : EventRoomBase
 
     void Refresh()
     {
+        CollectPreview();
+
         for (int y = 0; y < height; y++)
         {
             for (int x = 0; x < width; x++)
@@ -968,6 +1007,18 @@ public class PuzzleController : EventRoomBase
                     CellChanged?.Invoke(x, y, on);
                 }
             }
+        }
+
+        // 预点亮：把「将要被点亮 / 会重叠」的格子叠一层提示色（不改棋盘状态）
+        foreach (int key in previewFresh)
+        {
+            var img = cellImages[key];
+            if (img != null) img.color = Color.Lerp(img.color, previewColor, previewBlend);
+        }
+        foreach (int key in previewOverlap)
+        {
+            var img = cellImages[key];
+            if (img != null) img.color = Color.Lerp(img.color, previewOverlapColor, previewBlend * 0.6f);
         }
 
         for (int i = 0; !guidedMode && i < skills.Length && i < skillButtons.Count; i++)

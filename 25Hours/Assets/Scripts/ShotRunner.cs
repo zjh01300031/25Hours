@@ -75,7 +75,20 @@ public class ShotRunner : MonoBehaviour
                     }
                 }
 
-                if (!string.IsNullOrEmpty(Arg("-bagdetail")))
+                string bp = Arg("-boardpreview");
+            if (!string.IsNullOrEmpty(bp))
+            {
+                var pc = UnityEngine.Object.FindObjectOfType<PuzzleController>();
+                if (pc != null)
+                {
+                    int idx = 0;
+                    int.TryParse(bp, out idx);
+                    pc.SendMessage("SelectSkill", idx, SendMessageOptions.DontRequireReceiver);
+                    Debug.Log("[棋盘预览测试] 已选技能 " + idx);
+                }
+            }
+
+            if (!string.IsNullOrEmpty(Arg("-bagdetail")))
                 {
                     inv.SendMessage("ShowDetail", "item_doll_1", SendMessageOptions.DontRequireReceiver);
                     Debug.Log("[背包测试] 已打开 item_doll_1 的查看面板");
