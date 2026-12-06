@@ -24,6 +24,7 @@ public class EventDarkness : MonoBehaviour
     ShelterPlayer player;
     TopDownPlayer topDown;
     float cacheRadius = -1f, cacheSoft = -1f, cacheSize = -1f;
+    Transform whoT;
 
     void Start()
     {
@@ -66,7 +67,15 @@ public class EventDarkness : MonoBehaviour
         if (cam == null) return 30f;
         float h = cam.orthographicSize * 2f;
         float w = h * cam.aspect;
-        return Mathf.Sqrt(w * w + h * h) + 4f;   // 正方形，盖满整个对角线
+        // 以玩家为圆心，要能盖住「玩家到画面最远角」的距离，再留 6 米余量
+        float offX = 0f, offY = 0f;
+        if (whoT != null && camT != null)
+        {
+            Vector3 d = whoT.position - camT.position;
+            offX = Mathf.Abs(d.x); offY = Mathf.Abs(d.y);
+        }
+        float far = Mathf.Sqrt((offX + w * 0.5f) * (offX + w * 0.5f) + (offY + h * 0.5f) * (offY + h * 0.5f));
+        return (far + 6f) * 2f;
     }
 
     static Sprite MakeMask(float r, float soft, float worldSize)
@@ -125,6 +134,7 @@ public class EventDarkness : MonoBehaviour
         sr.transform.localScale = new Vector3(size, size, 1f);
 
         Transform who = player != null ? player.transform : (topDown != null ? topDown.transform : camT);
+        whoT = who;
         // 相机没旋转没缩放 → 玩家在相机空间的 xy 就是「相对画面中心」的偏移
         Vector3 local = camT.InverseTransformPoint(new Vector3(who.position.x, who.position.y, camT.position.z));
         sr.transform.localPosition = new Vector3(local.x, local.y, 1f);
