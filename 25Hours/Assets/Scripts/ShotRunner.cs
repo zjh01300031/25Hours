@@ -47,6 +47,25 @@ public class ShotRunner : MonoBehaviour
             yield return null;
         }
 
+
+        // -bag：塞三个人偶并打开背包，用来截背包图
+        if (!string.IsNullOrEmpty(Arg("-bag")))
+        {
+            var gp = GameProgress.Ensure();
+            gp.AddItem("item_doll_1", 1, "\u4EBA\u5076 1");
+            gp.AddItem("item_doll_2", 1, "\u4EBA\u5076 2");
+            gp.AddItem("item_doll_3", 1, "\u4EBA\u5076 3");
+            gp.AddItem("item_06", 1, "\u65E7\u94A5\u5319");
+            Debug.Log("[背包测试] 已塞 4 件物品");
+            var inv = UnityEngine.Object.FindObjectOfType<InventoryUI>(true);
+            if (inv != null)
+            {
+                inv.SendMessage("Open", SendMessageOptions.DontRequireReceiver);
+                Debug.Log("[背包测试] 已调用 Open");
+            }
+            else Debug.Log("[背包测试] 没找到 InventoryUI");
+        }
+
         // -altar：把玩家挪到祭台旁边，方便截图看效果
         if (!string.IsNullOrEmpty(Arg("-altar")))
         {
