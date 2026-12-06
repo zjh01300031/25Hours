@@ -462,7 +462,7 @@ public class EventAltar : InteractableBase
         {
             bool on = i < pickNames.Count;
             offerRows[i].gameObject.SetActive(on);
-            if (on) offerRows[i].text = "   " + pickNames[i];
+            if (on) offerRows[i].text = (i == cursor ? "  ▶ " : "     ") + pickNames[i];
         }
 
         if (pickNames.Count == 0)
@@ -473,9 +473,14 @@ public class EventAltar : InteractableBase
         cursor = pickNames.Count > 0 ? 0 : -1;   // 默认选中第一件，空格直接放它
         tookItem = false;
         offering = true;
-        armFrame = Time.frameCount + 2;
+        armFrame = Time.frameCount + 1;
         offerCanvas.gameObject.SetActive(true);
         RefreshOffer();
+
+        if (ShelterHUD.Instance != null)
+            ShelterHUD.Instance.Toast(pickNames.Count > 0
+                ? "空格 放上去　·　W / S 换一件　·　Esc 离开"
+                : (emptyBagText ?? "背包里没有东西"));
     }
 
     void RebuildPickList()
@@ -532,6 +537,7 @@ public class EventAltar : InteractableBase
                 // 记住这次投的是哪个人偶，棋盘里就用它当小人
                 BoardSession.Set(id, name, sprite);
                 Debug.Log("[祭台] 放上 " + id + "（" + name + "），背包保留 " + gp.ItemCount(id) + " 件（不消耗）");
+                if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast("放上去了：" + name);
 
                 if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
             }
@@ -551,7 +557,9 @@ public class EventAltar : InteractableBase
         for (int i = 0; i < offerRows.Count; i++)
         {
             if (!offerRows[i].gameObject.activeSelf) continue;
-            offerRows[i].color = i == cursor ? new Color(1f, 0.88f, 0.55f, 1f) : new Color(0.78f, 0.79f, 0.82f, 1f);
+            bool on = i == cursor;
+            offerRows[i].color = on ? new Color(1f, 0.88f, 0.55f, 1f) : new Color(0.78f, 0.79f, 0.82f, 1f);
+            if (i < pickNames.Count) offerRows[i].text = (on ? "  ▶ " : "     ") + pickNames[i];
         }
     }
 
