@@ -63,6 +63,18 @@ public class ShotRunner : MonoBehaviour
                 inv.SendMessage("Open", SendMessageOptions.DontRequireReceiver);
                 Debug.Log("[背包测试] 已调用 Open");
 
+                if (!string.IsNullOrEmpty(Arg("-altartest")))
+                {
+                    var altars = UnityEngine.Object.FindObjectsOfType<EventAltar>();
+                    Debug.Log("[截图] 场景里祭台数量=" + altars.Length);
+                    if (altars.Length > 0)
+                    {
+                        int pick = 0;
+                        int.TryParse(Arg("-altartest"), out pick);
+                        altars[0].DebugOffer(pick);
+                    }
+                }
+
                 if (!string.IsNullOrEmpty(Arg("-bagdetail")))
                 {
                     inv.SendMessage("ShowDetail", "item_doll_1", SendMessageOptions.DontRequireReceiver);

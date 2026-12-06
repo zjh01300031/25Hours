@@ -511,6 +511,54 @@ public class EventAltar : InteractableBase
                 : (emptyBagText ?? "背包里没有东西"));
     }
 
+
+    /// <summary>把背包里第 index 件东西放上石台；成功返回 true。</summary>
+    public bool TryPlace(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return false;
+        string need = GuessRequiredItem();
+        bool rightOne = string.IsNullOrEmpty(need) || id == need;
+
+        if (!rightOne)
+        {
+            Toast(wrongItemText);
+            Debug.Log("[祭台] 投入的不是它要的：" + id + "（要 " + need + "）");
+            return false;
+        }
+
+        var gp = GameProgress.Ensure();
+        string name = gp.ItemName(id);
+        var sprite = ItemIcons.Load(id);
+
+        // 只「放上去」，不从背包拿走：棋盘入口还要用这件人偶
+        gp.Save();
+        tookItem = true;
+
+        BoardSession.Set(id, name, sprite);
+        Debug.Log("[祭台] 放上 " + id + "（" + name + "），背包保留 " + gp.ItemCount(id) + " 件（不消耗）");
+        Toast("放上去了：" + name);
+
+        if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
+        return true;
+    }
+
+    /// <summary>调试：直接打开投物面板并放上第 index 件（-altartest 用）。</summary>
+    public void DebugOffer(int index)
+    {
+        RebuildPickList();
+        Debug.Log("[祭台调试] 背包 " + pickIds.Count + " 件：" + string.Join(",", pickIds));
+        if (pickIds.Count == 0) return;
+        int i = Mathf.Clamp(index, 0, pickIds.Count - 1);
+        bool ok = TryPlace(pickIds[i]);
+        Debug.Log("[祭台调试] 放入 " + pickIds[i] + " 结果=" + ok);
+        if (ok)
+        {
+            GameProgress.Ensure().SetFlag(doneFlag);
+            done = true;
+            if (SceneFade.Busy == false) SceneFade.FadeTo(targetScene, 0.4f, 0.3f, 0.6f);
+        }
+    }
+
     void RebuildPickList()
     {
         pickIds.Clear(); pickNames.Clear();
@@ -540,34 +588,7 @@ public class EventAltar : InteractableBase
             int idx = cursor >= 0 ? cursor : 0;
             if (pickIds.Count > idx)
             {
-                string id = pickIds[idx];
-                string need = GuessRequiredItem();
-                bool rightOne = string.IsNullOrEmpty(need) || id == need;
-
-                if (!rightOne)
-                {
-                    // 投错东西：不扣、只提示
-                    Toast(wrongItemText);
-                    Debug.Log("[祭台] 投入的不是它要的：" + id + "（要 " + need + "）");
-                    cursor = -1;
-                    return;
-                }
-
-                var gp = GameProgress.Ensure();
-                string name = gp.ItemName(id);
-                var sprite = ItemIcons.Load(id);
-
-                // 只「放上去」，不从背包拿走：棋盘入口还要用这件人偶
-                // gp.RemoveItem(id, 1);
-                gp.Save();
-                tookItem = true;
-
-                // 记住这次投的是哪个人偶，棋盘里就用它当小人
-                BoardSession.Set(id, name, sprite);
-                Debug.Log("[祭台] 放上 " + id + "（" + name + "），背包保留 " + gp.ItemCount(id) + " 件（不消耗）");
-                Toast("放上去了：" + name);
-
-                if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
+                if (!TryPlace(pickIds[idx])) { cursor = -1; return; }
             }
             cursor = -1;
             CloseOffer();
