@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// 出生点：在 Scene 里拖这个物体，人物就会从这里开始。
-/// 挂在一个空物体上，物体名叫「出生点」。
+[DefaultExecutionOrder(10000)]   // 一定要晚于玩家自己的 Start
 public class SpawnPoint : MonoBehaviour
 {
     [Tooltip("留空 = 自动找场景里的玩家（ShelterPlayer / TopDownPlayer）")]
@@ -9,13 +9,17 @@ public class SpawnPoint : MonoBehaviour
     [Tooltip("勾上 = 只在场景刚进入时用一次，之后人物自己走")]
     public bool applyOnStart = true;
 
-    void Awake()
+    int frames;   // 前几帧反复压一次，防止玩家脚本在 Start 里又把自己挪走
+
+    void Awake() { if (applyOnStart) Apply(); }
+    void Start() { if (applyOnStart) Apply(); }
+
+    void LateUpdate()
     {
         if (!applyOnStart) return;
-        Apply();
+        if (frames++ < 3) Apply();
+        else enabled = false;   // 稳定后就不管了
     }
-
-    void Start() { Apply(); }   // 再应用一次，防止别的脚本在 Awake 里又挪了位置
 
     public void Apply()
     {
@@ -30,6 +34,9 @@ public class SpawnPoint : MonoBehaviour
             }
         }
         if (player == null) return;
+
+        var sp = player.GetComponent<ShelterPlayer>();
+        if (sp != null) sp.spawnPoint = transform.position;   // 掉下去重生也用它
 
         var rb = player.GetComponent<Rigidbody2D>();
         if (rb != null) { rb.velocity = Vector2.zero; rb.position = transform.position; }
