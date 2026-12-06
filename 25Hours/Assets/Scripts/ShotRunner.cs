@@ -75,5 +75,22 @@ public class ShotRunner : MonoBehaviour
         Debug.Log("[截图] " + path);
         yield return new WaitForSeconds(1.0f);
         Application.Quit();
+
+        if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-diag") >= 0)
+            StartCoroutine(DiagDump());   // DIAGDUMP
+    }
+
+    static System.Collections.IEnumerator DiagDump()
+    {
+        yield return new WaitForSeconds(1.5f);
+        var p = UnityEngine.Object.FindObjectOfType<TopDownPlayer>();
+        var q = UnityEngine.Object.FindObjectOfType<ShelterPlayer>();
+        Debug.Log("[诊断] TopDownPlayer=" + (p ? p.name + "@" + p.transform.position : "无")
+                  + "  ShelterPlayer=" + (q ? q.name + "@" + q.transform.position : "无"));
+        foreach (var sr in UnityEngine.Object.FindObjectsOfType<SpriteRenderer>())
+            Debug.Log("[诊断] SpriteRenderer " + sr.name + " sprite=" + (sr.sprite ? sr.sprite.name : "null")
+                      + " en=" + sr.enabled + " order=" + sr.sortingOrder
+                      + " pos=" + sr.transform.position + " scale=" + sr.transform.localScale
+                      + " active=" + sr.gameObject.activeInHierarchy);
     }
 }

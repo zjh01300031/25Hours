@@ -101,8 +101,26 @@ public class AppBoot : MonoBehaviour
         Debug.Log("[暗场] 已经在 " + sc + " 挂上");
     }
 
+    // 场景数据里「图」子物体被误挪到很远的 x，人物就画到画面外了；这里兜底掰回来
+    static void FixSpriteOffset(GameObject player)
+    {
+        if (player == null) return;
+        var t = player.transform.Find("图");
+        if (t == null) return;
+        var lp = t.localPosition;
+        if (Mathf.Abs(lp.x) > 2f || Mathf.Abs(lp.y) > 3f)
+        {
+            t.localPosition = new Vector3(0f, -0.66f, lp.z);
+            Debug.Log("[修正] 「图」子物体位置异常 " + lp + " → (0,-0.66)，已归位");
+        }
+    }
+
     static void AttachPlayerAnim()
     {
+        var anyPlayer = UnityEngine.Object.FindObjectOfType<ShelterPlayer>();
+        if (anyPlayer != null) FixSpriteOffset(anyPlayer.gameObject);
+        var tdPlayer = UnityEngine.Object.FindObjectOfType<TopDownPlayer>();
+        if (tdPlayer != null) FixSpriteOffset(tdPlayer.gameObject);
         var player = UnityEngine.Object.FindObjectOfType<ShelterPlayer>();
         if (player == null) return;
         if (player.GetComponentInChildren<PlayerAnim>(true) != null) return;
