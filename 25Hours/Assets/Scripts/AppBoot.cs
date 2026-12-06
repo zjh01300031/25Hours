@@ -111,9 +111,11 @@ public class AppBoot : MonoBehaviour
     {
         string sc = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
         if (sc != "Event_01" && sc != "Event_02") return;
-        if (UnityEngine.Object.FindObjectOfType<EventDarkness>() != null) return;
-        new GameObject("事件暗场").AddComponent<EventDarkness>();
-        Debug.Log("[暗场] 已经在 " + sc + " 挂上");
+
+        // 只在场景里自己带了「事件暗场」时才生效：
+        // 你在 Inspector 里删掉那个物体 = 这个场景不要暗场，绝不自动补回来。
+        if (UnityEngine.Object.FindObjectOfType<EventDarkness>() != null)
+            Debug.Log("[暗场] " + sc + " 使用场景里的「事件暗场」");
     }
 
     // 场景数据里「图」子物体被误挪到很远的 x，人物就画到画面外了；这里兜底掰回来
