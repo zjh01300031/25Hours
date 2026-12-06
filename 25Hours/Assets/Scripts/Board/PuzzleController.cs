@@ -504,6 +504,7 @@ public class PuzzleController : EventRoomBase
         var sprite = BoardSession.DollSprite != null ? BoardSession.DollSprite : avatarSprite;
         avatarImage.sprite = sprite != null ? sprite : Marker.White;
         avatarImage.type = Image.Type.Simple;
+        avatarImage.preserveAspect = true;
         avatarImage.color = BoardSession.DollSprite != null ? Color.white : new Color(0.9f, 0.33f, 0.28f, 1f);
         avatarImage.raycastTarget = false;
 
