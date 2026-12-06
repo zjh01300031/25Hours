@@ -117,25 +117,37 @@ public class AppBoot : MonoBehaviour
 
     static void AttachPlayerAnim()
     {
-        var anyPlayer = UnityEngine.Object.FindObjectOfType<ShelterPlayer>();
-        if (anyPlayer != null) FixSpriteOffset(anyPlayer.gameObject);
-        var tdPlayer = UnityEngine.Object.FindObjectOfType<TopDownPlayer>();
-        if (tdPlayer != null) FixSpriteOffset(tdPlayer.gameObject);
-        var player = UnityEngine.Object.FindObjectOfType<ShelterPlayer>();
-        if (player == null) return;
-        if (player.GetComponentInChildren<PlayerAnim>(true) != null) return;
+        var shelter = UnityEngine.Object.FindObjectOfType<ShelterPlayer>();
+        if (shelter != null)
+        {
+            FixSpriteOffset(shelter.gameObject);
+            AttachAnimTo(shelter.gameObject, "ShelterPlayer");
+        }
 
-        var renderers = player.GetComponentsInChildren<SpriteRenderer>(true);
+        var topDown = UnityEngine.Object.FindObjectOfType<TopDownPlayer>();
+        if (topDown != null)
+        {
+            FixSpriteOffset(topDown.gameObject);
+            AttachAnimTo(topDown.gameObject, "TopDownPlayer");
+        }
+    }
+
+    // 给任意玩家根物体挂「走路动画」（找子物体「图」）
+    static void AttachAnimTo(GameObject root, string who)
+    {
+        if (root == null) return;
+        if (root.GetComponentInChildren<PlayerAnim>(true) != null) return;
+
+        var renderers = root.GetComponentsInChildren<SpriteRenderer>(true);
         SpriteRenderer target = null;
         foreach (var r in renderers)
-        {
             if (r.gameObject.name == "图") { target = r; break; }
-        }
         if (target == null && renderers.Length > 0) target = renderers[0];
         if (target == null) return;
 
         var anim = target.gameObject.AddComponent<PlayerAnim>();
         anim.target = target;
+        Debug.Log("[动画] 已给 " + who + " 挂上走路动画：" + target.name);
     }
 
     // ---------------- 输入守卫 ----------------

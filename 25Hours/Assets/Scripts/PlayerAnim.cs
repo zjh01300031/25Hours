@@ -122,7 +122,11 @@ public class PlayerAnim : MonoBehaviour
         if (target == null || frames == null || frames.Length < 2) return;
 
         float vx = body != null ? body.velocity.x : 0f;
-        bool moving = Mathf.Abs(vx) > moveThreshold;
+        float speed = body != null ? body.velocity.magnitude : Mathf.Abs(vx);
+        bool moving = speed > moveThreshold;
+
+        // 朝哪边就往哪边翻（横版 / 俯视都用同一套）
+        if (Mathf.Abs(vx) > 0.05f && target != null) target.flipX = vx < 0f;
 
         if (!moving)
         {
