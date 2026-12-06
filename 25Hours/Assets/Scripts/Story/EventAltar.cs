@@ -80,6 +80,8 @@ public class EventAltar : InteractableBase
     public Vector2 size = new Vector2(1.0f, 0.7f);
 
     // ---- 运行时 ----
+    [Tooltip("没填 requiredItemId 时，按 targetScene 自动推断（Board_01→item_doll_1 …）")]
+    public bool autoGuessRequiredItem = true;
     Transform visual;
     SpriteRenderer body;
     SpriteRenderer glow;
@@ -124,8 +126,30 @@ public class EventAltar : InteractableBase
         MakeFloatText();
     }
 
+    /// <summary>Board_01/02/03 → item_doll_1/2/3</summary>
+    public string GuessRequiredItem()
+    {
+        if (!string.IsNullOrEmpty(requiredItemId)) return requiredItemId;
+        if (string.IsNullOrEmpty(targetScene)) return "";
+        string digits = "";
+        foreach (char c in targetScene) if (char.IsDigit(c)) digits += c;
+        if (digits.Length == 0) return "";
+        return "item_doll_" + digits.TrimStart('0');
+    }
+
     void Start()
     {
+        // 场景里没填也能用：按要去的棋盘推断要投哪个人偶
+        if (autoGuessRequiredItem && string.IsNullOrEmpty(requiredItemId))
+        {
+            var guess = GuessRequiredItem();
+            if (!string.IsNullOrEmpty(guess))
+            {
+                requiredItemId = guess;
+                Debug.Log("[祭台] " + name + " 按 " + targetScene + " 自动要求 " + requiredItemId);
+            }
+        }
+
         done = GameProgress.Ensure().HasFlag(doneFlag);
     }
 
@@ -375,13 +399,14 @@ public class EventAltar : InteractableBase
             if (pickIds.Count > cursor)
             {
                 string id = pickIds[cursor];
-                bool rightOne = string.IsNullOrEmpty(requiredItemId) || id == requiredItemId;
+                string need = GuessRequiredItem();
+                bool rightOne = string.IsNullOrEmpty(need) || id == need;
 
                 if (!rightOne)
                 {
                     // 投错东西：不扣、只提示
                     if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(wrongItemText);
-                    Debug.Log("[祭台] 投入的不是它要的：" + id + "（要 " + requiredItemId + "）");
+                    Debug.Log("[祭台] 投入的不是它要的：" + id + "（要 " + need + "）");
                     cursor = -1;
                     return;
                 }
