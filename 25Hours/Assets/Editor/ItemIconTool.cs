@@ -54,6 +54,30 @@ public static class ItemIconTool
         EditorUtility.DisplayDialog("完成", "已处理 " + done + " 张图，放到 " + TargetDir + "。\n文件名就是物品 id（例如 item_doll_1.png）。", "好");
     }
 
+    /// <summary>把所有已放进 Resources/Items 的图片统一设成 Sprite（batchmode 也能调）。</summary>
+    public static void FixAllInFolder()
+    {
+        AssetDatabase.Refresh();
+        var guids = AssetDatabase.FindAssets("t:Texture2D", new[] { TargetDir });
+        int n = 0;
+        foreach (var g in guids)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(g);
+            var imp = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (imp == null) continue;
+            imp.textureType = TextureImporterType.Sprite;
+            imp.spriteImportMode = SpriteImportMode.Single;
+            imp.spritePixelsPerUnit = 100f;
+            imp.mipmapEnabled = false;
+            imp.alphaIsTransparency = true;
+            imp.SaveAndReimport();
+            n++;
+        }
+        AssetDatabase.Refresh();
+        ItemIcons.ClearCache();
+        Debug.Log("[图标] 已把 " + n + " 张图设成 Sprite");
+    }
+
     [MenuItem("工具/25小时/清掉物品图标缓存（换图后点这个）")]
     public static void ClearIconCache()
     {
