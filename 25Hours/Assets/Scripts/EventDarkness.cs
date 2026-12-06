@@ -47,6 +47,7 @@ public class EventDarkness : MonoBehaviour
             cam.backgroundColor = Color.black;
         }
         Build();
+        BuildOuterMasks();
         FindPlayer();
     }
 
@@ -76,6 +77,56 @@ public class EventDarkness : MonoBehaviour
         }
         float far = Mathf.Sqrt((offX + w * 0.5f) * (offX + w * 0.5f) + (offY + h * 0.5f) * (offY + h * 0.5f));
         return (far + 6f) * 2f;
+    }
+
+
+    /// <summary>
+    /// 背景图以外的地方永远黑：在背景图四边各放一块黑幕，盖在暗场之上（order +1）。
+    /// 光圈再大也照不到背景图以外。
+    /// </summary>
+    void BuildOuterMasks()
+    {
+        var bgGo = GameObject.Find("背景图");
+        if (bgGo == null) { Debug.Log("[暗场] 没找到「背景图」，跳过外圈遮罩"); return; }
+        var bgSr = bgGo.GetComponent<SpriteRenderer>();
+        if (bgSr == null || bgSr.sprite == null) return;
+
+        Bounds b = bgSr.bounds;
+        const float BIG = 240f;
+        var root = new GameObject("事件黑边");
+        root.transform.SetParent(transform.parent, false);
+
+        AddQuad(root.transform, "黑边_左", b.min.x - BIG * 0.5f, (b.min.y + b.max.y) * 0.5f, BIG, b.size.y + BIG * 2f);
+        AddQuad(root.transform, "黑边_右", b.max.x + BIG * 0.5f, (b.min.y + b.max.y) * 0.5f, BIG, b.size.y + BIG * 2f);
+        AddQuad(root.transform, "黑边_上",  (b.min.x + b.max.x) * 0.5f, b.max.y + BIG * 0.5f,
+                b.size.x, BIG);
+        AddQuad(root.transform, "黑边_下",  (b.min.x + b.max.x) * 0.5f, b.min.y - BIG * 0.5f,
+                b.size.x, BIG);
+        Debug.Log("[暗场] 背景图外已加黑边，背景 bounds=" + b.min + " ~ " + b.max);
+    }
+
+    void AddQuad(Transform parent, string name, float cx, float cy, float w, float h)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        go.transform.position = new Vector3(cx, cy, 0f);
+        var srq = go.AddComponent<SpriteRenderer>();
+        srq.sprite = Solid();
+        srq.color = new Color(0f, 0f, 0f, 1f);
+        srq.sortingOrder = sortingOrder + 1;
+        // 1x1 白图的 PPU 是 1，所以 scale 就是世界尺寸
+        go.transform.localScale = new Vector3(w, h, 1f);
+    }
+
+    static Sprite _solid;
+    static Sprite Solid()
+    {
+        if (_solid != null) return _solid;
+        var t = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+        t.SetPixel(0, 0, Color.white);
+        t.Apply();
+        _solid = Sprite.Create(t, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f, 0, SpriteMeshType.FullRect);
+        return _solid;
     }
 
     static Sprite MakeMask(float r, float soft, float worldSize)
