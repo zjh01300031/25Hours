@@ -72,6 +72,14 @@ public class ShotRunner : MonoBehaviour
             else Debug.Log("[背包测试] 没找到 InventoryUI");
         }
 
+        if (!string.IsNullOrEmpty(Arg("-pause")))
+        {
+            yield return new WaitForSeconds(2f);
+            PauseMenu.Toggle();
+            Debug.Log("[截图] 已打开暂停菜单");
+            yield return new WaitForSeconds(0.5f);
+        }
+
         // -altar：把玩家挪到祭台旁边，方便截图看效果
         if (!string.IsNullOrEmpty(Arg("-altar")))
         {

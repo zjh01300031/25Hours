@@ -208,8 +208,24 @@ public class AppBoot : MonoBehaviour
         return pl != null && !pl.InputEnabled;
     }
 
+    void AttachPauseMenu()
+    {
+        if (PauseMenu.IsOpen) return;
+        if (FindObjectOfType<PauseMenu>() != null) return;
+        new GameObject("暂停菜单").AddComponent<PauseMenu>();
+    }
+
     void Update()
     {
+        // 任何场景里 Esc 都能呼出暂停菜单
+        if (Input.GetKeyDown(KeyCode.Escape) && !PauseMenu.IsOpen)
+        {
+            var dlgOpen = ShelterDialogue.IsOpen;
+            var invOpen = InventoryUI.IsOpen;
+            var gateOpen = BoardGate.IsOpen;
+            if (!dlgOpen && !invOpen && !gateOpen) PauseMenu.Toggle();
+        }
+
         // 调试：F3 补三个测试人偶（正式流程是跟 NPC 说话拿到）
         if (Input.GetKeyDown(KeyCode.F3))
         {

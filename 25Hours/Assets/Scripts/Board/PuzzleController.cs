@@ -885,11 +885,12 @@ public class PuzzleController : EventRoomBase
         lastDir = Vector2Int.zero;
         historyLit.Clear(); historyCharges.Clear(); historyPos.Clear();
         historyUsed.Clear(); historyDir.Clear();
-        SetHint(restoreCharges ? "棋盘与技能次数都已重置" : "棋盘已清空（技能次数不返还）");
+        movesUsed = 0;
+        SetHint(restoreCharges ? "棋盘、步数、技能次数都已重置" : "棋盘已清空（技能次数不返还）");
         Refresh();
     }
 
-    void ResetPuzzle() { ResetBoard(false); }
+    void ResetPuzzle() { ResetBoard(true); }
 
     void SetHint(string text)
     {
@@ -1105,7 +1106,7 @@ public class PuzzleController : EventRoomBase
     {
         if (Input.GetKeyDown(KeyCode.Escape) && Allowed(KeyCode.Escape))
         {
-            if (!finished) Leave();
+            PauseMenu.Toggle();
             return;
         }
 
