@@ -141,7 +141,13 @@ public class PlayerAnim : MonoBehaviour
         bool moving = speed > moveThreshold;
 
         // 朝哪边就往哪边翻（横版 / 俯视都用同一套）
-        if (flipWithVelocity && Mathf.Abs(vx) > 0.05f && target != null) target.flipX = vx < 0f;
+        if (flipWithVelocity && Mathf.Abs(vx) > 0.05f && target != null)
+        {
+            target.flipX = vx < 0f;
+            // 顺便把可能残留的负 scale 掰正，避免「翻两次」
+            var sc = target.transform.localScale;
+            if (sc.x < 0f) { sc.x = Mathf.Abs(sc.x); target.transform.localScale = sc; }
+        }
 
         if (!moving)
         {

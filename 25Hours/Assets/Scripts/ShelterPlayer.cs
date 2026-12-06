@@ -180,13 +180,9 @@ public class ShelterPlayer : MonoBehaviour
 
         if (spriteRoot != null)
         {
-            // 朝向：往左走把图翻过来
-            if (horizontal > 0.01f) facing = 1f;
-            else if (horizontal < -0.01f) facing = -1f;
-
+            // 朝向统一交给 PlayerAnim（flipX）；这里再用负 scale 翻会翻两次 = 脸一直朝右
             var scale = spriteRoot.localScale;
-            scale.x = Mathf.Abs(scale.x) * facing;
-            spriteRoot.localScale = scale;
+            if (scale.x < 0f) { scale.x = Mathf.Abs(scale.x); spriteRoot.localScale = scale; }
 
             // 走路时轻微上下晃（纯装饰，不影响碰撞）
             if (bobWhileWalking && grounded && Mathf.Abs(horizontal) > 0.01f)
