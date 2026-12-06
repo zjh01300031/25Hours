@@ -40,6 +40,10 @@ public class EventAltar : InteractableBase
     public string optionB = "先看看别处";
     [Header("选项（想几个写几个；都不填 = 不做选择）")]
     public AltarOption[] options = new AltarOption[0];
+    [Header("收束对话之后的选项（也为空则直接投物）")]
+    public AltarOption[] afterOptions = new AltarOption[0];
+    AltarOption[] activeOptions;
+    bool choiceIsLegacy;
     [TextArea(1, 3)] public string[] replyA = new string[]
     {
         "石台抖了一下，像在回应你。",
@@ -255,21 +259,37 @@ public class EventAltar : InteractableBase
         yield return SayLines(lines);
         yield return null;
 
-        // ---- 选项（options 为空 = 不做选择，直接走 replyA 那段话/动作）----
-        int optCount = CountOptions();
+        // ---- 第一段选项（options 为空则用老 Option A/B；都没有就不选）----
+        activeOptions = options;
+        choiceIsLegacy = !(options != null && options.Length > 0);
+        int optCount = (options != null && options.Length > 0) ? options.Length : CountLegacy();
         if (optCount > 0)
         {
-            OpenChoice(optCount);
+            OpenChoice(options, optCount);
             while (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) yield return null;
         }
-
-        string[] chosen = PickLines(optCount);
+        int picked = cursor;
+        string[] chosen = PickLines(options, optCount, picked);
 
         yield return null;
         if (chosen != null && chosen.Length > 0) yield return SayLines(chosen);
         yield return null;
         yield return SayLines(afterLines);
         yield return null;
+
+        // ---- 收束对话之后的第二段选项（afterOptions 为空则直接投物）----
+        if (afterOptions != null && afterOptions.Length > 0)
+        {
+            activeOptions = afterOptions;
+            choiceIsLegacy = false;
+            cursor = 0;
+            OpenChoice(afterOptions, afterOptions.Length);
+            while (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) yield return null;
+            int picked2 = cursor;
+            var extra = PickLines(afterOptions, afterOptions.Length, picked2);
+            if (extra != null && extra.Length > 0) yield return SayLines(extra);
+            yield return null;
+        }
 
         // ---- 投物 ----
         bool offered = false;
@@ -359,29 +379,34 @@ public class EventAltar : InteractableBase
     }
 
     // ---------------- 选项面板（任意项） ----------------
-    int CountOptions()
+    int CountOptions(AltarOption[] arr)
     {
-        if (options != null && options.Length > 0) return options.Length;
+        if (arr != null && arr.Length > 0) return arr.Length;
+        return 0;
+    }
+
+    int CountLegacy()
+    {
         int n = 0;
         if (!string.IsNullOrEmpty(optionA)) n++;
         if (!string.IsNullOrEmpty(optionB)) n++;
         return n;
     }
 
-    string OptionText(int i)
+    string OptionText(AltarOption[] arr, int i)
     {
-        if (options != null && options.Length > 0) return options[i].text;
+        if (arr != null && arr.Length > 0) return arr[i].text;
         return i == 0 ? optionA : optionB;
     }
 
-    string[] PickLines(int count)
+    string[] PickLines(AltarOption[] arr, int count, int idx)
     {
+        if (arr != null && arr.Length > 0) return arr[Mathf.Clamp(idx, 0, arr.Length - 1)].lines;
         if (count <= 0) return replyA;
-        if (options != null && options.Length > 0) return options[Mathf.Clamp(cursor, 0, options.Length - 1)].lines;
-        return cursor == 0 ? replyA : replyB;
+        return idx == 0 ? replyA : replyB;
     }
 
-    void OpenChoice(int count)
+    void OpenChoice(AltarOption[] arr, int count)
     {
         if (choiceCanvas == null) BuildChoice(count);
         choiceTitleText.text = choiceTitle;
@@ -389,7 +414,7 @@ public class EventAltar : InteractableBase
         {
             bool on = i < count;
             optionRows[i].gameObject.SetActive(on);
-            if (on) optionRows[i].text = "   " + OptionText(i);
+            if (on) optionRows[i].text = "   " + OptionText(arr, i);
         }
         cursor = 0;
         armFrame = Time.frameCount + 2;
@@ -400,7 +425,7 @@ public class EventAltar : InteractableBase
     void UpdateChoice()
     {
         if (Time.frameCount <= armFrame) return;
-        int count = CountOptions();
+        int count = activeOptions != null && activeOptions.Length > 0 ? activeOptions.Length : (choiceIsLegacy ? CountLegacy() : 0);
         if (count <= 0) { choiceCanvas.gameObject.SetActive(false); return; }
         if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) { cursor = (cursor - 1 + count) % count; RefreshChoice(); }
         if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) { cursor = (cursor + 1) % count; RefreshChoice(); }
