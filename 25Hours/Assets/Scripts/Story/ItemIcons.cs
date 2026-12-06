@@ -1,13 +1,55 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// 背包图标：把图片放到 Assets/Resources/Items/物品id.png 就能显示，缺图时只显示名字。
+/// 背包图标：把图片放到 Assets/Resources/Items/ 下，文件名 = 物品 id 就能显示。
+///
+/// 查找顺序（找到就用）：
+///   1. Items/item_doll_1        ← 推荐，直接用 id
+///   2. Items/doll_1             ← 去掉开头的 item_
+///   3. Items/人偶 1 / 人偶1     ← 用背包里显示的名字
+/// 都找不到就只显示文字，不会报错。
 /// </summary>
 public static class ItemIcons
 {
+    static readonly Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();
+
     public static Sprite Load(string itemId)
     {
         if (string.IsNullOrEmpty(itemId)) return null;
-        return Resources.Load<Sprite>("Items/" + itemId);
+
+        Sprite hit;
+        if (cache.TryGetValue(itemId, out hit)) return hit;
+
+        Sprite s = null;
+
+        s = Resources.Load<Sprite>("Items/" + itemId);
+
+        if (s == null && itemId.StartsWith("item_"))
+        {
+            string shortId = itemId.Substring(5);
+            s = Resources.Load<Sprite>("Items/" + shortId);
+            if (s == null) s = Resources.Load<Sprite>("Items/doll_" + shortId);
+        }
+
+        if (s == null)
+        {
+            var gp = GameProgress.Instance;
+            if (gp != null)
+            {
+                string name = gp.ItemName(itemId);
+                if (!string.IsNullOrEmpty(name))
+                {
+                    s = Resources.Load<Sprite>("Items/" + name);
+                    if (s == null) s = Resources.Load<Sprite>("Items/" + name.Replace(" ", ""));
+                }
+            }
+        }
+
+        cache[itemId] = s;
+        return s;
     }
+
+    /// <summary>放完图以后调一下，免得缓存还是「没图」。</summary>
+    public static void ClearCache() { cache.Clear(); }
 }
