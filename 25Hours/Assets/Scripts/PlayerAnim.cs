@@ -119,6 +119,14 @@ public class PlayerAnim : MonoBehaviour
 
     void Update()
     {
+        // 每帧兜底：谁把「图」挪跑了都掰回来，否则人物看不见
+        if (target != null)
+        {
+            var lp = target.transform.localPosition;
+            if (Mathf.Abs(lp.x) > 2f || Mathf.Abs(lp.y) > 3f)
+                target.transform.localPosition = new Vector3(0f, -0.66f, lp.z);
+        }
+
         if (target == null || frames == null || frames.Length < 2) return;
 
         float vx = body != null ? body.velocity.x : 0f;

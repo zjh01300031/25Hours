@@ -35,6 +35,7 @@ public class EventDiag : MonoBehaviour
     IEnumerator Start()
     {
         yield return new WaitForSeconds(1.2f);
+        DumpAll();
         var td = UnityEngine.Object.FindObjectOfType<TopDownPlayer>();
         var sp = UnityEngine.Object.FindObjectOfType<ShelterPlayer>();
         Debug.Log("[诊断] TopDown=" + (td ? td.name + " @" + td.transform.position : "无")
@@ -52,4 +53,18 @@ public class EventDiag : MonoBehaviour
                       + " color=" + sr.color);
         }
     }
+
+    public static void DumpAll()
+    {
+        var all = Object.FindObjectsOfType<SpriteRenderer>(true);
+        Undo_Log("[dumpsr] 共 " + all.Length + " 个 SpriteRenderer");
+        foreach (var r in all)
+        {
+            Undo_Log(string.Format("[dumpsr] {0} | sprite={1} | order={2} | layer={3} | world={4} | active={5} | en={6} | color={7}",
+                r.gameObject.name, r.sprite != null ? r.sprite.name : "null", r.sortingOrder,
+                r.sortingLayerName, r.transform.position, r.gameObject.activeInHierarchy, r.enabled, r.color));
+        }
+    }
+
+    static void Undo_Log(string msg) { UnityEngine.Debug.Log(msg); }
 }

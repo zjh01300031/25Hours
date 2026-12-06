@@ -147,7 +147,12 @@ public class AppBoot : MonoBehaviour
 
         var anim = target.gameObject.AddComponent<PlayerAnim>();
         anim.target = target;
-        Debug.Log("[动画] 已给 " + who + " 挂上走路动画：" + target.name);
+        Debug.Log("[动画] 已给 " + who + " 挂上走路动画：" + target.name +
+                  "  sprite=" + (target.sprite != null ? target.sprite.name : "null") +
+                  "  en=" + target.enabled +
+                  "  world=" + target.transform.position +
+                  "  scale=" + target.transform.lossyScale +
+                  "  order=" + target.sortingOrder);
     }
 
     // ---------------- 输入守卫 ----------------
