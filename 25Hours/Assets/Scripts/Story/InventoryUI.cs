@@ -49,6 +49,8 @@ public class InventoryUI : MonoBehaviour
     static Text detailName;
     static Text detailBody;
     static bool detailOpen;
+    static bool detailFromReview;          // 从「查看三个」演出里打开的
+    static string detailOverrideText;      // 演出自定义台词，优先于 descriptions.txt
 
     public static InventoryUI Instance { get { return instance; } }
 
@@ -147,8 +149,11 @@ public class InventoryUI : MonoBehaviour
         return ItemIcons.Load(id) != null || !string.IsNullOrEmpty(ItemTexts.Get(id));
     }
 
-    void ShowDetail(string id)
+    void ShowDetail(string id) { ShowDetail(id, null); }
+
+    void ShowDetail(string id, string overrideText)
     {
+        detailOverrideText = overrideText;
         if (detailRoot == null) BuildDetail();
         detailOpen = true;
 
@@ -157,7 +162,7 @@ public class InventoryUI : MonoBehaviour
         detailImage.color = Color.white;
         detailImage.sprite = sprite;
         detailName.text = GameProgress.Ensure().ItemName(id);
-        detailBody.text = ItemTexts.Get(id);
+        detailBody.text = !string.IsNullOrEmpty(detailOverrideText) ? detailOverrideText : ItemTexts.Get(id);
 
         panel.gameObject.SetActive(false);
         detailRoot.gameObject.SetActive(true);
@@ -166,6 +171,8 @@ public class InventoryUI : MonoBehaviour
     void HideDetail()
     {
         detailOpen = false;
+        detailOverrideText = null;
+        detailFromReview = false;
         if (detailRoot != null) detailRoot.gameObject.SetActive(false);
         if (panel != null) panel.gameObject.SetActive(true);
         Refresh();
@@ -374,7 +381,7 @@ public class InventoryUI : MonoBehaviour
         if (footer != null) footer.text = "「" + names[index] + "」　W / S 选择　空格 查看";
     }
 
-    /// <summary>查看当前物品：说一句话；全部看完返回 true 并自动收尾。</summary>
+    /// <summary>查看当前物品：弹大图 + 名字 + 介绍；三个都看完自动收尾（返回 true）。</summary>
     public bool ReviewView()
     {
         if (!ReviewActive || ids.Count == 0) return false;
@@ -388,17 +395,21 @@ public class InventoryUI : MonoBehaviour
         }
         if (string.IsNullOrEmpty(text)) text = "「" + name + "」——看不太懂，但心里有点发紧。";
 
-        if (ShelterDialogue.Instance != null)
-            ShelterDialogue.Instance.Show(name, new[] { text });
-        else if (ShelterHUD.Instance != null)
-            ShelterHUD.Instance.Toast(text);
+        detailFromReview = true;
+        ShowDetail(id, text);
 
         for (int i = 0; i < reviewIds.Length; i++)
             if (reviewIds[i] == id) reviewSeen[i] = true;
 
         bool all = true;
         for (int i = 0; i < reviewSeen.Length; i++) if (!reviewSeen[i]) { all = false; break; }
-        if (all) { EndReview(); return true; }
+        if (all)
+        {
+            // 三个都看过：收起详情，结束演出
+            HideDetail();
+            EndReview();
+            return true;
+        }
         return false;
     }
 
