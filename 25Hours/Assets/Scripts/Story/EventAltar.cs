@@ -414,13 +414,15 @@ public class EventAltar : InteractableBase
                 var gp = GameProgress.Ensure();
                 string name = gp.ItemName(id);
                 var sprite = ItemIcons.Load(id);
-                gp.RemoveItem(id, 1);
+
+                // 只「放上去」，不从背包拿走：棋盘入口还要用这件人偶
+                // gp.RemoveItem(id, 1);
                 gp.Save();
                 tookItem = true;
 
                 // 记住这次投的是哪个人偶，棋盘里就用它当小人
                 BoardSession.Set(id, name, sprite);
-                Debug.Log("[祭台] 投入 " + id + "（" + name + "），背包剩余 " + gp.ItemCount(id));
+                Debug.Log("[祭台] 放上 " + id + "（" + name + "），背包保留 " + gp.ItemCount(id) + " 件（不消耗）");
 
                 if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
             }
