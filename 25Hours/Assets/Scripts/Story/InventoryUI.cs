@@ -43,6 +43,13 @@ public class InventoryUI : MonoBehaviour
     static List<Text> rows = new List<Text>();
     static List<Image> rowIcons = new List<Image>();
 
+    // —— 查看物品的详情面板（看图 + 文字介绍）——
+    static RectTransform detailRoot;
+    static Image detailImage;
+    static Text detailName;
+    static Text detailBody;
+    static bool detailOpen;
+
     public static InventoryUI Instance { get { return instance; } }
 
     // ── 检视模式（剧情里自动翻背包用） ───────────────
@@ -75,6 +82,16 @@ public class InventoryUI : MonoBehaviour
 
         if (!IsOpen) return;
 
+        if (detailOpen)
+        {
+            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Escape) ||
+                Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(toggleKey))
+            {
+                HideDetail();
+            }
+            return;
+        }
+
         if (ids.Count == 0) return;
 
         if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
@@ -89,7 +106,9 @@ public class InventoryUI : MonoBehaviour
         }
         else if (Input.GetKeyDown(KeyCode.Space))
         {
-            Use(index);
+            // 有人偶图或有介绍的物品：先「查看」（图 + 文字），其它再走使用逻辑
+            if (index >= 0 && index < ids.Count && HasDetail(ids[index])) ShowDetail(ids[index]);
+            else Use(index);
         }
         else if (Input.GetKeyDown(KeyCode.Escape))
         {
@@ -119,6 +138,64 @@ public class InventoryUI : MonoBehaviour
     }
 
     static RectTransform panel;
+
+
+    // ---------------- 查看物品：图 + 文字 ----------------
+
+    bool HasDetail(string id)
+    {
+        return ItemIcons.Load(id) != null || !string.IsNullOrEmpty(ItemTexts.Get(id));
+    }
+
+    void ShowDetail(string id)
+    {
+        if (detailRoot == null) BuildDetail();
+        detailOpen = true;
+
+        var sprite = ItemIcons.Load(id);
+        detailImage.enabled = sprite != null;
+        detailImage.color = Color.white;
+        detailImage.sprite = sprite;
+        detailName.text = GameProgress.Ensure().ItemName(id);
+        detailBody.text = ItemTexts.Get(id);
+
+        panel.gameObject.SetActive(false);
+        detailRoot.gameObject.SetActive(true);
+    }
+
+    void HideDetail()
+    {
+        detailOpen = false;
+        if (detailRoot != null) detailRoot.gameObject.SetActive(false);
+        if (panel != null) panel.gameObject.SetActive(true);
+        Refresh();
+    }
+
+    void BuildDetail()
+    {
+        detailRoot = RuntimeUI.Panel(panel.parent, "查看物品", new Vector2(760f, 520f),
+            new Vector2(0f, 0f), new Color(0.04f, 0.05f, 0.07f, 0.98f));
+
+        var pic = RuntimeUI.Panel(detailRoot, "图", new Vector2(240f, 240f),
+            new Vector2(-215f, 60f), new Color(1f, 1f, 1f, 0.04f));
+        detailImage = pic.GetComponent<Image>();
+        detailImage.color = Color.white;      // 底板是透明色，图本身要纯白才不偏暗
+        detailImage.preserveAspect = true;
+        detailImage.enabled = false;
+
+        detailName = RuntimeUI.Label(detailRoot, "名字", "人偶", 30, TextAnchor.MiddleLeft,
+            new Color(0.96f, 0.82f, 0.45f), font, new Vector2(380f, 40f), new Vector2(120f, 140f));
+
+        detailBody = RuntimeUI.Label(detailRoot, "介绍", "", 24, TextAnchor.UpperLeft,
+            new Color(0.88f, 0.88f, 0.9f), font, new Vector2(400f, 260f), new Vector2(110f, -20f));
+        detailBody.horizontalOverflow = HorizontalWrapMode.Wrap;
+        detailBody.verticalOverflow = VerticalWrapMode.Truncate;
+
+        RuntimeUI.Label(detailRoot, "返回", "空格 / Esc 返回", 22, TextAnchor.MiddleCenter,
+            new Color(0.72f, 0.75f, 0.8f), font, new Vector2(680f, 34f), new Vector2(0f, -220f));
+
+        detailRoot.gameObject.SetActive(false);
+    }
 
     void EnsureUI()
     {

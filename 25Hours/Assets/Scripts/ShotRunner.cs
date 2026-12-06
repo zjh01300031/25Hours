@@ -62,6 +62,12 @@ public class ShotRunner : MonoBehaviour
             {
                 inv.SendMessage("Open", SendMessageOptions.DontRequireReceiver);
                 Debug.Log("[背包测试] 已调用 Open");
+
+                if (!string.IsNullOrEmpty(Arg("-bagdetail")))
+                {
+                    inv.SendMessage("ShowDetail", "item_doll_1", SendMessageOptions.DontRequireReceiver);
+                    Debug.Log("[背包测试] 已打开 item_doll_1 的查看面板");
+                }
             }
             else Debug.Log("[背包测试] 没找到 InventoryUI");
         }
