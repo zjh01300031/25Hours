@@ -470,7 +470,7 @@ public class EventAltar : InteractableBase
             offerTitleText.text = offerTitle + "　（" + emptyBagText + "）";
         }
 
-        cursor = -1;
+        cursor = pickNames.Count > 0 ? 0 : -1;   // 默认选中第一件，空格直接放它
         tookItem = false;
         offering = true;
         armFrame = Time.frameCount + 2;
@@ -495,17 +495,19 @@ public class EventAltar : InteractableBase
         if (Time.frameCount <= armFrame) return;
         if (pickNames.Count == 0)
         {
+            if (Input.GetKeyDown(KeyCode.Space) && ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(emptyBagText);
             if (Input.GetKeyDown(KeyCode.Escape)) { CloseOffer(); }
             return;
         }
         if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) { cursor = (cursor <= 0) ? pickNames.Count - 1 : cursor - 1; RefreshOffer(); }
         if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) { cursor = (cursor + 1) % pickNames.Count; RefreshOffer(); }
         if (Input.GetKeyDown(KeyCode.Escape)) { cursor = -1; CloseOffer(); return; }
-        if (Input.GetKeyDown(KeyCode.Space) && cursor >= 0)
+        if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (pickIds.Count > cursor)
+            int idx = cursor >= 0 ? cursor : 0;
+            if (pickIds.Count > idx)
             {
-                string id = pickIds[cursor];
+                string id = pickIds[idx];
                 string need = GuessRequiredItem();
                 bool rightOne = string.IsNullOrEmpty(need) || id == need;
 
