@@ -44,4 +44,14 @@ public static class SpawnSetup
         Undo.RegisterCreatedObjectUndo(go, "add spawn");
         Selection.activeGameObject = go;
     }
+
+    [UnityEditor.MenuItem("工具/25小时/在当前场景放一个「区域图切换器」")]
+    public static void AddAreaSwap()
+    {
+        var go = new GameObject("区域图切换器");
+        UnityEditor.Undo.RegisterCreatedObjectUndo(go, "Add AreaSpriteSwap");
+        go.AddComponent<AreaSpriteSwap>();
+        UnityEditor.Selection.activeGameObject = go;
+        Debug.Log("[区域图] 已放进场景，把要换图的 SpriteRenderer 拖进 Entries，填 Before / After");
+    }
 }

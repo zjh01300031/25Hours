@@ -3222,7 +3222,7 @@ GameObject:
   - component: {fileID: 2000000102}
   - component: {fileID: 2000000103}
   m_Layer: 9
-  m_Name: "\u796D\u53F02"
+  m_Name: "\u9152\u676F"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3319,7 +3319,7 @@ GameObject:
   - component: {fileID: 2000000202}
   - component: {fileID: 2000000203}
   m_Layer: 9
-  m_Name: "\u796D\u53F03"
+  m_Name: "\u85E4\u8513\u7F20\u7ED5\u7684\u4E30\u88D5\u4E4B\u89D2"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3352,58 +3352,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: "\u796D\u53F03"
+  displayName: "\u85E4\u8513\u7F20\u7ED5\u7684\u4E30\u88D5\u4E4B\u89D2"
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
-  showApproachLine: 1
-  approachLine: "\u77F3\u53F0\u4E0A\u6709\u4E00\u4E2A\u6D45\u6D45\u7684\u51F9\u69FD\u3002"
+  showApproachLine: 0
+  approachLine: 
   floatFontSize: 34
   floatTextHeight: 1.25
   floatTextWidth: 6
   floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
   speaker: "\u65C1\u767D"
   lines:
-  - "\u77F3\u53F0\u4E0A\u6709\u4E00\u4E2A\u6D45\u6D45\u7684\u51F9\u69FD\u3002"
+  - "\u85E4\u8513\u4E4B\u4E0B\u6709\u4EC0\u4E48\u4E1C\u897F"
   choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
-  optionA: 
+  optionA: "\u7528\u624B\u6252\u5F00"
   optionB: 
   options:
-  - text: "\u628A\u624B\u653E\u4E0A\u53BB"
+  - text: "\u7528\u624B\u6252\u5F00"
     lines:
     - "\uFF08\u6211\u628A\u624B\u6309\u5728\u77F3\u53F0\u4E0A\uFF0C\u51F9\u69FD\u6B63\u597D\u5408\u4E0A\u638C\u5FC3\u3002\uFF09"
     - "\uFF08\u77F3\u53F0\u8F7B\u8F7B\u9707\u4E86\u4E00\u4E0B\uFF0C\u50CF\u662F\u8BA4\u51FA\u4E86\u6211\u3002\uFF09"
-  - text: "\u7528\u6307\u5C16\u6572\u4E24\u4E0B"
-    lines:
-    - "\uFF08\u53E9\u3001\u53E9\u3002\u56DE\u97F3\u6709\u70B9\u7A7A\uFF0C\u50CF\u91CC\u9762\u8FD8\u7559\u7740\u4EC0\u4E48\u5730\u65B9\u3002\uFF09"
-  - text: "\u7ED5\u5230\u77F3\u53F0\u540E\u9762\u770B\u770B"
-    lines:
-    - "\uFF08\u80CC\u9762\u523B\u7740\u51E0\u4E2A\u5B57\uFF0C\u88AB\u78E8\u5F97\u8BA4\u4E0D\u51FA\u6765\u4E86\u3002\uFF09"
   afterOptions:
-  - text: "\u628A\u624B\u91CC\u7684\u4EBA\u5076\u653E\u4E0A\u53BB"
+  - text: "\u70B9\u71C3"
     lines:
     - "\uFF08\u6211\u628A\u4EBA\u5076\u8F7B\u8F7B\u653E\u4E0A\u51F9\u69FD\uFF0C\u77F3\u53F0\u51B7\u4E86\u4E00\u5EA6\u3002\uFF09"
-  - text: "\u5148\u7528\u624B\u5FC3\u6342\u70ED\u77F3\u53F0"
-    lines:
-    - "\uFF08\u638C\u5FC3\u7684\u6E29\u5EA6\u4F20\u8FC7\u53BB\uFF0C\u51F9\u69FD\u91CC\u6E17\u51FA\u4E00\u70B9\u5149\u3002\uFF09"
   replyA:
-  - "\u77F3\u53F0\u6296\u4E86\u4E00\u4E0B\uFF0C\u50CF\u5728\u56DE\u5E94\u4F60\u3002"
-  replyB:
-  - "\u4F60\u7ED5\u4E86\u4E00\u5708\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u627E\u5230\u3002"
-  afterLines:
-  - "\u51F9\u69FD\u91CC\u51FA\u73B0\u4E00\u9053\u5149\uFF0C\u4F3C\u4E4E\u5728\u7B49\u4EC0\u4E48\u4E1C\u897F\u3002"
+  - "\u4F60\uFF1A\u7F20\u5F97\u5F88\u7D27"
+  - "\u4F60\uFF1A\u53EA\u80FD\u8BD5\u8BD5\u8FD9\u4E2A\u4E86"
+  replyB: []
+  afterLines: []
   requiredItemId: item_doll_3
-  wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
+  wrongItemText: 
   offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
-  offerText: "\u4E1C\u897F\u6C89\u4E0B\u53BB\u4E86\u3002\u77F3\u53F0\u4EAE\u4E86\u4E00\u77AC\u3002"
+  offerText: 
   requireClearedEventId: 
-  lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51C9\u7684\u3002\u8FD9\u91CC\u8FD8\u5DEE\u4E00\u70B9\u4EC0\u4E48\u3002"
+  lockedLine: 
   showBody: 1
-  brokenTitle: "\u7834\u788E\u7684\u86F9"
-  brokenLines:
-  - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
-  - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
+  brokenTitle: "\u4E30\u88D5\u4E4B\u89D2"
+  brokenLines: []
   targetScene: Board_03
   boardEventId: board_03
   doneFlag: event_altar3_done
