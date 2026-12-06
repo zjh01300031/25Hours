@@ -101,7 +101,8 @@ public class EventAltar : InteractableBase
     bool offering;
     bool done;
     int cursor;
-    int armFrame;   // 面板刚打开的这几帧不收按键，免得对话那一记空格顺带选了
+    int armFrame;
+    bool tookItem;   // 这次投入是否真的扣了东西
 
     static Sprite whiteSprite;
     static Font fontCache;
@@ -199,7 +200,7 @@ public class EventAltar : InteractableBase
         bool offered = false;
         OpenOffer();
         while (offering) yield return null;
-        offered = cursor >= 0 && pickIds.Count > 0;
+        offered = tookItem;
 
         if (offered)
         {
@@ -318,16 +319,7 @@ public class EventAltar : InteractableBase
     void OpenOffer()
     {
         if (offerCanvas == null) BuildOffer();
-        pickIds.Clear(); pickNames.Clear();
-        var prog = GameProgress.Ensure();
-        if (prog != null)
-        {
-            foreach (var kv in prog.Items)
-            {
-                pickIds.Add(kv.Key);
-                pickNames.Add(prog.ItemName(kv.Key) + "  ×" + kv.Value);
-            }
-        }
+        RebuildPickList();
 
         offerTitleText.text = offerTitle;
         offerHintText.text = offerHint;
@@ -344,10 +336,23 @@ public class EventAltar : InteractableBase
         }
 
         cursor = -1;
+        tookItem = false;
         offering = true;
         armFrame = Time.frameCount + 2;
         offerCanvas.gameObject.SetActive(true);
         RefreshOffer();
+    }
+
+    void RebuildPickList()
+    {
+        pickIds.Clear(); pickNames.Clear();
+        var prog = GameProgress.Ensure();
+        if (prog == null) return;
+        foreach (var kv in prog.Items)
+        {
+            pickIds.Add(kv.Key);
+            pickNames.Add(prog.ItemName(kv.Key) + "  ×" + kv.Value);
+        }
     }
 
     void UpdateOffer()
@@ -363,7 +368,18 @@ public class EventAltar : InteractableBase
         if (Input.GetKeyDown(KeyCode.Escape)) { cursor = -1; CloseOffer(); return; }
         if (Input.GetKeyDown(KeyCode.Space) && cursor >= 0)
         {
-            GameProgress.Ensure().RemoveItem(pickIds[cursor], 1);
+            if (pickIds.Count > cursor)
+            {
+                var gp = GameProgress.Ensure();
+                gp.RemoveItem(pickIds[cursor], 1);
+                gp.Save();
+                tookItem = true;
+                Debug.Log("[祭台] 投入 " + pickIds[cursor] + "，背包剩余 " + gp.ItemCount(pickIds[cursor]));
+
+                // 背包面板立刻刷新，不然会显示「还在包里」
+                if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
+            }
+            cursor = -1;
             CloseOffer();
         }
     }

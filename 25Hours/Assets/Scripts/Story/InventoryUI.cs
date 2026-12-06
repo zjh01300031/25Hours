@@ -176,7 +176,7 @@ public class InventoryUI : MonoBehaviour
         if (index >= ids.Count) index = 0;
     }
 
-    void Refresh()
+    public void Refresh()
     {
         var empty = panel.Find("空提示");
         if (empty != null) empty.gameObject.SetActive(ids.Count == 0);
