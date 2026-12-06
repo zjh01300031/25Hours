@@ -27,10 +27,19 @@ public class EventAltar : InteractableBase
         "凹槽的形状很奇怪，不像钥匙孔。",
     };
 
+    [System.Serializable]
+    public class AltarOption
+    {
+        [TextArea(1, 2)] public string text = "";
+        [TextArea(1, 3)] public string[] lines = new string[0];
+    }
+
     [Header("二选一")]
     public string choiceTitle = "你要怎么做？";
     public string optionA = "把手放上去";
     public string optionB = "先看看别处";
+    [Header("选项（想几个写几个；都不填 = 不做选择）")]
+    public AltarOption[] options = new AltarOption[0];
     [TextArea(1, 3)] public string[] replyA = new string[]
     {
         "石台抖了一下，像在回应你。",
@@ -246,15 +255,15 @@ public class EventAltar : InteractableBase
         yield return SayLines(lines);
         yield return null;
 
-        // ---- 二选一（选项都留空 = 不做选择，直接走 replyA 那段话/动作）----
-        bool hasChoice = !string.IsNullOrEmpty(optionA) || !string.IsNullOrEmpty(optionB);
-        if (hasChoice)
+        // ---- 选项（options 为空 = 不做选择，直接走 replyA 那段话/动作）----
+        int optCount = CountOptions();
+        if (optCount > 0)
         {
-            OpenChoice();
+            OpenChoice(optCount);
             while (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) yield return null;
         }
 
-        var chosen = (!hasChoice || cursor == 0) ? replyA : replyB;
+        string[] chosen = PickLines(optCount);
 
         yield return null;
         if (chosen != null && chosen.Length > 0) yield return SayLines(chosen);
@@ -349,13 +358,39 @@ public class EventAltar : InteractableBase
         sayCanvas.gameObject.SetActive(false);
     }
 
-    // ---------------- 二选一面板 ----------------
-    void OpenChoice()
+    // ---------------- 选项面板（任意项） ----------------
+    int CountOptions()
     {
-        if (choiceCanvas == null) BuildChoice();
+        if (options != null && options.Length > 0) return options.Length;
+        int n = 0;
+        if (!string.IsNullOrEmpty(optionA)) n++;
+        if (!string.IsNullOrEmpty(optionB)) n++;
+        return n;
+    }
+
+    string OptionText(int i)
+    {
+        if (options != null && options.Length > 0) return options[i].text;
+        return i == 0 ? optionA : optionB;
+    }
+
+    string[] PickLines(int count)
+    {
+        if (count <= 0) return replyA;
+        if (options != null && options.Length > 0) return options[Mathf.Clamp(cursor, 0, options.Length - 1)].lines;
+        return cursor == 0 ? replyA : replyB;
+    }
+
+    void OpenChoice(int count)
+    {
+        if (choiceCanvas == null) BuildChoice(count);
         choiceTitleText.text = choiceTitle;
-        optionRows[0].text = "   " + optionA;
-        optionRows[1].text = "   " + optionB;
+        for (int i = 0; i < optionRows.Count; i++)
+        {
+            bool on = i < count;
+            optionRows[i].gameObject.SetActive(on);
+            if (on) optionRows[i].text = "   " + OptionText(i);
+        }
         cursor = 0;
         armFrame = Time.frameCount + 2;
         choiceCanvas.gameObject.SetActive(true);
@@ -365,8 +400,10 @@ public class EventAltar : InteractableBase
     void UpdateChoice()
     {
         if (Time.frameCount <= armFrame) return;
-        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) { cursor = 0; RefreshChoice(); }
-        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) { cursor = 1; RefreshChoice(); }
+        int count = CountOptions();
+        if (count <= 0) { choiceCanvas.gameObject.SetActive(false); return; }
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) { cursor = (cursor - 1 + count) % count; RefreshChoice(); }
+        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) { cursor = (cursor + 1) % count; RefreshChoice(); }
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))
         {
             choiceCanvas.gameObject.SetActive(false);
@@ -556,22 +593,26 @@ public class EventAltar : InteractableBase
         return false;
     }
 
-    void BuildChoice()
+    void BuildChoice(int count)
     {
+        if (count < 1) count = 1;
         choiceCanvas = RuntimeUI.CreateCanvas("祭台选项", 300);
+        float h = 170f + count * 62f;
         choicePanel = RuntimeUI.Panel(choiceCanvas.transform, "底板",
-            new Vector2(900f, 330f), new Vector2(0f, -170f), new Color(0.04f, 0.05f, 0.07f, 1f));
+            new Vector2(900f, h), new Vector2(0f, -170f), new Color(0.04f, 0.05f, 0.07f, 1f));
+        float titleY = h * 0.5f - 45f;
         choiceTitleText = RuntimeUI.Label(choicePanel, "标题", "", 34, TextAnchor.MiddleCenter,
-            new Color(0.95f, 0.90f, 0.78f, 1f), UiFont(), new Vector2(700f, 60f), new Vector2(0f, 100f));
+            new Color(0.95f, 0.90f, 0.78f, 1f), UiFont(), new Vector2(700f, 60f), new Vector2(0f, titleY));
         optionRows.Clear();
-        for (int i = 0; i < 2; i++)
+        float firstY = titleY - 62f;
+        for (int i = 0; i < count; i++)
         {
             var row = RuntimeUI.Label(choicePanel, "选项_" + i, "", 32, TextAnchor.MiddleLeft,
-                new Color(0.78f, 0.79f, 0.82f, 1f), UiFont(), new Vector2(660f, 56f), new Vector2(0f, 20f - i * 62f));
+                new Color(0.78f, 0.79f, 0.82f, 1f), UiFont(), new Vector2(660f, 56f), new Vector2(0f, firstY - i * 62f));
             optionRows.Add(row);
         }
         RuntimeUI.Label(choicePanel, "提示", "W / S 选择　空格 确定", 22, TextAnchor.MiddleCenter,
-            new Color(0.6f, 0.62f, 0.66f, 1f), UiFont(), new Vector2(700f, 40f), new Vector2(0f, -120f));
+            new Color(0.6f, 0.62f, 0.66f, 1f), UiFont(), new Vector2(700f, 40f), new Vector2(0f, -h * 0.5f + 34f));
         choiceCanvas.gameObject.SetActive(false);
     }
 
