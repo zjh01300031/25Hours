@@ -4411,6 +4411,10 @@ MonoBehaviour:
   clearThreshold: 1
   skills: []
   returnScene: Event_02
+  rewards:
+  - itemId: item_reward_b05
+    itemName: "\u68CB\u76D8\u0020\u0030\u0035\u0020\u7684\u5956\u52B1"
+    count: 1
   avatarSprite: {fileID: 21300000, guid: 66ea56d65f3d1f140998a480c23ee002, type: 3}
   moveRepeat: 0.14
   font: {fileID: 12800000, guid: 367ad0adafc1591488c121c9838778e3, type: 3}

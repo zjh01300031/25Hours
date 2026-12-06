@@ -41,6 +41,18 @@ public class PuzzleController : EventRoomBase
     [Tooltip("通关后回哪个场景。填了（比如 Event_01）就只回这一层，不回第0层")]
     public string returnScene;
 
+    [System.Serializable]
+    public class BoardReward
+    {
+        public string itemId = "";
+        public string itemName = "";
+        public int count = 1;
+    }
+
+    [Header("通关奖励（想给几件写几件）")]
+    public BoardReward[] rewards = new BoardReward[0];
+
+
     [Header("小人（WASD 走动，空格放技能）")]
     [Tooltip("留空就用内置白方块。想换成立绘就拖 Assets/Art/Characters/player.png 进来")]
     public Sprite avatarSprite;
@@ -848,9 +860,29 @@ public class PuzzleController : EventRoomBase
         }
     }
 
+    void GrantRewards()
+    {
+        if (rewards == null || rewards.Length == 0) return;
+        var gp = GameProgress.Ensure();
+        string got = "";
+        for (int i = 0; i < rewards.Length; i++)
+        {
+            var r = rewards[i];
+            if (r == null || string.IsNullOrEmpty(r.itemId) || r.count <= 0) continue;
+            string nm = string.IsNullOrEmpty(r.itemName) ? r.itemId : r.itemName;
+            gp.AddItem(r.itemId, r.count, nm);
+            got += (got.Length > 0 ? "、" : "") + nm + " ×" + r.count;
+            Debug.Log("[棋盘奖励] " + EventId + " 发放 " + r.itemId + " ×" + r.count + "（" + nm + "）");
+        }
+        gp.Save();
+        if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
+        if (got.Length > 0) ShelterHUD.Instance?.Toast("获得 " + got);
+    }
+
     IEnumerator WinRoutine()
     {
         Cleared?.Invoke();
+        GrantRewards();
         winText.text = "全部点亮 · 通关";
         winText.gameObject.SetActive(true);
         SetHint("事件一完成，正在返回第 0 层…");
