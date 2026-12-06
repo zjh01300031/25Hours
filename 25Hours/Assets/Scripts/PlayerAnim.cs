@@ -28,6 +28,7 @@ public class PlayerAnim : MonoBehaviour
     int index;
     float timer;
     Sprite originalSprite;
+    float lastWorldX = float.NaN;
     Vector3 originalScale;
 
     void Awake()
@@ -137,14 +138,23 @@ public class PlayerAnim : MonoBehaviour
         if (target == null || frames == null || frames.Length < 2) return;
 
         float vx = body != null ? body.velocity.x : 0f;
+        float nowX = (target.transform.parent != null ? target.transform.parent.position.x : target.transform.position.x);
+        float dx = float.IsNaN(lastWorldX) ? 0f : nowX - lastWorldX;
+        lastWorldX = nowX;
         float speed = body != null ? body.velocity.magnitude : Mathf.Abs(vx);
         bool moving = speed > moveThreshold;
 
         // 朝哪边就往哪边翻（横版 / 俯视都用同一套）
-        if (flipWithVelocity && Mathf.Abs(vx) > 0.05f && target != null)
+        // 朝向：直接看输入（最直观），没输入时再看位移
+        float h = 0f;
+        try { h = Input.GetAxisRaw("Horizontal"); } catch { h = 0f; }
+
+        if (flipWithVelocity && target != null)
         {
-            target.flipX = vx < 0f;
-            // 顺便把可能残留的负 scale 掰正，避免「翻两次」
+            if (Mathf.Abs(h) > 0.1f) target.flipX = h < 0f;
+            else if (Mathf.Abs(dx) > 0.002f) target.flipX = dx < 0f;
+            else if (Mathf.Abs(vx) > 0.05f) target.flipX = vx < 0f;
+
             var sc = target.transform.localScale;
             if (sc.x < 0f) { sc.x = Mathf.Abs(sc.x); target.transform.localScale = sc; }
         }
