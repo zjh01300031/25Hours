@@ -3939,3 +3939,67 @@ SceneRoots:
   - {fileID: 2400000012}
   - {fileID: 2400000022}
   - {fileID: 2400000032}
+--- !u!1 &2500000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2500000002}
+  - component: {fileID: 2500000003}
+  m_Layer: 0
+  m_Name: "事件二结算"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2500000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2500000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2500000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2500000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4d2e9b1a7f34d5b8e6a0c9d1f2b3a45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  requiredBoardIds:
+  - board_04
+  - board_05
+  - board_06
+  - board_07
+  requireEventId: 
+  removeItemId: 
+  removeItemName: 
+  gainItemId1: item_doll_brave
+  gainItemName1: "勇敢之偶"
+  gainCount1: 1
+  gainItemId2: 
+  gainItemName2: 
+  gainCount2: 1
+  fragmentId: 
+  fragmentName: 
+  rewardFlag: event02_rewarded
+  toastText: "事件二结束了。你得到「勇敢之偶」。"
+  hintText: "事件二完成　—　获得「勇敢之偶」"
+  hintDuration: 3.4

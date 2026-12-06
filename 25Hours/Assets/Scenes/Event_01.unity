@@ -3006,7 +3006,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -3198,6 +3198,7 @@ MonoBehaviour:
   offerText: "\u7D27\u5F20\u7684\u4EBA\u5076\u88AB\u4F60\u4E22\u4E86\u8FDB\u53BB"
   requireClearedEventId: 
   lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51C9\u7684\u3002\u8FD9\u91CC\u8FD8\u5DEE\u4E00\u70B9\u4EC0\u4E48\u3002"
+  silentWhileLocked: 1
   showBody: 1
   brokenTitle: "\u7834\u788E\u7684\u86F9"
   brokenLines:
@@ -3295,6 +3296,7 @@ MonoBehaviour:
   offerText: "\u5938\u5F20\u7684\u4EBA\u5076\u88AB\u4F60\u4E22\u4E86\u51FA\u53BB"
   requireClearedEventId: 
   lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51C9\u7684\u3002\u8FD9\u91CC\u8FD8\u5DEE\u4E00\u70B9\u4EC0\u4E48\u3002"
+  silentWhileLocked: 1
   showBody: 1
   brokenTitle: "\u7834\u788E\u7684\u86F9"
   brokenLines:
@@ -3389,6 +3391,7 @@ MonoBehaviour:
   offerText: 
   requireClearedEventId: 
   lockedLine: 
+  silentWhileLocked: 1
   showBody: 1
   brokenTitle: "\u4E30\u88D5\u4E4B\u89D2"
   brokenLines: []
