@@ -96,9 +96,8 @@ public class TopDownPlayer : MonoBehaviour
                 spriteRenderer.transform.localPosition = basePos;
             }
 
-            var s = spriteRenderer.transform.localScale;
-            s.x = Mathf.Abs(s.x) * facing;
-            spriteRenderer.transform.localScale = s;
+            // 朝向交给 PlayerAnim（flipX）处理，这里只做上下浮动，
+            // 否则两边同时翻 = 翻两次 = 看起来在倒着走
         }
     }
 
