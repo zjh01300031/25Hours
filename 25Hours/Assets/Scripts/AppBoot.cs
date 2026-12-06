@@ -43,6 +43,7 @@ public class AppBoot : MonoBehaviour
         logFps = Array.IndexOf(Environment.GetCommandLineArgs(), "-fps") >= 0;
 
         AttachPlayerAnim();
+        AttachEventCamera();
         AttachEventDarkness();
 
         SanitizeGhostColliders();
@@ -192,4 +193,16 @@ public class AppBoot : MonoBehaviour
         }
     }
 
+
+    // 事件关（俯视）没有跟随相机会看不到人，这里补一个
+    static void AttachEventCamera()
+    {
+        var sc = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        if (sc != "Event_01" && sc != "Event_02") return;
+        var cam = Camera.main;
+        if (cam == null) return;
+        if (cam.GetComponent<TopDownFollow>() != null) return;
+        var f = cam.gameObject.AddComponent<TopDownFollow>();
+        Debug.Log("[相机] 事件关已挂上跟随相机：" + sc);
+    }
 }
