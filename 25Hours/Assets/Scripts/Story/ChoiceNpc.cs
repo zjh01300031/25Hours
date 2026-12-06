@@ -67,6 +67,8 @@ public class ChoiceNpc : InteractableBase
 
     [Header("三个教学都做完后，再和她说话给的东西")]
     public string[] rewardItemIds = new string[0];
+    [Tooltip("和 rewardItemIds 一一对应的显示名字；留空就用「人偶 N」")]
+    public string[] rewardItemNames = new string[0];
     public string rewardToast = "拿到了三个人偶";
 
     public override void Interact(ShelterPlayer player)
@@ -176,7 +178,9 @@ public class ChoiceNpc : InteractableBase
             for (int i = 0; i < rewardItemIds.Length; i++)
             {
                 if (string.IsNullOrEmpty(rewardItemIds[i])) continue;
-                progress.AddItem(rewardItemIds[i], 1, "人偶 " + (i + 1));
+                string dn = (rewardItemNames != null && i < rewardItemNames.Length && !string.IsNullOrEmpty(rewardItemNames[i]))
+                    ? rewardItemNames[i] : ("人偶 " + (i + 1));
+                progress.AddItem(rewardItemIds[i], 1, dn);
             }
             progress.SetFlag("npc_reward_given");
             if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(rewardToast);

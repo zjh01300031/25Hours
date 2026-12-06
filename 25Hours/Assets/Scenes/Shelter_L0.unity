@@ -658,6 +658,10 @@ MonoBehaviour:
   - item_doll_1
   - item_doll_2
   - item_doll_3
+  rewardItemNames:
+  - "\u7D27\u5F20\u7684\u4EBA\u5076"
+  - "\u5938\u5F20\u7684\u4EBA\u5076"
+  - "\u4E0D\u5C51\u7684\u4EBA\u5076"
   rewardToast: "\u62FF\u5230\u4E86\u4E09\u4E2A\u4EBA\u5076"
 --- !u!1 &173886760
 GameObject:
