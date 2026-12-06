@@ -243,7 +243,7 @@ public class EventAltar : InteractableBase
     {
         if (Locked())
         {
-            if (!silentWhileLocked && ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(lockedLine);
+            if (!silentWhileLocked && ShelterHUD.Instance != null) Toast(lockedLine);
             return;
         }
         InteractBody(player);
@@ -253,6 +253,14 @@ public class EventAltar : InteractableBase
     {
         if (done || busy) return;
         StartCoroutine(Run(player));
+    }
+
+    // Event_01 / Event_02 里没有 ShelterHUD，直接 Toast 会 NullReferenceException
+    static void Toast(string msg)
+    {
+        if (string.IsNullOrEmpty(msg)) return;
+        if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(msg);
+        else Debug.Log("[祭台] " + msg);
     }
 
     IEnumerator Run(ShelterPlayer player)
@@ -308,7 +316,7 @@ public class EventAltar : InteractableBase
         {
             // 放上去之后不再要求再按一次空格：用浮条显示一句，1 秒后直接进棋盘
             if (!string.IsNullOrEmpty(offerText) && ShelterHUD.Instance != null)
-                ShelterHUD.Instance.Toast(offerText);
+                Toast(offerText);
             yield return new WaitForSeconds(1.1f);
             GameProgress.Ensure().SetFlag(doneFlag);
             done = true;
@@ -480,8 +488,7 @@ public class EventAltar : InteractableBase
         offerCanvas.gameObject.SetActive(true);
         RefreshOffer();
 
-        if (ShelterHUD.Instance != null)
-            ShelterHUD.Instance.Toast(pickNames.Count > 0
+        Toast(pickNames.Count > 0
                 ? "空格 放上去　·　W / S 换一件　·　Esc 离开"
                 : (emptyBagText ?? "背包里没有东西"));
     }
@@ -503,7 +510,7 @@ public class EventAltar : InteractableBase
         if (Time.frameCount <= armFrame) return;
         if (pickNames.Count == 0)
         {
-            if (Input.GetKeyDown(KeyCode.Space) && ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(emptyBagText);
+            if (Input.GetKeyDown(KeyCode.Space) && ShelterHUD.Instance != null) Toast(emptyBagText);
             if (Input.GetKeyDown(KeyCode.Escape)) { CloseOffer(); }
             return;
         }
@@ -522,7 +529,7 @@ public class EventAltar : InteractableBase
                 if (!rightOne)
                 {
                     // 投错东西：不扣、只提示
-                    if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(wrongItemText);
+                    Toast(wrongItemText);
                     Debug.Log("[祭台] 投入的不是它要的：" + id + "（要 " + need + "）");
                     cursor = -1;
                     return;
@@ -540,7 +547,7 @@ public class EventAltar : InteractableBase
                 // 记住这次投的是哪个人偶，棋盘里就用它当小人
                 BoardSession.Set(id, name, sprite);
                 Debug.Log("[祭台] 放上 " + id + "（" + name + "），背包保留 " + gp.ItemCount(id) + " 件（不消耗）");
-                if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast("放上去了：" + name);
+                Toast("放上去了：" + name);
 
                 if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
             }
