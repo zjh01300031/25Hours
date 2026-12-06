@@ -177,7 +177,25 @@ public class EventAltar : InteractableBase
         done = GameProgress.Ensure().HasFlag(doneFlag);
     }
 
+    static bool loggedUpdateError;
+
     void Update()
+    {
+        try
+        {
+            UpdateCore();
+        }
+        catch (System.Exception e)
+        {
+            if (!loggedUpdateError)
+            {
+                loggedUpdateError = true;
+                Debug.LogError("[祭台] Update 异常（后续同名异常不再重复打印）：" + e);
+            }
+        }
+    }
+
+    void UpdateCore()
     {
         // 献过东西之后，如果棋盘还没打完就不再多说；打完了走下面的「破碎的蛹」分支
         if (done && !GameProgress.Ensure().IsEventCleared(boardEventId))
@@ -218,7 +236,7 @@ public class EventAltar : InteractableBase
         bool showApproach = near && !busy && showApproachLine;
         if (floatCanvas != null && floatCanvas.gameObject.activeSelf != showApproach)
         {
-            floatCanvas.gameObject.SetActive(showApproach);
+            if (floatCanvas != null) floatCanvas.gameObject.SetActive(showApproach);
             if (floatText != null) floatText.text = approachLine;
         }
 
