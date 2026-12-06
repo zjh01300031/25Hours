@@ -3150,6 +3150,7 @@ MonoBehaviour:
   - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
   - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
   targetScene: Board_01
+  requiredItemId: item_doll_1
   boardEventId: board_01
   doneFlag: event_altar_done
   detectRadius: 1
@@ -3229,6 +3230,7 @@ MonoBehaviour:
   - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
   - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
   targetScene: Board_02
+  requiredItemId: item_doll_2
   boardEventId: board_02
   doneFlag: event_altar2_done
   detectRadius: 1
@@ -3308,6 +3310,7 @@ MonoBehaviour:
   - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
   - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
   targetScene: Board_03
+  requiredItemId: item_doll_3
   boardEventId: board_03
   doneFlag: event_altar3_done
   detectRadius: 1

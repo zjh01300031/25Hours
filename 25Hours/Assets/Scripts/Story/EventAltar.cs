@@ -48,6 +48,10 @@ public class EventAltar : InteractableBase
     };
 
     [Header("投入物品")]
+    [Tooltip("必须投入这个物品 id 才能解锁（留空 = 随便投一件）")]
+    public string requiredItemId = "";
+    [Tooltip("投错的提示")]
+    public string wrongItemText = "石台没有反应。它好像在等别的东西。";
     public string offerTitle = "投入一件物品";
     public string offerHint = "W / S 选择　空格 投入　Esc 取消";
     public string emptyBagText = "背包里空空的，什么也没有。";
@@ -370,13 +374,29 @@ public class EventAltar : InteractableBase
         {
             if (pickIds.Count > cursor)
             {
+                string id = pickIds[cursor];
+                bool rightOne = string.IsNullOrEmpty(requiredItemId) || id == requiredItemId;
+
+                if (!rightOne)
+                {
+                    // 投错东西：不扣、只提示
+                    if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(wrongItemText);
+                    Debug.Log("[祭台] 投入的不是它要的：" + id + "（要 " + requiredItemId + "）");
+                    cursor = -1;
+                    return;
+                }
+
                 var gp = GameProgress.Ensure();
-                gp.RemoveItem(pickIds[cursor], 1);
+                string name = gp.ItemName(id);
+                var sprite = ItemIcons.Load(id);
+                gp.RemoveItem(id, 1);
                 gp.Save();
                 tookItem = true;
-                Debug.Log("[祭台] 投入 " + pickIds[cursor] + "，背包剩余 " + gp.ItemCount(pickIds[cursor]));
 
-                // 背包面板立刻刷新，不然会显示「还在包里」
+                // 记住这次投的是哪个人偶，棋盘里就用它当小人
+                BoardSession.Set(id, name, sprite);
+                Debug.Log("[祭台] 投入 " + id + "（" + name + "），背包剩余 " + gp.ItemCount(id));
+
                 if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
             }
             cursor = -1;

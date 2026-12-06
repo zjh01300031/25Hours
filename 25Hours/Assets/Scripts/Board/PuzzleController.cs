@@ -411,6 +411,13 @@ public class PuzzleController : EventRoomBase
         }
         if (avatar != null) avatarImage = avatar.GetComponent<Image>();
         if (avatarImage == null) return false;
+        if (BoardSession.DollSprite != null)
+        {
+            avatarImage.sprite = BoardSession.DollSprite;
+            avatarImage.type = Image.Type.Simple;
+            avatarImage.color = Color.white;
+            avatarImage.preserveAspect = true;
+        }
 
         winText = RuntimeUI.Label(root, "通关字", "", 56, TextAnchor.MiddleCenter,
             new Color(1f, 0.93f, 0.68f, 0f), font, new Vector2(1200f, 120f), Vector2.zero);
@@ -497,7 +504,7 @@ public class PuzzleController : EventRoomBase
         var sprite = BoardSession.DollSprite != null ? BoardSession.DollSprite : avatarSprite;
         avatarImage.sprite = sprite != null ? sprite : Marker.White;
         avatarImage.type = Image.Type.Simple;
-        avatarImage.color = new Color(0.9f, 0.33f, 0.28f, 1f);
+        avatarImage.color = BoardSession.DollSprite != null ? Color.white : new Color(0.9f, 0.33f, 0.28f, 1f);
         avatarImage.raycastTarget = false;
 
         bool simple = guidedMode;   // 教学：只留棋盘 + 小人
