@@ -181,7 +181,8 @@ public class AppBoot : MonoBehaviour
             ShelterDialogue.IsOpen ||
             ChoiceUI.IsOpen ||
             InventoryUI.IsOpen ||
-            BoardGate.IsOpen;
+            BoardGate.IsOpen ||
+            PauseMenu.IsOpen;   // 暂停菜单也算「面板开着」：不自动解锁输入、不恢复 timeScale
 
         // 时间被停住（timeScale=0）也会让 FixedUpdate 停摆：人不会动、但摇杆轴照常有数
         if (Time.timeScale <= 0.001f && !panelOpen)
