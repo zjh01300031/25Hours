@@ -56,6 +56,8 @@ public class EventAltar : InteractableBase
     public string offerHint = "W / S 选择　空格 投入　Esc 取消";
     public string emptyBagText = "背包里空空的，什么也没有。";
     [TextArea(1, 3)] public string offerText = "东西沉下去了。石台亮了一瞬。";
+    [Tooltip("关掉就不画石台方块（美术图里已经有石头时用）")]
+    public bool showBody = true;
 
     [Header("打完之后（棋盘 1 通关再来）")]
     [Tooltip("这时候靠近显示的名字")]
@@ -464,6 +466,7 @@ public class EventAltar : InteractableBase
         g.transform.localScale = new Vector3(size.x * 2.2f, size.y * 2.2f, 1f);
 
         var b = new GameObject("台");
+            b.SetActive(showBody);
         b.transform.SetParent(visual, false);
         body = b.AddComponent<SpriteRenderer>();
         body.sprite = WhiteSprite();

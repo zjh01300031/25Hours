@@ -18,6 +18,16 @@ public class AppBoot : MonoBehaviour
 
     void Awake()
     {
+        var bg = GameObject.Find("背景图");
+        if (bg != null)
+        {
+            var srBg = bg.GetComponent<SpriteRenderer>();
+            if (srBg == null) Debug.Log("[背景诊断] 背景图没有 SpriteRenderer");
+            else Debug.Log("[背景诊断] sprite=" + (srBg.sprite == null ? "NULL" : srBg.sprite.name + " " + srBg.sprite.rect.size) +
+                " enabled=" + srBg.enabled + " color=" + srBg.color + " order=" + srBg.sortingOrder +
+                " pos=" + bg.transform.position + " scale=" + bg.transform.localScale + " bounds=" + srBg.bounds);
+        }
+        else Debug.Log("[背景诊断] 场景里没有 背景图");
         if (!sceneHook)
         {
             sceneHook = true;
@@ -44,7 +54,12 @@ public class AppBoot : MonoBehaviour
 
         AttachPlayerAnim();
         AttachEventCamera();
-        AttachEventDarkness();
+        if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-nodark") >= 0)
+        {
+            foreach (var d in FindObjectsOfType<EventDarkness>()) Destroy(d.gameObject);
+            Debug.Log("[暗场] 已按 -nodark 关闭");
+        }
+        else AttachEventDarkness();
 
         SanitizeGhostColliders();
 
@@ -266,6 +281,7 @@ public class AppBoot : MonoBehaviour
         if (cam == null) return;
         if (cam.GetComponent<TopDownFollow>() != null) return;
         var f = cam.gameObject.AddComponent<TopDownFollow>();
+        f.orthoSize = cam.orthographicSize > 0.01f ? cam.orthographicSize : 4.5f;   // 跟着场景里调好的大小
         Debug.Log("[相机] 事件关已挂上跟随相机：" + sc);
     }
 }
