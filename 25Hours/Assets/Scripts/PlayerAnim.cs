@@ -13,6 +13,10 @@ public class PlayerAnim : MonoBehaviour
     public float fps = 9f;
     public float moveThreshold = 0.05f;
 
+    [Header("缩放")]
+    [Tooltip("勾上 = 不改动你在 Inspector 里设的 Scale（推荐，方便自己调大小）")]
+    public bool keepAuthoredScale = true;
+
     Rigidbody2D body;
     int index;
     float timer;
@@ -56,14 +60,17 @@ public class PlayerAnim : MonoBehaviour
             originalScale = target.transform.localScale;
         }
 
-        float wantH = originalSprite != null ? originalSprite.bounds.size.y * Mathf.Abs(originalScale.y) : 1.45f;
-        float haveH = frames[0].bounds.size.y * Mathf.Abs(originalScale.y);
-        if (wantH > 0.01f && haveH > 0.01f)
+        if (!keepAuthoredScale)
         {
-            float k = wantH / haveH;
-            var want = new Vector3(originalScale.x * k, originalScale.y * k, originalScale.z);
-            if ((target.transform.localScale - want).sqrMagnitude > 1e-8f)
-                target.transform.localScale = want;
+            float wantH = originalSprite != null ? originalSprite.bounds.size.y * Mathf.Abs(originalScale.y) : 1.45f;
+            float haveH = frames[0].bounds.size.y * Mathf.Abs(originalScale.y);
+            if (wantH > 0.01f && haveH > 0.01f)
+            {
+                float k = wantH / haveH;
+                var want = new Vector3(originalScale.x * k, originalScale.y * k, originalScale.z);
+                if ((target.transform.localScale - want).sqrMagnitude > 1e-8f)
+                    target.transform.localScale = want;
+            }
         }
 
         if (target.sprite != frames[0]) target.sprite = frames[0];
@@ -88,12 +95,15 @@ public class PlayerAnim : MonoBehaviour
 
         // 新图的分辨率和原来那张不一样（PPU 不同），按世界高度把缩放补回去，
         // 否则会变成「一张脸铺满屏幕」。
-        float wantH = originalSprite != null ? originalSprite.bounds.size.y * Mathf.Abs(originalScale.y) : 0f;
-        float haveH = frames[0].bounds.size.y * Mathf.Abs(originalScale.y);
-        if (wantH > 0.01f && haveH > 0.01f)
+        if (!keepAuthoredScale)
         {
-            float k = wantH / haveH;
-            target.transform.localScale = new Vector3(originalScale.x * k, originalScale.y * k, originalScale.z);
+            float wantH = originalSprite != null ? originalSprite.bounds.size.y * Mathf.Abs(originalScale.y) : 0f;
+            float haveH = frames[0].bounds.size.y * Mathf.Abs(originalScale.y);
+            if (wantH > 0.01f && haveH > 0.01f)
+            {
+                float k = wantH / haveH;
+                target.transform.localScale = new Vector3(originalScale.x * k, originalScale.y * k, originalScale.z);
+            }
         }
 
         target.sprite = frames[0];

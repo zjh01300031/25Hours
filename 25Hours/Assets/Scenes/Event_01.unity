@@ -991,7 +991,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -15
+  m_SortingOrder: 20
   m_Sprite: {fileID: 21300000, guid: f0ef7c284664e104a8d6a96dc231e11a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1150,7 +1150,7 @@ Transform:
   m_GameObject: {fileID: 877594269}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.66, z: 0}
+  m_LocalPosition: {x: -11.97, y: -0.66, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3442,6 +3442,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 832bd87b84714df2b0d9bfbc72fb26e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  boardEventId: board_01
+  removeItemId: item_doll_1
+  removeItemName: "\u7D27\u5F20\u4E4B\u5076"
+  gainItemId1: item_doll_coward
+  gainItemName1: "\u602F\u61E6\u4E4B\u5076"
+  gainItemId2: 
+  gainItemName2: 
+  fragmentId: courage
+  fragmentName: "\u52C7\u6C14\u7684\u788E\u7247"
+  rewardFlag: event01_rewarded
+  toastText: "\u7D27\u5F20\u4E4B\u5076\u6563\u5F00\u4E86\u3002\u4F60\u63E1\u4F4F\u602F\u61E6\u4E4B\u5076\uFF0C\u8FD8\u6709\u4E00\u679A\u52C7\u6C14\u7684\u788E\u7247\u3002"
 --- !u!1 &2108620148
 GameObject:
   m_ObjectHideFlags: 0
