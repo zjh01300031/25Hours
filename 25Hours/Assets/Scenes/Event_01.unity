@@ -1012,8 +1012,8 @@ Transform:
   m_GameObject: {fileID: 804086877}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.1, y: -2.49, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalPosition: {x: -0.03, y: -1.15, z: 0}
+  m_LocalScale: {x: 5.0835, y: 9.952, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1150,8 +1150,8 @@ Transform:
   m_GameObject: {fileID: 877594269}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5, y: -1.44, z: 0}
-  m_LocalScale: {x: 1.9157549, y: 1.643144, z: 1}
+  m_LocalPosition: {x: -4.87, y: -1.24, z: 0}
+  m_LocalScale: {x: 3, y: 3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1074766200}
@@ -1297,13 +1297,13 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -11
+  m_SortingOrder: -20
   m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
   m_Color: {r: 0.248, g: 0.264, b: 0.31, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 22, y: 0.5}
+  m_Size: {x: 26.3793, y: 0.7304896}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1318,7 +1318,7 @@ Transform:
   m_GameObject: {fileID: 916097593}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -4.25, z: 0}
+  m_LocalPosition: {x: 0.1482, y: -4.1347, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2703,7 +2703,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 6
+  orthographic size: 8
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -2729,7 +2729,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -10}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -3141,6 +3141,8 @@ MonoBehaviour:
   - "\u4F60\uFF1A\u770B\u6765\u5C31\u662F\u8FD9\u91CC\u4E86"
   - "\u4F60\uFF1A\u4E0D\u77E5\u9053\u600E\u4E48\u8FC7\u53BB"
   - "\u4F60\uFF1A\u4E5F\u8BB8\u662F\u65F6\u5019\u7528\u8FD9\u4EBA\u5076\u4E86"
+  requiredItemId: item_doll_1
+  wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
   offerTitle: "\u9009\u62E9\u54EA\u4E2A\u4EBA\u5076"
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
@@ -3150,13 +3152,13 @@ MonoBehaviour:
   - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
   - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
   targetScene: Board_01
-  requiredItemId: item_doll_1
   boardEventId: board_01
   doneFlag: event_altar_done
   detectRadius: 1
   bodyColor: {r: 0.15686275, g: 0.17254902, b: 0.20784315, a: 1}
   glowColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.3}
   size: {x: 0, y: 0}
+  autoGuessRequiredItem: 1
 --- !u!1 &2000000101
 GameObject:
   m_ObjectHideFlags: 0
@@ -3221,6 +3223,8 @@ MonoBehaviour:
   - "\u4F60\u7ED5\u4E86\u4E00\u5708\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u627E\u5230\u3002"
   afterLines:
   - "\u51F9\u69FD\u91CC\u51FA\u73B0\u4E00\u9053\u5149\uFF0C\u4F3C\u4E4E\u5728\u7B49\u4EC0\u4E48\u4E1C\u897F\u3002"
+  requiredItemId: item_doll_2
+  wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
   offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
@@ -3230,13 +3234,13 @@ MonoBehaviour:
   - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
   - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
   targetScene: Board_02
-  requiredItemId: item_doll_2
   boardEventId: board_02
   doneFlag: event_altar2_done
   detectRadius: 1
   bodyColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 1}
   glowColor: {r: 0.16470589, g: 0.16470589, b: 0.16470589, a: 0.3}
   size: {x: 0, y: 0}
+  autoGuessRequiredItem: 1
 --- !u!1 &2000000201
 GameObject:
   m_ObjectHideFlags: 0
@@ -3301,6 +3305,8 @@ MonoBehaviour:
   - "\u4F60\u7ED5\u4E86\u4E00\u5708\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u627E\u5230\u3002"
   afterLines:
   - "\u51F9\u69FD\u91CC\u51FA\u73B0\u4E00\u9053\u5149\uFF0C\u4F3C\u4E4E\u5728\u7B49\u4EC0\u4E48\u4E1C\u897F\u3002"
+  requiredItemId: item_doll_3
+  wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
   offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
@@ -3310,13 +3316,13 @@ MonoBehaviour:
   - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
   - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
   targetScene: Board_03
-  requiredItemId: item_doll_3
   boardEventId: board_03
   doneFlag: event_altar3_done
   detectRadius: 1
   bodyColor: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 1}
   glowColor: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 0.3}
   size: {x: 0, y: 0}
+  autoGuessRequiredItem: 1
 --- !u!1 &2065580311
 GameObject:
   m_ObjectHideFlags: 0
@@ -3534,7 +3540,7 @@ Transform:
   m_GameObject: {fileID: 2108620148}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: -0.2, y: 1, z: 0}
   m_LocalScale: {x: 24, y: 13, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
