@@ -306,7 +306,10 @@ public class EventAltar : InteractableBase
 
         if (offered)
         {
-            yield return SayLines(new[] { offerText });
+            // 放上去之后不再要求再按一次空格：用浮条显示一句，1 秒后直接进棋盘
+            if (!string.IsNullOrEmpty(offerText) && ShelterHUD.Instance != null)
+                ShelterHUD.Instance.Toast(offerText);
+            yield return new WaitForSeconds(1.1f);
             GameProgress.Ensure().SetFlag(doneFlag);
             done = true;
             SceneFade.FadeTo(targetScene, 0.5f, 0.5f, 0.8f);
