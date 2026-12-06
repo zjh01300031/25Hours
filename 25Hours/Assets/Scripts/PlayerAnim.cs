@@ -73,6 +73,14 @@ public class PlayerAnim : MonoBehaviour
             }
         }
 
+        // 编辑器里也把跑偏的「图」掰回来，免得 Scene 视图看不到人
+        var lp = target.transform.localPosition;
+        if (Mathf.Abs(lp.x) > 2f || Mathf.Abs(lp.y) > 3f)
+        {
+            target.transform.localPosition = new Vector3(0f, -0.66f, lp.z);
+            Debug.Log("[修正] Scene 视图里「图」位置异常 " + lp + " → (0,-0.66)");
+        }
+
         if (target.sprite != frames[0]) target.sprite = frames[0];
     }
 
