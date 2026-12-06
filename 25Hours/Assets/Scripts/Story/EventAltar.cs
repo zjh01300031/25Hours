@@ -278,7 +278,12 @@ public class EventAltar : InteractableBase
     {
         if (string.IsNullOrEmpty(msg)) return;
         if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(msg);
-        else Debug.Log("[祭台] " + msg);
+        else
+        {
+            // 事件关没有底部 HUD，改用屏幕中央的提示条，否则玩家什么都看不到
+            CenterHint.Show(msg);
+            Debug.Log("[祭台] " + msg);
+        }
     }
 
     IEnumerator Run(ShelterPlayer player)
