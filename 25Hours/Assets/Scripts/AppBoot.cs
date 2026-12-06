@@ -210,6 +210,18 @@ public class AppBoot : MonoBehaviour
 
     void Update()
     {
+        // 调试：F3 补三个测试人偶（正式流程是跟 NPC 说话拿到）
+        if (Input.GetKeyDown(KeyCode.F3))
+        {
+            var gp = GameProgress.Ensure();
+            gp.AddItem("item_doll_1", 1, "\u4EBA\u5076 1");
+            gp.AddItem("item_doll_2", 1, "\u4EBA\u5076 2");
+            gp.AddItem("item_doll_3", 1, "\u4EBA\u5076 3");
+            if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast("\u8865\u4E86\u4E09\u4E2A\u6D4B\u8BD5\u4EBA\u5076\uFF08F3\uFF09");
+            if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
+            Debug.Log("[调试] F3 已补 item_doll_1/2/3");
+        }
+
         GuardInput();
         if (!logFps) return;
 
