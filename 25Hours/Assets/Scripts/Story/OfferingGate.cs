@@ -32,7 +32,7 @@ public class OfferingGate : InteractableBase
     public string panelTitle = "投入物品";
 
     [Tooltip("面板底部提示")]
-    public string panelHint = "W / S 选择　空格 投入　Esc 离开";
+    public string panelHint = "W / S 选择　空格 放上去（不消耗）　Esc 离开";
 
     [Tooltip("东西还不够时的提示")]
     public string needMoreText = "还差东西。";
@@ -438,7 +438,8 @@ public class OfferingGate : InteractableBase
             return;
         }
 
-        GameProgress.Ensure().RemoveItem(id, 1);
+        // 只「放上去」，不从背包拿走：事件一里的祭台还要用这几件
+        // GameProgress.Ensure().RemoveItem(id, 1);
         inserted++;
         RebuildList();
         RefreshPanel();
