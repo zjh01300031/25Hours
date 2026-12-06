@@ -282,9 +282,15 @@ public class AppBoot : MonoBehaviour
         if (sc != "Event_01" && sc != "Event_02") return;
         var cam = Camera.main;
         if (cam == null) return;
-        if (cam.GetComponent<TopDownFollow>() != null) return;
+        var exists = cam.GetComponent<TopDownFollow>();
+        if (exists != null)
+        {
+            exists.fitToBackground = true;      // 画面只显示背景图范围
+            return;
+        }
         var f = cam.gameObject.AddComponent<TopDownFollow>();
         f.orthoSize = cam.orthographicSize > 0.01f ? cam.orthographicSize : 4.5f;   // 跟着场景里调好的大小
+        f.fitToBackground = true;
         Debug.Log("[相机] 事件关已挂上跟随相机：" + sc);
     }
 }

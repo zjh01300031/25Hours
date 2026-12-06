@@ -11,6 +11,9 @@ public class TopDownFollow : MonoBehaviour
     [Header("视角")]
     public bool forceOrtho = true;
     public float orthoSize = 4.5f;
+    [Header("只显示背景图范围（不给就自动找「背景图」）")]
+    public bool fitToBackground = false;
+    public SpriteRenderer background;
 
     Camera cam;
 
@@ -41,6 +44,8 @@ public class TopDownFollow : MonoBehaviour
         }
         if (cam == null) cam = GetComponent<Camera>();
 
+        if (fitToBackground) FitToBackground();
+
         float halfH = cam != null ? cam.orthographicSize : orthoSize;
         float halfW = cam != null ? cam.orthographicSize * cam.aspect : orthoSize * 16f / 9f;
 
@@ -48,5 +53,37 @@ public class TopDownFollow : MonoBehaviour
         float ty = Mathf.Clamp(target.position.y, minY + halfH, maxY - halfH);
         var want = new Vector3(tx, ty, transform.position.z);
         transform.position = Vector3.Lerp(transform.position, want, 1f - Mathf.Exp(-smooth * Time.deltaTime));
+    }
+
+    void FitToBackground()
+    {
+        if (background == null)
+        {
+            var bgGo = GameObject.Find("背景图");
+            if (bgGo != null) background = bgGo.GetComponent<SpriteRenderer>();
+        }
+        if (background == null || background.sprite == null || cam == null) return;
+
+        Bounds b = background.bounds;
+
+        // 缩放：让画面高度不超过背景高度，宽度不超过背景宽度，取更紧的那个
+        float needH = b.extents.y;                       // 半高
+        float needW = b.extents.x / Mathf.Max(0.01f, cam.aspect); // 半高（宽度换算）
+        float size = Mathf.Min(needH, needW);
+        if (size > 0.05f) cam.orthographicSize = size;
+
+        float halfH = cam.orthographicSize;
+        float halfW = halfH * cam.aspect;
+
+        // 相机中心永远待在「背景图减去半个视口」的范围内 → 视口不会越出背景
+        float cx = Mathf.Clamp(target.position.x, b.min.x + halfW, b.max.x - halfW);
+        float cy = Mathf.Clamp(target.position.y, b.min.y + halfH, b.max.y - halfH);
+
+        // 背景比视口还小的极端情况：直接居中
+        if (b.size.x <= halfW * 2f) cx = b.center.x;
+        if (b.size.y <= halfH * 2f) cy = b.center.y;
+
+        var want2 = new Vector3(cx, cy, transform.position.z);
+        transform.position = Vector3.Lerp(transform.position, want2, 1f - Mathf.Exp(-smooth * Time.deltaTime));
     }
 }
