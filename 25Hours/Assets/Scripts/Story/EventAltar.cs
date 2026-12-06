@@ -75,6 +75,9 @@ public class EventAltar : InteractableBase
     [Tooltip("没打完时靠近显示的台词")]
     public string lockedLine = "石台还是凉的。这里还差一点什么。";
 
+    [Tooltip("锁着的时候完全隐形：不浮字、按空格也没反应（勾上就什么都不显示）")]
+    public bool silentWhileLocked = true;
+
     [Tooltip("关掉就不画石台方块（美术图里已经有石头时用）")]
     public bool showBody = true;
 
@@ -189,7 +192,7 @@ public class EventAltar : InteractableBase
         if (Locked())
         {
             LockMove(false);
-            bool showLocked = near && !busy;
+            bool showLocked = near && !busy && !silentWhileLocked;   // 静默模式：靠近什么都不浮
             if (floatCanvas != null && floatCanvas.gameObject.activeSelf != showLocked)
                 floatCanvas.gameObject.SetActive(showLocked);
             if (floatText != null && showLocked) floatText.text = lockedLine;
@@ -238,7 +241,7 @@ public class EventAltar : InteractableBase
     {
         if (Locked())
         {
-            if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(lockedLine);
+            if (!silentWhileLocked && ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(lockedLine);
             return;
         }
         InteractBody(player);
