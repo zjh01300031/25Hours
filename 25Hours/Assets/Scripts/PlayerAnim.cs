@@ -13,6 +13,13 @@ public class PlayerAnim : MonoBehaviour
     public float fps = 9f;
     public float moveThreshold = 0.05f;
 
+    [Header("朝向与播放")]
+    [Tooltip("按移动方向左右翻面（向左走就面向左）")]
+    public bool flipWithVelocity = true;
+
+    [Tooltip("要把走路帧倒着播（看起来像倒放）就勾上")]
+    public bool reverseWalkCycle = false;
+
     [Header("缩放")]
     [Tooltip("勾上 = 不改动你在 Inspector 里设的 Scale（推荐，方便自己调大小）")]
     public bool keepAuthoredScale = true;
@@ -134,7 +141,7 @@ public class PlayerAnim : MonoBehaviour
         bool moving = speed > moveThreshold;
 
         // 朝哪边就往哪边翻（横版 / 俯视都用同一套）
-        if (Mathf.Abs(vx) > 0.05f && target != null) target.flipX = vx < 0f;
+        if (flipWithVelocity && Mathf.Abs(vx) > 0.05f && target != null) target.flipX = vx < 0f;
 
         if (!moving)
         {
@@ -149,7 +156,8 @@ public class PlayerAnim : MonoBehaviour
         {
             timer -= 1f;
             index = (index + 1) % frames.Length;
-            target.sprite = frames[index];
+            int draw = reverseWalkCycle ? (frames.Length - 1 - index) : index;
+            target.sprite = frames[draw];
         }
     }
 }
