@@ -30,6 +30,9 @@ public abstract class InteractableBase : MonoBehaviour
 
     public virtual bool CanInteract => true;
 
+    /// <summary>锁着/条件没满足时可以整体隐藏提示（连底部提示条都不显示）。</summary>
+    public virtual bool CanShowPrompt => true;
+
     public virtual string PromptText => verb + " " + displayName;
 
     public abstract void Interact(ShelterPlayer player);

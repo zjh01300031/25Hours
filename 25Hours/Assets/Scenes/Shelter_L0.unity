@@ -3897,7 +3897,7 @@ MonoBehaviour:
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
   showApproachLine: 0
-  approachLine: "\u77F3\u53F0\u4E0A\u6709\u4E00\u4E2A\u6D45\u6D45\u7684\u51F9\u69FD\u3002"
+  approachLine: 
   floatFontSize: 40
   floatTextHeight: 1.25
   floatTextWidth: 6
@@ -3920,6 +3920,7 @@ MonoBehaviour:
   offerText: "\u955C\u4E2D\u88AB\u5272\u88C2\u7684\u4F60\uFF0C\u7528\u90A3\u53CC\u7A7A\u6D1E\u7684\u773C\u775B\u8BF4\u201C\u4EAB\u53D7\u6D3B\u7740\u7684\u6ECB\u5473\u201D"
   requireClearedEventId: event_01
   lockedLine: 
+  silentWhileLocked: 1
   showBody: 0
   brokenTitle: "\u68F1\u955C\u9B54\u65B9"
   brokenLines: []

@@ -231,6 +231,8 @@ public class EventAltar : InteractableBase
         }
     }
 
+    public override bool CanShowPrompt => !(Locked() && silentWhileLocked);
+
     public bool Locked()
     {
         if (string.IsNullOrEmpty(requireClearedEventId)) return false;

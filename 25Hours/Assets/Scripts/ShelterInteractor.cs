@@ -28,7 +28,7 @@ public class ShelterInteractor : MonoBehaviour
         }
 
         bool dialogueOpen = ShelterDialogue.IsOpen || ChoiceUI.IsOpen || InventoryUI.IsOpen || BoardGate.IsOpen;
-        string prompt = (current == null || dialogueOpen) ? null : current.PromptText;
+        string prompt = (current == null || dialogueOpen || !current.CanShowPrompt) ? null : current.PromptText;
         if (prompt != lastPrompt)
         {
             lastPrompt = prompt;
