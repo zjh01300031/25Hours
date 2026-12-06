@@ -246,13 +246,18 @@ public class EventAltar : InteractableBase
         yield return SayLines(lines);
         yield return null;
 
-        // ---- 二选一 ----
-        OpenChoice();
-        while (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) yield return null;
-        var chosen = cursor == 0 ? replyA : replyB;
+        // ---- 二选一（选项都留空 = 不做选择，直接走 replyA 那段话/动作）----
+        bool hasChoice = !string.IsNullOrEmpty(optionA) || !string.IsNullOrEmpty(optionB);
+        if (hasChoice)
+        {
+            OpenChoice();
+            while (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) yield return null;
+        }
+
+        var chosen = (!hasChoice || cursor == 0) ? replyA : replyB;
 
         yield return null;
-        yield return SayLines(chosen);
+        if (chosen != null && chosen.Length > 0) yield return SayLines(chosen);
         yield return null;
         yield return SayLines(afterLines);
         yield return null;
