@@ -171,6 +171,13 @@ public class PuzzleController : EventRoomBase
     float adoptGap = 0f;
 
     Text coverageText;
+
+    // ── Demo 风格 UI（右栏） ──
+    Image[] previewRings;      // 每格一块描边，用来做预点亮
+    Image avatarHalo;
+    Text actionValueText, litValueText, wasteText;
+    Image actionBarFill, litBarFill;
+    readonly List<Text> skillRowTexts = new List<Text>();
     Text hintText;
     Text legendText;
     Text winText;
@@ -265,6 +272,7 @@ public class PuzzleController : EventRoomBase
 
     void BuildBoard()
     {
+        HideStrayPreviewCanvases();
         ApplyLayoutIfAny();
         AdoptEditorLayout();
         FitCellsToScreen();
@@ -492,8 +500,218 @@ public class PuzzleController : EventRoomBase
         if (t != null) t.gameObject.SetActive(false);
     }
 
+    /// <summary>照 demo 的样子重排：左边圆角棋盘 + 右边三块信息面板。</summary>
+    void BuildDemoUI()
+    {
+        if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+
+        HideStrayPreviewCanvases();
+
+        var canvas = RuntimeUI.CreateCanvas("棋盘UI", 50);
+        RuntimeUI.Panel(canvas.transform, "背景", new Vector2(4000f, 3000f), Vector2.zero, new Color(0.055f, 0.05f, 0.07f, 1f));
+
+        float cs = cellSize;          // 112
+        float gp = gap;
+        float boardW = width * cs + (width - 1) * gp;
+        float boardH = height * cs + (height - 1) * gp;
+        float boardCenterX = -260f;
+
+        var boardRoot = new GameObject("棋盘", typeof(RectTransform));
+        boardRoot.transform.SetParent(canvas.transform, false);
+        var br = boardRoot.GetComponent<RectTransform>();
+        br.anchorMin = br.anchorMax = new Vector2(0.5f, 0.5f);
+        br.pivot = new Vector2(0.5f, 0.5f);
+        br.anchoredPosition = new Vector2(boardCenterX, 20f);
+        br.sizeDelta = new Vector2(boardW, boardH);
+
+        previewRings = new Image[width * height];
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                int cx = x, cy = y;
+                var cell = RuntimeUI.Panel(boardRoot.transform, "格_" + x + "_" + y,
+                    new Vector2(cs, cs), CellPosition(x, y), BoardSkin.CellDark);
+                var image = cell.GetComponent<Image>();
+                image.sprite = BoardSkin.Rounded();
+                image.type = Image.Type.Sliced;
+                image.raycastTarget = true;
+
+                var button = cell.gameObject.AddComponent<Button>();
+                button.targetGraphic = image;
+                button.onClick.AddListener(() => OnCellClicked(cx, cy));
+
+                var art = FindCellArt(cx, cy);
+                if (art != null)
+                {
+                    image.sprite = art;
+                    image.type = Image.Type.Simple;
+                    image.preserveAspect = false;
+                }
+
+                // 预点亮描边（默认隐藏）
+                var ringGo = RuntimeUI.Panel(cell.transform, "预亮", new Vector2(cs, cs), Vector2.zero,
+                    new Color(1f, 1f, 1f, 0f));
+                var ringImg = ringGo.GetComponent<Image>();
+                ringImg.sprite = BoardSkin.Ring();
+                ringImg.type = Image.Type.Sliced;
+                ringImg.raycastTarget = false;
+                ringImg.enabled = false;
+                previewRings[y * width + x] = ringImg;
+
+                cellImages.Add(image);
+            }
+        }
+
+        // 小人：光晕 + 圆盘 + 人偶图
+        cursor = new Vector2Int(startX >= 0 ? startX : width / 2, startY >= 0 ? startY : height / 2);
+        var halo = RuntimeUI.Panel(boardRoot.transform, "光晕", new Vector2(cs * 1.6f, cs * 1.6f),
+            CellPosition(cursor.x, cursor.y), new Color(0.75f, 0.85f, 1f, 0.35f));
+        avatarHalo = halo.GetComponent<Image>();
+        avatarHalo.sprite = BoardSkin.Halo();
+        avatarHalo.raycastTarget = false;
+
+        var avatar = RuntimeUI.Panel(boardRoot.transform, "小人",
+            new Vector2(cs * 0.72f, cs * 0.72f), CellPosition(cursor.x, cursor.y), new Color(0.92f, 0.94f, 1f, 1f));
+        avatarImage = avatar.GetComponent<Image>();
+        avatarImage.sprite = BoardSkin.Dot();
+        avatarImage.type = Image.Type.Simple;
+        avatarImage.preserveAspect = true;
+        avatarImage.raycastTarget = false;
+
+        // ── 右侧栏 ──
+        float px = 330f, pw = 320f, py = 300f;
+        float gapY = 10f;
+
+        actionValueText = MakeStatPanel(canvas.transform, "行动", "剩余行动", new Vector2(px, py), pw, out actionBarFill);
+        litValueText   = MakeStatPanel(canvas.transform, "点亮", "点亮", new Vector2(px, py - 106f), pw, out litBarFill);
+        wasteText      = MakeStatPanel(canvas.transform, "无效覆盖", "无效覆盖", new Vector2(px, py - 212f), pw, out _);
+
+        // 技能面板
+        float skillH = 46f + skills.Length * 46f;
+        var skillPanel = RuntimeUI.Panel(canvas.transform, "技能面板", new Vector2(pw, skillH),
+            new Vector2(px, -110f), BoardSkin.PanelBg);
+        skillPanel.GetComponent<Image>().sprite = BoardSkin.Rounded();
+        skillPanel.GetComponent<Image>().type = Image.Type.Sliced;
+        RuntimeUI.Label(skillPanel, "标题", "技能（数字键选择）", 18, TextAnchor.MiddleLeft,
+            BoardSkin.InkDim, font, new Vector2(pw - 40f, 22f), new Vector2(0f, skillH * 0.5f - 20f));
+
+        for (int i = 0; i < skills.Length; i++)
+        {
+            int index = i;
+            float rowY = skillH * 0.5f - 52f - i * 46f;
+            var row = RuntimeUI.Panel(skillPanel, "技能行_" + i, new Vector2(pw - 24f, 40f),
+                new Vector2(0f, rowY), new Color(0.13f, 0.13f, 0.17f, 1f));
+            var rowImg = row.GetComponent<Image>();
+            rowImg.sprite = BoardSkin.Rounded();
+            rowImg.type = Image.Type.Sliced;
+            rowImg.raycastTarget = true;
+
+            var btn = row.gameObject.AddComponent<Button>();
+            btn.targetGraphic = rowImg;
+            btn.onClick.AddListener(() => SelectSkill(index));
+            skillButtons.Add(btn);
+
+            RuntimeUI.Label(row, "键", (i + 1).ToString(), 20, TextAnchor.MiddleCenter,
+                BoardSkin.InkDim, font, new Vector2(28f, 28f), new Vector2(-pw * 0.5f + 34f, 0f));
+
+            BuildSkillIcon(row, skills[i].shape, new Vector2(-pw * 0.5f + 74f, 0f));
+
+            var nameText = RuntimeUI.Label(row, "名", skills[i].name, 22, TextAnchor.MiddleLeft,
+                BoardSkin.Ink, font, new Vector2(120f, 30f), new Vector2(-pw * 0.5f + 150f, 0f));
+            nameText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            skillRowTexts.Add(nameText);
+
+            var charge = RuntimeUI.Label(row, "次", "×" + skills[i].charges, 20, TextAnchor.MiddleRight,
+                BoardSkin.Accent, font, new Vector2(56f, 28f), new Vector2(pw * 0.5f - 40f, 0f));
+            skillChargeTexts.Add(charge);
+        }
+
+        // 目标面板
+        var goalPanel = RuntimeUI.Panel(canvas.transform, "目标面板", new Vector2(pw, 104f),
+            new Vector2(px, -258f), BoardSkin.PanelBg);
+        goalPanel.GetComponent<Image>().sprite = BoardSkin.Rounded();
+        goalPanel.GetComponent<Image>().type = Image.Type.Sliced;
+        var goal = RuntimeUI.Label(goalPanel, "目标", BuildGoalText(), 18, TextAnchor.UpperLeft,
+            BoardSkin.InkDim, font, new Vector2(pw - 28f, 88f), Vector2.zero);
+        goal.horizontalOverflow = HorizontalWrapMode.Wrap;
+        goal.verticalOverflow = VerticalWrapMode.Truncate;
+
+        hintText = RuntimeUI.Label(canvas.transform, "提示",
+            "WASD 移动（同向连走只算 1 次行动） · 1-" + skills.Length + " 选技能 · ←→↑↓ 翻转 · 空格 释放 · Z 撤销 · R 重置",
+            18, TextAnchor.MiddleCenter, BoardSkin.InkDim, font, new Vector2(1150f, 24f), new Vector2(0f, -342f));
+
+        winText = RuntimeUI.Label(canvas.transform, "通关", "", 46, TextAnchor.MiddleCenter,
+            BoardSkin.Accent, font, new Vector2(1200f, 70f), Vector2.zero);
+        winText.gameObject.SetActive(false);
+    }
+
+    void HideStrayPreviewCanvases()
+    {
+        foreach (var cv in FindObjectsOfType<Canvas>())
+        {
+            if (cv == null || cv.name == "棋盘UI") continue;
+            if (cv.name.Contains("预览") || cv.name.Contains("编辑"))
+            {
+                cv.gameObject.SetActive(false);
+                Debug.Log("[棋盘] 隐藏场景里的旧预览画布：" + cv.name);
+            }
+        }
+    }
+
+    string BuildGoalText()
+    {
+        int playable = board != null ? board.PlayableCount : width * height;
+        string g = "目标：点亮全部 " + playable + " 格（" + width + "×" + height + "）。\n";
+        if (moveLimit > 0) g += "行动上限 " + moveLimit + " 次。\n";
+        g += "镜像格会以自身为原点再翻一份形状。";
+        return g;
+    }
+
+    Text MakeStatPanel(Transform parent, string name, string label, Vector2 pos, float w, out Image barFill)
+    {
+        var panel = RuntimeUI.Panel(parent, name, new Vector2(w, 96f), pos, BoardSkin.PanelBg);
+        panel.GetComponent<Image>().sprite = BoardSkin.Rounded();
+        panel.GetComponent<Image>().type = Image.Type.Sliced;
+
+        RuntimeUI.Label(panel, "标题", label, 18, TextAnchor.MiddleLeft, BoardSkin.InkDim, font,
+            new Vector2(w - 32f, 20f), new Vector2(0f, 30f));
+
+        var value = RuntimeUI.Label(panel, "值", "—", 30, TextAnchor.MiddleLeft, BoardSkin.Ink, font,
+            new Vector2(w - 32f, 34f), new Vector2(0f, 4f));
+        value.fontStyle = FontStyle.Bold;
+
+        var barBg = RuntimeUI.Panel(panel, "条底", new Vector2(w - 32f, 6f), new Vector2(0f, -28f),
+            new Color(0.2f, 0.2f, 0.26f, 1f));
+        barBg.GetComponent<Image>().sprite = BoardSkin.Rounded();
+        barBg.GetComponent<Image>().type = Image.Type.Sliced;
+
+        var fill = RuntimeUI.Panel(barBg, "条", new Vector2(w - 32f, 6f), Vector2.zero, BoardSkin.Accent);
+        var fillRt = fill.GetComponent<RectTransform>();
+        fillRt.anchorMin = new Vector2(0f, 0f);
+        fillRt.anchorMax = new Vector2(1f, 1f);
+        fillRt.offsetMin = Vector2.zero;
+        fillRt.offsetMax = Vector2.zero;
+        fillRt.pivot = new Vector2(0f, 0.5f);
+        fill.GetComponent<Image>().type = Image.Type.Filled;
+        fill.GetComponent<Image>().fillMethod = Image.FillMethod.Horizontal;
+        fill.GetComponent<Image>().fillAmount = 1f;
+        fill.GetComponent<Image>().sprite = BoardSkin.Rounded();
+        fill.GetComponent<Image>().type = Image.Type.Sliced;
+        barFill = fill.GetComponent<Image>();
+
+        return value;
+    }
+
     void BuildUI()
     {
+        if (!guidedMode)
+        {
+            RemoveEditorPreview();     // 不再用场景里那套旧排版
+            BuildDemoUI();
+            return;
+        }
+
         if (TryAdoptPreviewUI()) { Refresh(); return; }
 
         if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -690,6 +908,11 @@ public class PuzzleController : EventRoomBase
     /// <summary>技能按钮里画一个 3×3 的小图：亮起来的那几格就是这个技能会点亮的位置。</summary>
     void BuildSkillIcon(RectTransform slot, PuzzleShape shape)
     {
+        BuildSkillIcon(slot, shape, new Vector2(0f, 4f));
+    }
+
+    void BuildSkillIcon(RectTransform slot, PuzzleShape shape, Vector2 basePos)
+    {
         var offsets = new List<Vector2Int>(PuzzleSkill.Offsets(shape));
         float cell = 16f, step = 20f;
 
@@ -698,7 +921,7 @@ public class PuzzleController : EventRoomBase
             for (int x = -1; x <= 1; x++)
             {
                 bool on = offsets.Contains(new Vector2Int(x, y));
-                var pos = new Vector2(x * step, 8f + y * step);
+                var pos = basePos + new Vector2(x * step, y * step);
                 var dot = RuntimeUI.Panel(slot, "点", new Vector2(cell, cell), pos,
                     on ? accentColor : new Color(0.45f, 0.48f, 0.54f, 0.35f));
                 var image = dot.GetComponent<Image>();
@@ -1030,21 +1253,22 @@ public class PuzzleController : EventRoomBase
             }
         }
 
-        // 预点亮：把「将要被点亮 / 会重叠」的格子叠一层提示色（不改棋盘状态）
-        foreach (int key in previewFresh)
+        // 预点亮：demo 的做法是给格子套一圈亮边（不改棋盘状态，也不改底色）
+        if (previewRings != null)
         {
-            var img = cellImages[key];
-            if (img != null) img.color = Color.Lerp(img.color, previewColor, previewBlend);
-        }
-        foreach (int key in previewMirror)
-        {
-            var img = cellImages[key];
-            if (img != null) img.color = Color.Lerp(img.color, previewMirrorColor, previewBlend);
-        }
-        foreach (int key in previewOverlap)
-        {
-            var img = cellImages[key];
-            if (img != null) img.color = Color.Lerp(img.color, previewOverlapColor, previewBlend * 0.6f);
+            for (int i = 0; i < previewRings.Length; i++)
+            {
+                if (previewRings[i] == null) continue;
+                bool on = previewFresh.Contains(i) || previewMirror.Contains(i) || previewOverlap.Contains(i);
+                previewRings[i].enabled = on;
+                if (!on) continue;
+                if (previewOverlap.Contains(i))
+                    previewRings[i].color = new Color(0.95f, 0.72f, 0.40f, 0.75f);
+                else if (previewMirror.Contains(i))
+                    previewRings[i].color = new Color(BoardSkin.PreviewRing.r, BoardSkin.PreviewRing.g, 1f, 1f);
+                else
+                    previewRings[i].color = BoardSkin.PreviewRing;
+            }
         }
 
         for (int i = 0; !guidedMode && i < skills.Length && i < skillButtons.Count; i++)
@@ -1070,6 +1294,24 @@ public class PuzzleController : EventRoomBase
 
         int lit = board.LitCount;
         int playable = board.PlayableCount;
+
+        // —— demo 版右栏 ——
+        if (actionValueText != null)
+        {
+            int leftMoves = moveLimit > 0 ? Mathf.Max(0, moveLimit - movesUsed) : -1;
+            actionValueText.text = leftMoves >= 0 ? (leftMoves + " / " + moveLimit) : "不限";
+            if (actionBarFill != null)
+                actionBarFill.fillAmount = moveLimit > 0 ? Mathf.Clamp01((float)leftMoves / moveLimit) : 1f;
+            if (litValueText != null) litValueText.text = lit + " / " + playable;
+            if (litBarFill != null)
+                litBarFill.fillAmount = playable > 0 ? Mathf.Clamp01((float)lit / playable) : 0f;
+            if (wasteText != null)
+            {
+                int total = previewFresh.Count + previewMirror.Count + previewOverlap.Count;
+                float waste = total > 0 ? (float)previewOverlap.Count / total * 100f : 0f;
+                wasteText.text = waste.ToString("0.0") + " %";
+            }
+        }
         int percent = Mathf.RoundToInt(board.Coverage * 100f);
         if (coverageText != null && coverageText.gameObject.activeSelf)
         {
