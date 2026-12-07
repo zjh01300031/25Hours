@@ -402,10 +402,16 @@ public class EventAltar : InteractableBase
             if (collectOnly && floatCanvas != null) floatCanvas.sortingOrder = 130;  // 压在暗场之上
         }
 
-        // 收集点改成"走过即拾取"：不再依赖空格，避免按键被别的东西吃掉
+        // 收集点：空格 / 回车 / E 都能捡，按下时打一行日志方便排查
         if (collectOnly)
         {
-            if (near && !busy && !sRunning) Collect();
+            if (floatCanvas != null) floatCanvas.gameObject.SetActive(near);
+            bool key = Input.GetKeyDown(KeyCode.Space)
+                    || Input.GetKeyDown(KeyCode.Return)
+                    || Input.GetKeyDown(KeyCode.KeypadEnter)
+                    || Input.GetKeyDown(KeyCode.E);
+            if (near && key) Debug.Log("[收集点] 按键命中 " + name + " busy=" + busy + " sRunning=" + sRunning);
+            if (near && !busy && !sRunning && key) Collect();
             return;
         }
 
