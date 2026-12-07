@@ -282,6 +282,14 @@ public class EventAltar : InteractableBase
         if (sRunning && !busy) sRunning = false;
 
         // 面板永远优先：只要面板开着，就必须能按 W/S/空格/Esc，不受 done/Locked 影响
+        // 面板主人已经没有任何面板在开 → 清掉，否则全场祭台都会被它永久挡死
+        if (sPanelOwner != null && sPanelOwner != this)
+        {
+            bool ownerHasPanel = sPanelOwner.offering
+                || (sPanelOwner.offerCanvas != null && sPanelOwner.offerCanvas.gameObject.activeSelf)
+                || (sPanelOwner.choiceCanvas != null && sPanelOwner.choiceCanvas.gameObject.activeSelf);
+            if (!ownerHasPanel) sPanelOwner = null;
+        }
         if (sPanelOwner != null && sPanelOwner != this) return;   // 别的祭台面板开着，谁都不许抢
         if (offering || (offerCanvas != null && offerCanvas.gameObject.activeSelf)) { UpdateOffer(); return; }
         if (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) { UpdateChoice(); return; }
