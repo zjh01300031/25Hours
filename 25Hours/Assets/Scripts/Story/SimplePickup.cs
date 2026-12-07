@@ -19,7 +19,19 @@ public class SimplePickup : MonoBehaviour
     Canvas canvas;
     Text text;
 
-    void Start() { EnsureUI(); ApplySprite(); }
+    const string PrefPrefix = "pickup.";
+
+    void Start()
+    {
+        // 已经捡过（跨进程）就直接不出现
+        if (PlayerPrefs.GetInt(PrefPrefix + itemId, 0) == 1)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+        EnsureUI();
+        ApplySprite();
+    }
 
     void ApplySprite()
     {
@@ -94,8 +106,11 @@ public class SimplePickup : MonoBehaviour
             gp.AddItem(itemId, 1, itemName);
             gp.Save();
             if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
-            if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast("获得：" + itemName);
-            else CenterHint.Show("获得：" + itemName);
+            PlayerPrefs.SetInt(PrefPrefix + itemId, 1);
+            PlayerPrefs.Save();
+            string msg = "获得：" + itemName;
+            if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(msg);
+            CenterHint.Show(msg, 2.2f);       // 两种都弹，保证一定看得到
             Debug.Log("[拾取] " + name + " -> " + itemId + "（" + itemName + "）");
             gameObject.SetActive(false);
         }
