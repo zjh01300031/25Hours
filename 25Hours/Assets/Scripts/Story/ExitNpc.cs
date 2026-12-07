@@ -60,6 +60,9 @@ public class ExitNpc : MonoBehaviour
 
         // 没解锁时完全看不见
         if (sr != null && sr.enabled != open) sr.enabled = open;
+        if (!open && Time.frameCount % 120 == 0)
+            Debug.Log("[归处] 还没解锁：需要 " + requiredEventId + " 通关（当前=" +
+                      GameProgress.Ensure().IsEventCleared(requiredEventId) + "）");
         if (!open) return;
         if (PanelBusy())
         {
