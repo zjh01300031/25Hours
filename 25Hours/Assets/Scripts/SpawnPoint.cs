@@ -8,6 +8,9 @@ public class SpawnPoint : MonoBehaviour
     public Transform player;
     [Tooltip("勾上 = 只在场景刚进入时用一次，之后人物自己走")]
     public bool applyOnStart = true;
+    [Tooltip("返回点 / 出生点允许的横向范围（防止站在地板外面）")]
+    public float clampMinX = -11.4f;
+    public float clampMaxX = 11.4f;
 
     int frames;   // 前几帧反复压一次，防止玩家脚本在 Start 里又把自己挪走
 
@@ -39,6 +42,9 @@ public class SpawnPoint : MonoBehaviour
         Vector2 back;
         if (GameProgress.ConsumeReturnPoint(gameObject.scene.name, out back))
         {
+            // 夹到有地面的范围内，避免站在背景图外面
+            back.x = Mathf.Clamp(back.x, clampMinX, clampMaxX);
+
             var rb0 = player.GetComponent<Rigidbody2D>();
             if (rb0 != null) { rb0.velocity = Vector2.zero; rb0.position = back; }
             player.position = back;
