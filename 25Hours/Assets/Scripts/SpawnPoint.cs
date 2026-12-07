@@ -28,7 +28,8 @@ public class SpawnPoint : MonoBehaviour
     static Vector2 SnapToGround(Vector2 p, float halfHeight)
     {
         // 只在点位附近、且朝着"脚下"的碰撞体上落地；不要被上方的墙/天花板吸走
-        var hits = Physics2D.RaycastAll(new Vector2(p.x, p.y + 0.8f), Vector2.down, 1.4f);
+        int groundMask = LayerMask.GetMask("Ground");
+        var hits = Physics2D.RaycastAll(new Vector2(p.x, p.y + 0.8f), Vector2.down, 1.4f, groundMask);
         float best = float.NegativeInfinity;
         foreach (var h in hits)
         {
