@@ -161,6 +161,16 @@ public class InventoryUI : MonoBehaviour
         detailOpen = true;
 
         var sprite = ItemIcons.Load(id);
+        if (sprite == null)
+        {
+            // 没专属图就退到通用人偶图，保证「查看」里一定有东西
+            sprite = ItemIcons.Load("doll_generic");
+            Debug.Log("[查看] " + id + " 没有专属图，用占位图");
+        }
+        else
+        {
+            Debug.Log("[查看] " + id + " 图 " + sprite.rect.width + "x" + sprite.rect.height);
+        }
         detailImage.enabled = sprite != null;
         detailImage.color = Color.white;
         detailImage.sprite = sprite;
