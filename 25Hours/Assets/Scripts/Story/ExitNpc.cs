@@ -23,7 +23,7 @@ public class ExitNpc : MonoBehaviour
     public string doneFlag = "event01_left";
 
     [Header("外观")]
-    public Color color = new Color(1f, 0.86f, 0.45f, 1f);
+    public Color color = new Color(0.25f, 1f, 0.45f, 1f);
     public Vector2 size = new Vector2(1.3f, 3.2f);
     public float autoRadius = 2.2f;
 
@@ -37,19 +37,30 @@ public class ExitNpc : MonoBehaviour
 
     void Awake()
     {
-        sr = GetComponentInChildren<SpriteRenderer>();
-        if (sr == null)
+        // 根节点自己不要画（否则场景里手放的 SpriteRenderer 会和子物体叠成一个大方块）
+        var rootSr = GetComponent<SpriteRenderer>();
+        if (rootSr != null) rootSr.enabled = false;
+
+        var child = transform.Find("图");
+        if (child == null)
         {
             var go = new GameObject("图");
             go.transform.SetParent(transform, false);
-            sr = go.AddComponent<SpriteRenderer>();
+            child = go.transform;
+        }
+        sr = child.GetComponent<SpriteRenderer>();
+        if (sr == null) sr = child.gameObject.AddComponent<SpriteRenderer>();
+        if (sr.sprite == null)
             sr.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4),
                                       new Vector2(0.5f, 0.5f), 4f, 0, SpriteMeshType.FullRect);
-        }
+
+        // 子物体永远贴在原点中心（不要再往上顶半个身高，那个才是"跑到上面去"的原因）
+        child.localPosition = Vector3.zero;
+        child.localScale = new Vector3(size.x, size.y, 1f);
         sr.color = color;
         sr.sortingOrder = 6;
-        sr.transform.localScale = size;
-        sr.transform.localPosition = new Vector3(0f, size.y * 0.5f, 0f);
+
+        Debug.Log("[归处] 位置=" + transform.position + " 尺寸=" + size);
     }
 
     void Update()
