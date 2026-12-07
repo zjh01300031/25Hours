@@ -263,6 +263,13 @@ public class EventAltar : InteractableBase
             MakeFloatText();
             floatText.text = string.IsNullOrEmpty(doneLine) ? approachLine : doneLine;
             floatCanvas.gameObject.SetActive(near && !string.IsNullOrEmpty(floatText.text));
+
+            // 投过但棋盘没打通：还能再按一次，重新走一遍投物（不用退出重进）
+            if (near && !busy && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
+            {
+                var p2 = NearestPlayer();
+                if (p2 != null) StartCoroutine(Run(p2));
+            }
             return;
         }
 
