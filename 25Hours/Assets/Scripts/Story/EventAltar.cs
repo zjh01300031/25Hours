@@ -274,6 +274,15 @@ public class EventAltar : InteractableBase
             floatText.text = string.IsNullOrEmpty(doneLine) ? approachLine : doneLine;
             if (collectOnly)
             {
+                // 没完成前置事件时：不出字、也不能拿（silentWhileLocked 默认开）
+                bool unlocked = string.IsNullOrEmpty(requireClearedEventId)
+                                || GameProgress.Ensure().IsEventCleared(requireClearedEventId);
+                if (!unlocked)
+                {
+                    if (floatCanvas != null) floatCanvas.gameObject.SetActive(false);
+                    return;
+                }
+
                 if (floatText != null) floatText.text = collectLine;
                 if (floatCanvas != null) floatCanvas.gameObject.SetActive(near && !string.IsNullOrEmpty(collectLine));
                 if (near && !busy && !sRunning && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))

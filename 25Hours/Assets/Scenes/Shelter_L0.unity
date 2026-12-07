@@ -2186,7 +2186,7 @@ MonoBehaviour:
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
   offerText: "\u4E1C\u897F\u6C89\u4E0B\u53BB\u4E86\u3002\u77F3\u53F0\u4EAE\u4E86\u4E00\u77AC\u3002"
-  requireClearedEventId: 
+  requireClearedEventId: event_01
   lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51C9\u7684\u3002\u8FD9\u91CC\u8FD8\u5DEE\u4E00\u70B9\u4EC0\u4E48\u3002"
   silentWhileLocked: 1
   autoStart: 0
@@ -2341,8 +2341,7 @@ GameObject:
   m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!114 &1050578162
-MonoBehaviour:
-  m_ObjectHideFlags: 0
+MonoBeh  m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -2383,7 +2382,7 @@ MonoBehaviour:
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
   offerText: "\u4E1C\u897F\u6C89\u4E0B\u53BB\u4E86\u3002\u77F3\u53F0\u4EAE\u4E86\u4E00\u77AC\u3002"
-  requireClearedEventId: 
+  requireClearedEventId: event_01
   lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51C9\u7684\u3002\u8FD9\u91CC\u8FD8\u5DEE\u4E00\u70B9\u4EC0\u4E48\u3002"
   silentWhileLocked: 1
   autoStart: 0
@@ -2415,7 +2414,7 @@ MonoBehaviour:
   bodyColor: {r: 0.8, g: 0.74, b: 0.55, a: 1}
   glowColor: {r: 1, g: 0.88, b: 0.55, a: 0.3}
   size: {x: 1, y: 0.7}
-  autoGuessRequiredItem: 1
+  autoGuessRequiredItem: 1dItem: 1
 --- !u!58 &1050578163
 CircleCollider2D:
   m_ObjectHideFlags: 0
