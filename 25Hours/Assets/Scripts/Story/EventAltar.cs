@@ -93,6 +93,9 @@ public class EventAltar : InteractableBase
     public string giveItemId = "";
     public string giveItemName = "";
     public int giveCount = 1;
+    public string giveItemId2 = "";
+    public string giveItemName2 = "";
+    public int giveCount2 = 1;
     [Tooltip("结算后自动切到哪个场景（留空 = 不切）")]
     public string returnSceneAfter = "";
 
@@ -386,6 +389,11 @@ public class EventAltar : InteractableBase
             {
                 GameProgress.Ensure().AddItem(giveItemId, Mathf.Max(1, giveCount), giveItemName);
                 Toast("获得 " + (string.IsNullOrEmpty(giveItemName) ? giveItemId : giveItemName));
+            }
+            if (!string.IsNullOrEmpty(giveItemId2))
+            {
+                GameProgress.Ensure().AddItem(giveItemId2, Mathf.Max(1, giveCount2), giveItemName2);
+                Toast("获得 " + (string.IsNullOrEmpty(giveItemName2) ? giveItemId2 : giveItemName2));
             }
             if (!string.IsNullOrEmpty(doneFlag)) GameProgress.Ensure().SetFlag(doneFlag);
             done = true;

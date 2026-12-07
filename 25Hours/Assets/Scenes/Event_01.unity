@@ -122,6 +122,117 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &71649158
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 71649160}
+  - component: {fileID: 71649159}
+  m_Layer: 0
+  m_Name: "\u534A\u8BDD\u4E4B\u89D2"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &71649159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71649158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u534A\u8BDD\u4E4B\u89D2"
+  verb: "\u67E5\u770B"
+  highlight: {fileID: 0}
+  showApproachLine: 1
+  approachLine: "\u77F3\u53F0\u4E0A\u6709\u4E00\u4E2A\u6D45\u6D45\u7684\u51F9\u69FD\u3002"
+  floatFontSize: 40
+  floatTextHeight: 1.25
+  floatTextWidth: 6
+  floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
+  speaker: "\u65C1\u767D"
+  lines:
+  - "\u7070\u70EC\u91CC\u8EBA\u7740\u4E24\u6837\u4E1C\u897F\u3002"
+  - "\u4E00\u53EA\u662F\u300C\u5BA2\u79BB\u4E4B\u5076\u300D\uFF0C\u4E00\u622A\u662F\u300C\u6177\u6168\u7684\u788E\u7247\u300D\u3002"
+  - "\u5899\u4E0A\u8FD8\u6302\u7740\u4E00\u53EA\u5B8C\u597D\u7684\u300C\u534A\u8BDD\u4E4B\u89D2\u300D\u3002"
+  choiceTitle: "\u8981\u600E\u4E48\u505A\uFF1F"
+  optionA: "\u628A\u624B\u653E\u4E0A\u53BB"
+  optionB: "\u5148\u770B\u770B\u522B\u5904"
+  options:
+  - text: "\u8BA9\u5B83\u6765\u627E\u6211\u5427"
+    lines:
+    - "\u4F60\uFF1A\u597D\u2026\u2026"
+    - "\u4F60\uFF1A\u4F60\u6765\u63A5\u6211\u3002"
+    - "\u4F60\uFF1A\u5148\u8FDB\u5427\u3002"
+  - text: "\u5439\u54CD\u5B83"
+    lines:
+    - "\u53F7\u89D2\u53EA\u54CD\u4E86\u4E00\u58F0\uFF0C\u8D70\u5ECA\u5C3D\u5934\u4EAE\u8D77\u6765\u3002"
+  afterOptions: []
+  replyA:
+  - "\u77F3\u53F0\u6296\u4E86\u4E00\u4E0B\uFF0C\u50CF\u5728\u56DE\u5E94\u4F60\u3002"
+  replyB:
+  - "\u4F60\u7ED5\u4E86\u4E00\u5708\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u627E\u5230\u3002"
+  - "\u6700\u540E\u8FD8\u662F\u628A\u624B\u653E\u4E86\u56DE\u53BB\u3002"
+  afterLines: []
+  requiredItemId: 
+  wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
+  offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
+  offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
+  emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
+  offerText: "\u4E1C\u897F\u6C89\u4E0B\u53BB\u4E86\u3002\u77F3\u53F0\u4EAE\u4E86\u4E00\u77AC\u3002"
+  requireClearedEventId: board_03
+  lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51C9\u7684\u3002\u8FD9\u91CC\u8FD8\u5DEE\u4E00\u70B9\u4EC0\u4E48\u3002"
+  silentWhileLocked: 1
+  autoStart: 1
+  giveBeforeDialogue: 0
+  skipOffer: 1
+  giveItemId: item_doll_3
+  giveItemName: "\u5BA2\u79BB\u4E4B\u5076"
+  giveCount: 1
+  giveItemId2: item_shard_generous
+  giveItemName2: "\u6177\u6168\u7684\u788E\u7247"
+  giveCount2: 1
+  returnSceneAfter: Shelter_L0
+  allowReenterAfterClear: 0
+  showBody: 0
+  brokenTitle: "\u7834\u788E\u7684\u86F9"
+  reenterLine: "\u788E\u58F3\u8F7B\u8F7B\u78B0\u4E86\u4E00\u4E0B\uFF0C\u8DEF\u53C8\u4EAE\u8D77\u6765\u4E86\u3002"
+  brokenLines:
+  - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
+  - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
+  targetScene: 
+  boardEventId: board_03
+  doneFlag: board03_after_done
+  detectRadius: 2.2
+  bodyColor: {r: 0.8, g: 0.74, b: 0.55, a: 1}
+  glowColor: {r: 1, g: 0.88, b: 0.55, a: 0.3}
+  size: {x: 1, y: 0.7}
+  autoGuessRequiredItem: 1
+--- !u!4 &71649160
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71649158}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.2, y: -1.9, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &98902012
 GameObject:
   m_ObjectHideFlags: 0
@@ -1556,7 +1667,7 @@ GameObject:
   - component: {fileID: 981002307}
   - component: {fileID: 981002306}
   m_Layer: 0
-  m_Name: "\u5C3D\u5934\u7684\u4EBA\u5076"
+  m_Name: "\u4E30\u88D5\u4E4B\u89D2"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1574,55 +1685,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: "\u7184\u706D\u7684\u706F\u82AF"
+  displayName: "\u4E30\u88D5\u4E4B\u89D2"
   verb: "\u6536\u4E0B"
   highlight: {fileID: 0}
-  showApproachLine: 1
+  showApproachLine: 0
   approachLine: "\u77F3\u53F0\u4E0A\u6709\u4E00\u4E2A\u6D45\u6D45\u7684\u51F9\u69FD\u3002"
   floatFontSize: 40
   floatTextHeight: 1.25
   floatTextWidth: 6
   floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
   speaker: "\u65C1\u767D"
-  lines:
-  - "\u6700\u540E\u4E00\u683C\u4EAE\u8D77\u65F6\uFF0C\u53E3\u888B\u91CC\u591A\u4E86\u4E00\u6837\u4E1C\u897F\u3002"
-  - "\u4F60\u6478\u5230\u4E00\u5C0F\u622A\u6E29\u70ED\u7684\u706F\u82AF\u2014\u2014\u5B83\u8FD8\u5728\u8F7B\u8F7B\u53D1\u4EAE\u3002"
-  choiceTitle: "\u4F60\u8981\u62FF\u5B83\u600E\u4E48\u529E\uFF1F"
-  optionA: "\u63E1\u5728\u624B\u91CC"
-  optionB: "\u5148\u6536\u8FDB\u53E3\u888B"
-  options: []
+  lines: []
+  choiceTitle: 
+  optionA: 
+  optionB: 
+  options:
+  - text: "\u5439\u54CD\u5B83"
+    lines: []
   afterOptions: []
   replyA:
-  - "\u4F60\uFF1A\u8FD8\u70EB\u7740\u3002"
   - "\u5149\u4ECE\u6307\u7F1D\u91CC\u6F0F\u51FA\u6765\uFF0C\u7167\u4EAE\u4E86\u8D70\u5ECA\u5C3D\u5934\u3002"
-  replyB:
-  - "\u4F60\uFF1A\u2026\u2026\u5148\u653E\u7740\u5427\u3002"
-  - "\u53E3\u888B\u8F7B\u8F7B\u4E00\u6C89\uFF0C\u50CF\u6709\u4EBA\u5E94\u4E86\u4E00\u58F0\u3002"
-  afterLines:
-  - "\u300C\u5269\u4E0B\u7684\u8DEF\uFF0C\u8981\u4F60\u81EA\u5DF1\u8D70\u4E86\u3002\u300D"
+  replyB: []
+  afterLines: []
   requiredItemId: 
-  wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
-  offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
-  offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
-  emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
-  offerText: "\u4E1C\u897F\u6C89\u4E0B\u53BB\u4E86\u3002\u77F3\u53F0\u4EAE\u4E86\u4E00\u77AC\u3002"
+  wrongItemText: 
+  offerTitle: 
+  offerHint: 
+  emptyBagText: 
+  offerText: 
   requireClearedEventId: board_03
-  lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51C9\u7684\u3002\u8FD9\u91CC\u8FD8\u5DEE\u4E00\u70B9\u4EC0\u4E48\u3002"
+  lockedLine: 
   silentWhileLocked: 1
   autoStart: 1
   giveBeforeDialogue: 1
   skipOffer: 1
   giveItemId: item_relic_end
-  giveItemName: "\u7184\u706D\u7684\u706F\u82AF"
+  giveItemName: "\u4E30\u88D5\u4E4B\u89D2"
   giveCount: 1
+  giveItemId2: 
+  giveItemName2: 
+  giveCount2: 1
   returnSceneAfter: Shelter_L0
   allowReenterAfterClear: 0
   showBody: 0
-  brokenTitle: "\u7834\u788E\u7684\u86F9"
-  reenterLine: "\u788E\u58F3\u8F7B\u8F7B\u78B0\u4E86\u4E00\u4E0B\uFF0C\u8DEF\u53C8\u4EAE\u8D77\u6765\u4E86\u3002"
-  brokenLines:
-  - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
-  - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
+  brokenTitle: 
+  reenterLine: 
+  brokenLines: []
   targetScene: 
   boardEventId: 
   doneFlag: event01_end
@@ -2701,6 +2809,122 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1602162363
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1602162365}
+  - component: {fileID: 1602162364}
+  m_Layer: 0
+  m_Name: "\u85E4\u8513\u95E8"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1602162364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602162363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u85E4\u8513\u95E8"
+  verb: "\u89C2\u5BDF"
+  highlight: {fileID: 0}
+  showApproachLine: 1
+  approachLine: "\u77F3\u53F0\u4E0A\u6709\u4E00\u4E2A\u6D45\u6D45\u7684\u51F9\u69FD\u3002"
+  floatFontSize: 40
+  floatTextHeight: 1.25
+  floatTextWidth: 6
+  floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
+  speaker: "\u65C1\u767D"
+  lines:
+  - "\u85E4\u8513\u7F20\u4F4F\u7684\u534A\u5730\u4E0B\u95E8\u3002"
+  - "\u85E4\u8513\u5E95\u4E0B\uFF0C\u597D\u50CF\u6709\u4EC0\u4E48\u4E1C\u897F\u3002"
+  choiceTitle: "\u8981\u600E\u4E48\u505A\uFF1F"
+  optionA: "\u628A\u624B\u653E\u4E0A\u53BB"
+  optionB: "\u5148\u770B\u770B\u522B\u5904"
+  options:
+  - text: "\u7528\u624B\u6252\u5F00"
+    lines:
+    - "\u4F60\uFF1A\u7F20\u5F97\u5F88\u7D27\u3002"
+    - "\u4F60\uFF1A\u53EA\u80FD\u8BD5\u8BD5\u8FD9\u4E2A\u4E86\u3002"
+  - text: "\u5148\u770B\u7740"
+    lines:
+    - "\u4F60\uFF1A\u2026\u2026\u8FD8\u662F\u5F97\u78B0\u5B83\u3002"
+  afterOptions:
+  - text: "\u70B9\u71C3\u85E4\u8513"
+    lines:
+    - "\u706B\u82D7\u987A\u7740\u85E4\u8513\u722C\u4E0A\u53BB\uFF0C\u95E8\u7F1D\u91CC\u900F\u51FA\u5149\u3002"
+  - text: "\u9000\u5F00\u4E24\u6B65"
+    lines:
+    - "\u4F60\u9000\u5F00\u4E24\u6B65\uFF0C\u706B\u8FD8\u662F\u81EA\u5DF1\u70E7\u8D77\u6765\u4E86\u3002"
+  replyA:
+  - "\u77F3\u53F0\u6296\u4E86\u4E00\u4E0B\uFF0C\u50CF\u5728\u56DE\u5E94\u4F60\u3002"
+  replyB:
+  - "\u4F60\u7ED5\u4E86\u4E00\u5708\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u627E\u5230\u3002"
+  - "\u6700\u540E\u8FD8\u662F\u628A\u624B\u653E\u4E86\u56DE\u53BB\u3002"
+  afterLines:
+  - "\u51F9\u69FD\u91CC\u51FA\u73B0\u4E00\u9053\u5149\uFF0C\u4F3C\u4E4E\u5728\u7B49\u4EC0\u4E48\u4E1C\u897F\u3002"
+  requiredItemId: item_doll_3
+  wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
+  offerTitle: "\u628A\u54EA\u4E2A\u4EBA\u5076\u653E\u8FDB\u706B\u91CC\uFF1F"
+  offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
+  emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
+  offerText: "\u4E1C\u897F\u6C89\u4E0B\u53BB\u4E86\u3002\u77F3\u53F0\u4EAE\u4E86\u4E00\u77AC\u3002"
+  requireClearedEventId:
+  lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51C9\u7684\u3002\u8FD9\u91CC\u8FD8\u5DEE\u4E00\u70B9\u4EC0\u4E48\u3002"
+  silentWhileLocked: 0
+  autoStart: 0
+  giveBeforeDialogue: 0
+  skipOffer: 0
+  giveItemId: 
+  giveItemName: 
+  giveCount: 1
+  giveItemId2: 
+  giveItemName2: 
+  giveCount2: 1
+  returnSceneAfter: 
+  allowReenterAfterClear: 0
+  showBody: 1
+  brokenTitle: "\u7834\u788E\u7684\u86F9"
+  reenterLine: "\u788E\u58F3\u8F7B\u8F7B\u78B0\u4E86\u4E00\u4E0B\uFF0C\u8DEF\u53C8\u4EAE\u8D77\u6765\u4E86\u3002"
+  brokenLines:
+  - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
+  - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
+  targetScene: Board_03
+  boardEventId: board_03
+  doneFlag: vine_door_done
+  detectRadius: 2.2
+  bodyColor: {r: 0.8, g: 0.74, b: 0.55, a: 1}
+  glowColor: {r: 1, g: 0.88, b: 0.55, a: 0.3}
+  size: {x: 1, y: 0.7}
+  autoGuessRequiredItem: 0
+--- !u!4 &1602162365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602162363}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.2, y: -1.9, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1667082541
 GameObject:
   m_ObjectHideFlags: 0
@@ -3410,6 +3634,9 @@ MonoBehaviour:
   giveItemId: 
   giveItemName: 
   giveCount: 1
+  giveItemId2: 
+  giveItemName2: 
+  giveCount2: 1
   returnSceneAfter: 
   allowReenterAfterClear: 0
   showBody: 1
@@ -3517,6 +3744,9 @@ MonoBehaviour:
   giveItemId: 
   giveItemName: 
   giveCount: 1
+  giveItemId2: 
+  giveItemName2: 
+  giveCount2: 1
   returnSceneAfter: 
   allowReenterAfterClear: 0
   showBody: 1
@@ -3621,6 +3851,9 @@ MonoBehaviour:
   giveItemId: 
   giveItemName: 
   giveCount: 1
+  giveItemId2: 
+  giveItemName2: 
+  giveCount2: 1
   returnSceneAfter: 
   allowReenterAfterClear: 0
   showBody: 1
@@ -3908,3 +4141,5 @@ SceneRoots:
   - {fileID: 1741395590}
   - {fileID: 663294711}
   - {fileID: 981002307}
+  - {fileID: 1602162365}
+  - {fileID: 71649160}
