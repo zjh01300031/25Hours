@@ -330,7 +330,8 @@ public class BoardGate : MonoBehaviour
             return;
         }
         InputGate.Blocked = false;
-        SceneFade.FadeTo(boardScene, 0.35f, 0.35f, 0.8f);
+        Debug.Log("[棋盘入口] 立即切场景 " + boardScene);
+        SceneFade.FadeTo(boardScene, 0.15f, 0.15f, 0.6f);
     }
 
     /// <summary>这件物品能不能投进这块棋盘：调试人偶永远可以，其它必须和 requiredItemId 完全一致。</summary>
