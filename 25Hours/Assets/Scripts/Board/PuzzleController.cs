@@ -275,6 +275,7 @@ public class PuzzleController : EventRoomBase
     void BuildBoard()
     {
         HideStrayPreviewCanvases();
+        cellArts = new CellArt[0];   // demo 版面不用格子贴图
         ApplyLayoutIfAny();
         AdoptEditorLayout();
         FitCellsToScreen();
@@ -589,26 +590,27 @@ public class PuzzleController : EventRoomBase
         avatarImage.raycastTarget = false;
 
         // ── 右侧栏（留白更大、层级更轻） ──
-        float px = 336f, pw = 316f;
-        actionValueText = MakeStatPanel(canvas.transform, "行动", "剩余行动", new Vector2(px, 296f), pw, 76f, out actionBarFill);
-        litValueText    = MakeStatPanel(canvas.transform, "点亮", "点亮",     new Vector2(px, 208f), pw, 76f, out litBarFill);
-        wasteText       = MakeStatPanel(canvas.transform, "无效覆盖", "无效覆盖", new Vector2(px, 120f), pw, 76f, out _);
+        float px = 342f, pw = 340f;
+        actionValueText = MakeStatPanel(canvas.transform, "行动", "剩余行动", new Vector2(px, 300f), pw, 76f, out actionBarFill);
+        litValueText    = MakeStatPanel(canvas.transform, "点亮", "点亮",     new Vector2(px, 214f), pw, 76f, out litBarFill);
+        wasteText       = MakeStatPanel(canvas.transform, "无效覆盖", "无效覆盖", new Vector2(px, 128f), pw, 76f, out _);
 
-        // 技能面板
-        float rowH = 42f, skillH = 50f + skills.Length * rowH;
+        // 技能面板（行高放宽，文字与图标分开排）
+        float rowH = 48f, rowGap = 8f;
+        float skillH = 52f + skills.Length * (rowH + rowGap);
         var skillPanel = RuntimeUI.Panel(canvas.transform, "技能面板", new Vector2(pw, skillH),
-            new Vector2(px, -34f), BoardSkin.PanelBg);
+            new Vector2(px, 40f - skillH * 0.5f), BoardSkin.PanelBg);
         skillPanel.GetComponent<Image>().sprite = BoardSkin.Rounded();
         skillPanel.GetComponent<Image>().type = Image.Type.Sliced;
-        RuntimeUI.Label(skillPanel, "标题", "技能", 16, TextAnchor.MiddleLeft,
-            BoardSkin.InkDim, font, new Vector2(pw - 40f, 18f), new Vector2(0f, skillH * 0.5f - 12f));
+        RuntimeUI.Label(skillPanel, "标题", "技能（数字键选择）", 16, TextAnchor.MiddleLeft,
+            BoardSkin.InkDim, font, new Vector2(pw - 48f, 20f), new Vector2(0f, skillH * 0.5f - 18f));
 
-        float rowW = pw - 28f;
+        float rowW = pw - 32f;
         for (int i = 0; i < skills.Length; i++)
         {
             int index = i;
-            float rowY = skillH * 0.5f - 56f - i * rowH;
-            var row = RuntimeUI.Panel(skillPanel, "技能行_" + i, new Vector2(rowW, rowH - 4f),
+            float rowY = skillH * 0.5f - 62f - i * (rowH + rowGap);
+            var row = RuntimeUI.Panel(skillPanel, "技能行_" + i, new Vector2(rowW, rowH),
                 new Vector2(0f, rowY), new Color(0.13f, 0.13f, 0.17f, 1f));
             var rowImg = row.GetComponent<Image>();
             rowImg.sprite = BoardSkin.Rounded();
@@ -620,24 +622,25 @@ public class PuzzleController : EventRoomBase
             btn.onClick.AddListener(() => SelectSkill(index));
             skillButtons.Add(btn);
 
+            // 四列固定：键号 | 图标 | 名字 | ×次数
             RuntimeUI.Label(row, "键", (i + 1).ToString(), 16, TextAnchor.MiddleCenter,
-                BoardSkin.InkDim, font, new Vector2(22f, 22f), new Vector2(-rowW * 0.5f + 16f, 0f));
+                BoardSkin.InkDim, font, new Vector2(22f, 22f), new Vector2(-rowW * 0.5f + 20f, 0f));
 
-            BuildSkillIcon(row, skills[i].shape, new Vector2(-rowW * 0.5f + 52f, 0f));
+            BuildSkillIcon(row, skills[i].shape, new Vector2(-rowW * 0.5f + 56f, 0f));
 
-            var nameText = RuntimeUI.Label(row, "名", skills[i].name, 18, TextAnchor.MiddleLeft,
-                BoardSkin.Ink, font, new Vector2(120f, 24f), new Vector2(-rowW * 0.5f + 104f, 0f));
+            var nameText = RuntimeUI.Label(row, "名", skills[i].name, 19, TextAnchor.MiddleLeft,
+                BoardSkin.Ink, font, new Vector2(150f, 26f), new Vector2(-rowW * 0.5f + 160f, 0f));
             nameText.horizontalOverflow = HorizontalWrapMode.Overflow;
             skillRowTexts.Add(nameText);
 
             var charge = RuntimeUI.Label(row, "次", "×" + skills[i].charges, 18, TextAnchor.MiddleRight,
-                BoardSkin.Accent, font, new Vector2(46f, 22f), new Vector2(rowW * 0.5f - 28f, 0f));
+                BoardSkin.Accent, font, new Vector2(46f, 22f), new Vector2(rowW * 0.5f - 30f, 0f));
             skillChargeTexts.Add(charge);
         }
 
         // 目标面板
         var goalPanel = RuntimeUI.Panel(canvas.transform, "目标面板", new Vector2(pw, 92f),
-            new Vector2(px, -224f), BoardSkin.PanelBg);
+            new Vector2(px, -244f), BoardSkin.PanelBg);
         goalPanel.GetComponent<Image>().sprite = BoardSkin.Rounded();
         goalPanel.GetComponent<Image>().type = Image.Type.Sliced;
         var goal = RuntimeUI.Label(goalPanel, "目标", BuildGoalText(), 18, TextAnchor.UpperLeft,
@@ -647,7 +650,7 @@ public class PuzzleController : EventRoomBase
 
         hintText = RuntimeUI.Label(canvas.transform, "提示",
             "WASD 移动（同向连走只算 1 次行动） · 1-" + skills.Length + " 选技能 · ←→↑↓ 翻转 · 空格 释放 · Z 撤销 · R 重置",
-            18, TextAnchor.MiddleCenter, BoardSkin.InkDim, font, new Vector2(1160f, 22f), new Vector2(0f, -338f));
+            18, TextAnchor.MiddleCenter, BoardSkin.InkDim, font, new Vector2(1160f, 22f), new Vector2(0f, -344f));
 
         winText = RuntimeUI.Label(canvas.transform, "通关", "", 46, TextAnchor.MiddleCenter,
             BoardSkin.Accent, font, new Vector2(1200f, 70f), Vector2.zero);
