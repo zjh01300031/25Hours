@@ -292,6 +292,7 @@ public class BoardGate : MonoBehaviour
             return;
         }
 
+        Debug.Log("[棋盘入口] 投入 " + picked.Key + "，需要 " + requiredItemId + "，目标场景 " + boardScene);
         if (!Match(picked.Key))
         {
             Say("「" + GameProgress.Ensure().ItemName(picked.Key) + "」放不进去 —— 这块要的是「"
@@ -314,7 +315,8 @@ public class BoardGate : MonoBehaviour
         BoardSession.SetReturn(ReturnMark());
         BoardSession.Set(picked.Key, GameProgress.Ensure().ItemName(picked.Key), art);
 
-        if (consumeItem) GameProgress.Ensure().RemoveItem(requiredItemId, 1);
+        GameProgress.Ensure().RemoveItem(picked.Key, 1);
+        if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
         Close("「" + requiredItemName + "」嵌了进去");
 
         // 放进去就立刻进棋盘：不再补一段演出/对话（原来要走完 introSlides 或按掉提示）
@@ -357,7 +359,19 @@ public class BoardGate : MonoBehaviour
     bool Match(string itemId)
     {
         if (itemId == DebugKey) return true;
-        return !string.IsNullOrEmpty(itemId) && itemId == requiredItemId;
+        if (string.IsNullOrEmpty(itemId)) return false;
+        if (itemId == requiredItemId) return true;
+        return SameDoll(itemId, requiredItemId);
+    }
+
+    /// <summary>item_doll_1 与 item_relic_1 视为同一件：只比较结尾编号。</summary>
+    static bool SameDoll(string a, string b)
+    {
+        if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b)) return false;
+        string da = System.Text.RegularExpressions.Regex.Match(a, "(\\d+)$").Value;
+        string db = System.Text.RegularExpressions.Regex.Match(b, "(\\d+)$").Value;
+        if (da.Length == 0 || db.Length == 0) return false;
+        return da == db;
     }
 
     void BuildUI()
