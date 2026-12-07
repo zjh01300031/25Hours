@@ -10,10 +10,35 @@ public class SimplePickup : MonoBehaviour
     public float radius = 1.6f;
     public float textHeight = 1.2f;
 
+    [Header("外观（可选）")]
+    public Sprite sprite;                       // 拖一张 Sprite 进来就能看到图
+    public Vector2 spriteSize = new Vector2(0.8f, 0.8f);
+    public float spriteHeightOffset = 0.45f;    // 图相对物体原点的竖直偏移
+    public int sortingOrder = 20;
+
     Canvas canvas;
     Text text;
 
-    void Start() { EnsureUI(); }
+    void Start() { EnsureUI(); ApplySprite(); }
+
+    void ApplySprite()
+    {
+        if (sprite == null) return;
+        var sr = GetComponentInChildren<SpriteRenderer>();
+        if (sr == null)
+        {
+            var go = new GameObject("图");
+            go.transform.SetParent(transform, false);
+            sr = go.AddComponent<SpriteRenderer>();
+        }
+        sr.sprite = sprite;
+        sr.sortingOrder = sortingOrder;
+        var b = sprite.bounds.size;
+        float k = Mathf.Min(spriteSize.x / Mathf.Max(0.0001f, b.x),
+                            spriteSize.y / Mathf.Max(0.0001f, b.y));
+        sr.transform.localScale = new Vector3(k, k, 1f);
+        sr.transform.localPosition = new Vector3(0f, spriteHeightOffset, 0f);
+    }
     void OnDisable() { if (canvas != null) canvas.gameObject.SetActive(false); }
 
     void EnsureUI()
