@@ -56,6 +56,8 @@ public class PuzzleController : EventRoomBase
     [Header("小人（WASD 走动，空格放技能）")]
     [Tooltip("留空就用内置白方块。想换成立绘就拖 Assets/Art/Characters/player.png 进来")]
     public Sprite avatarSprite;
+    [Tooltip("棋盘上代表玩家的人偶图标（Resources/Items 下的名字）")]
+    public string avatarItemId = "item_doll_1";
     [Tooltip("走动时每格间隔（秒）")]
     public float moveRepeat = 0.14f;
 
@@ -541,12 +543,16 @@ public class PuzzleController : EventRoomBase
                 button.targetGraphic = image;
                 button.onClick.AddListener(() => OnCellClicked(cx, cy));
 
-                var art = FindCellArt(cx, cy);
-                if (art != null)
+                // demo 版面不贴格子图（格子上那张立绘就是旧的 cell art）
+                if (guidedMode)
                 {
-                    image.sprite = art;
-                    image.type = Image.Type.Simple;
-                    image.preserveAspect = false;
+                    var art = FindCellArt(cx, cy);
+                    if (art != null)
+                    {
+                        image.sprite = art;
+                        image.type = Image.Type.Simple;
+                        image.preserveAspect = false;
+                    }
                 }
 
                 // 预点亮描边（默认隐藏）
@@ -563,44 +569,46 @@ public class PuzzleController : EventRoomBase
             }
         }
 
-        // 小人：光晕 + 圆盘 + 人偶图
+        // 小人：投入的人偶图标（不再用立绘）
         cursor = new Vector2Int(startX >= 0 ? startX : width / 2, startY >= 0 ? startY : height / 2);
-        var halo = RuntimeUI.Panel(boardRoot.transform, "光晕", new Vector2(cs * 1.6f, cs * 1.6f),
-            CellPosition(cursor.x, cursor.y), new Color(0.75f, 0.85f, 1f, 0.35f));
+        var halo = RuntimeUI.Panel(boardRoot.transform, "光晕", new Vector2(cs * 1.18f, cs * 1.18f),
+            CellPosition(cursor.x, cursor.y), new Color(0.75f, 0.85f, 1f, 0.18f));
         avatarHalo = halo.GetComponent<Image>();
         avatarHalo.sprite = BoardSkin.Halo();
+        avatarHalo.enabled = false;
         avatarHalo.raycastTarget = false;
 
         var avatar = RuntimeUI.Panel(boardRoot.transform, "小人",
-            new Vector2(cs * 0.72f, cs * 0.72f), CellPosition(cursor.x, cursor.y), new Color(0.92f, 0.94f, 1f, 1f));
+            new Vector2(cs * 0.80f, cs * 0.80f), CellPosition(cursor.x, cursor.y), Color.white);
         avatarImage = avatar.GetComponent<Image>();
-        avatarImage.sprite = BoardSkin.Dot();
+        var avSprite = ItemIcons.Load(avatarItemId);
+        if (avSprite == null) avSprite = avatarSprite;
+        avatarImage.sprite = avSprite != null ? avSprite : BoardSkin.Dot();
         avatarImage.type = Image.Type.Simple;
         avatarImage.preserveAspect = true;
         avatarImage.raycastTarget = false;
 
-        // ── 右侧栏 ──
-        float px = 330f, pw = 320f, py = 300f;
-        float gapY = 10f;
-
-        actionValueText = MakeStatPanel(canvas.transform, "行动", "剩余行动", new Vector2(px, py), pw, out actionBarFill);
-        litValueText   = MakeStatPanel(canvas.transform, "点亮", "点亮", new Vector2(px, py - 106f), pw, out litBarFill);
-        wasteText      = MakeStatPanel(canvas.transform, "无效覆盖", "无效覆盖", new Vector2(px, py - 212f), pw, out _);
+        // ── 右侧栏（留白更大、层级更轻） ──
+        float px = 336f, pw = 316f;
+        actionValueText = MakeStatPanel(canvas.transform, "行动", "剩余行动", new Vector2(px, 296f), pw, 76f, out actionBarFill);
+        litValueText    = MakeStatPanel(canvas.transform, "点亮", "点亮",     new Vector2(px, 208f), pw, 76f, out litBarFill);
+        wasteText       = MakeStatPanel(canvas.transform, "无效覆盖", "无效覆盖", new Vector2(px, 120f), pw, 76f, out _);
 
         // 技能面板
-        float skillH = 46f + skills.Length * 46f;
+        float rowH = 42f, skillH = 50f + skills.Length * rowH;
         var skillPanel = RuntimeUI.Panel(canvas.transform, "技能面板", new Vector2(pw, skillH),
-            new Vector2(px, -110f), BoardSkin.PanelBg);
+            new Vector2(px, -34f), BoardSkin.PanelBg);
         skillPanel.GetComponent<Image>().sprite = BoardSkin.Rounded();
         skillPanel.GetComponent<Image>().type = Image.Type.Sliced;
-        RuntimeUI.Label(skillPanel, "标题", "技能（数字键选择）", 18, TextAnchor.MiddleLeft,
-            BoardSkin.InkDim, font, new Vector2(pw - 40f, 22f), new Vector2(0f, skillH * 0.5f - 20f));
+        RuntimeUI.Label(skillPanel, "标题", "技能", 16, TextAnchor.MiddleLeft,
+            BoardSkin.InkDim, font, new Vector2(pw - 40f, 18f), new Vector2(0f, skillH * 0.5f - 12f));
 
+        float rowW = pw - 28f;
         for (int i = 0; i < skills.Length; i++)
         {
             int index = i;
-            float rowY = skillH * 0.5f - 52f - i * 46f;
-            var row = RuntimeUI.Panel(skillPanel, "技能行_" + i, new Vector2(pw - 24f, 40f),
+            float rowY = skillH * 0.5f - 56f - i * rowH;
+            var row = RuntimeUI.Panel(skillPanel, "技能行_" + i, new Vector2(rowW, rowH - 4f),
                 new Vector2(0f, rowY), new Color(0.13f, 0.13f, 0.17f, 1f));
             var rowImg = row.GetComponent<Image>();
             rowImg.sprite = BoardSkin.Rounded();
@@ -612,34 +620,34 @@ public class PuzzleController : EventRoomBase
             btn.onClick.AddListener(() => SelectSkill(index));
             skillButtons.Add(btn);
 
-            RuntimeUI.Label(row, "键", (i + 1).ToString(), 20, TextAnchor.MiddleCenter,
-                BoardSkin.InkDim, font, new Vector2(28f, 28f), new Vector2(-pw * 0.5f + 34f, 0f));
+            RuntimeUI.Label(row, "键", (i + 1).ToString(), 16, TextAnchor.MiddleCenter,
+                BoardSkin.InkDim, font, new Vector2(22f, 22f), new Vector2(-rowW * 0.5f + 16f, 0f));
 
-            BuildSkillIcon(row, skills[i].shape, new Vector2(-pw * 0.5f + 74f, 0f));
+            BuildSkillIcon(row, skills[i].shape, new Vector2(-rowW * 0.5f + 52f, 0f));
 
-            var nameText = RuntimeUI.Label(row, "名", skills[i].name, 22, TextAnchor.MiddleLeft,
-                BoardSkin.Ink, font, new Vector2(120f, 30f), new Vector2(-pw * 0.5f + 150f, 0f));
+            var nameText = RuntimeUI.Label(row, "名", skills[i].name, 18, TextAnchor.MiddleLeft,
+                BoardSkin.Ink, font, new Vector2(120f, 24f), new Vector2(-rowW * 0.5f + 104f, 0f));
             nameText.horizontalOverflow = HorizontalWrapMode.Overflow;
             skillRowTexts.Add(nameText);
 
-            var charge = RuntimeUI.Label(row, "次", "×" + skills[i].charges, 20, TextAnchor.MiddleRight,
-                BoardSkin.Accent, font, new Vector2(56f, 28f), new Vector2(pw * 0.5f - 40f, 0f));
+            var charge = RuntimeUI.Label(row, "次", "×" + skills[i].charges, 18, TextAnchor.MiddleRight,
+                BoardSkin.Accent, font, new Vector2(46f, 22f), new Vector2(rowW * 0.5f - 28f, 0f));
             skillChargeTexts.Add(charge);
         }
 
         // 目标面板
-        var goalPanel = RuntimeUI.Panel(canvas.transform, "目标面板", new Vector2(pw, 104f),
-            new Vector2(px, -258f), BoardSkin.PanelBg);
+        var goalPanel = RuntimeUI.Panel(canvas.transform, "目标面板", new Vector2(pw, 92f),
+            new Vector2(px, -224f), BoardSkin.PanelBg);
         goalPanel.GetComponent<Image>().sprite = BoardSkin.Rounded();
         goalPanel.GetComponent<Image>().type = Image.Type.Sliced;
         var goal = RuntimeUI.Label(goalPanel, "目标", BuildGoalText(), 18, TextAnchor.UpperLeft,
-            BoardSkin.InkDim, font, new Vector2(pw - 28f, 88f), Vector2.zero);
+            BoardSkin.InkDim, font, new Vector2(pw - 30f, 76f), Vector2.zero);
         goal.horizontalOverflow = HorizontalWrapMode.Wrap;
         goal.verticalOverflow = VerticalWrapMode.Truncate;
 
         hintText = RuntimeUI.Label(canvas.transform, "提示",
             "WASD 移动（同向连走只算 1 次行动） · 1-" + skills.Length + " 选技能 · ←→↑↓ 翻转 · 空格 释放 · Z 撤销 · R 重置",
-            18, TextAnchor.MiddleCenter, BoardSkin.InkDim, font, new Vector2(1150f, 24f), new Vector2(0f, -342f));
+            18, TextAnchor.MiddleCenter, BoardSkin.InkDim, font, new Vector2(1160f, 22f), new Vector2(0f, -338f));
 
         winText = RuntimeUI.Label(canvas.transform, "通关", "", 46, TextAnchor.MiddleCenter,
             BoardSkin.Accent, font, new Vector2(1200f, 70f), Vector2.zero);
@@ -668,9 +676,9 @@ public class PuzzleController : EventRoomBase
         return g;
     }
 
-    Text MakeStatPanel(Transform parent, string name, string label, Vector2 pos, float w, out Image barFill)
+    Text MakeStatPanel(Transform parent, string name, string label, Vector2 pos, float w, float h, out Image barFill)
     {
-        var panel = RuntimeUI.Panel(parent, name, new Vector2(w, 96f), pos, BoardSkin.PanelBg);
+        var panel = RuntimeUI.Panel(parent, name, new Vector2(w, h), pos, BoardSkin.PanelBg);
         panel.GetComponent<Image>().sprite = BoardSkin.Rounded();
         panel.GetComponent<Image>().type = Image.Type.Sliced;
 
@@ -697,7 +705,7 @@ public class PuzzleController : EventRoomBase
         fill.GetComponent<Image>().fillMethod = Image.FillMethod.Horizontal;
         fill.GetComponent<Image>().fillAmount = 1f;
         fill.GetComponent<Image>().sprite = BoardSkin.Rounded();
-        fill.GetComponent<Image>().type = Image.Type.Sliced;
+        fill.GetComponent<Image>().color = BoardSkin.Accent;
         barFill = fill.GetComponent<Image>();
 
         return value;
