@@ -275,6 +275,9 @@ public class EventAltar : InteractableBase
 
     void UpdateCore()
     {
+        // 既不是收集点、也没有目标场景 → 这个祭台不参与任何交互（不抢空格、不弹面板）
+        if (!collectOnly && string.IsNullOrEmpty(targetScene)) return;
+
         // 注意：sRunning 被异常吞掉时，这里兜底解锁，否则全场祭台都不响应
         if (sRunning && !busy) sRunning = false;
 
