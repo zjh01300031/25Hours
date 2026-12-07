@@ -744,6 +744,22 @@ bool offered = false;
         Toast("放上去了：" + name);
 
         if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
+
+        // 最后一道保险：东西确实放进去了，就直接切场景，不等面板/协程
+        if (!collectOnly && !string.IsNullOrEmpty(targetScene) && !SceneFade.Busy)
+        {
+            done = true;
+            if (!string.IsNullOrEmpty(doneFlag)) gp.SetFlag(doneFlag);
+            GameProgress.SetReturnPoint((Vector2)transform.position + new Vector2(0.9f, 0f),
+                                        UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+            InputGate.Blocked = false;
+            var pp = FindObjectOfType<ShelterPlayer>();
+            if (pp != null) { pp.InputEnabled = true; pp.AutoMove = 0f; }
+            var tt = FindObjectOfType<TopDownPlayer>();
+            if (tt != null) tt.inputEnabled = true;
+            Debug.Log("[祭台] TryPlace 内直接切场景 " + targetScene);
+            SceneFade.FadeTo(targetScene, 0.15f, 0.15f, 0.6f);
+        }
         return true;
     }
 
