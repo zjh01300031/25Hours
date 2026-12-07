@@ -40,6 +40,9 @@ public class AppBoot : MonoBehaviour
 
                 // 每次换场景都把「输入总锁」复位：从棋盘 / 对话里回来不会卡死在锁住的状态
                 InputGate.Blocked = false;
+
+                // 静态的「面板开着」标记也要复位：上一场景的对话没关就切场景，标记会一直是 true
+                ResetStaticFlags();
                 var sp2 = UnityEngine.Object.FindObjectOfType<ShelterPlayer>();
                 if (sp2 != null) sp2.InputEnabled = true;
                 var tp2 = UnityEngine.Object.FindObjectOfType<TopDownPlayer>();
@@ -239,6 +242,22 @@ public class AppBoot : MonoBehaviour
         if (PauseMenu.IsOpen) return;
         if (FindObjectOfType<PauseMenu>() != null) return;
         new GameObject("暂停菜单").AddComponent<PauseMenu>();
+    }
+
+
+    static void ResetStaticFlags()
+    {
+        var types = new System.Type[] { typeof(ShelterDialogue), typeof(ChoiceUI), typeof(InventoryUI), typeof(BoardGate), typeof(PauseMenu) };
+        foreach (var t in types)
+        {
+            var p = t.GetProperty("IsOpen", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+            if (p == null) continue;
+            bool before = (bool)p.GetValue(null);
+            var f = t.GetField("<IsOpen>k__BackingField", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            if (f == null) continue;
+            if (before) Debug.Log("[AppBoot] " + t.Name + ".IsOpen 原本是 true，已强制复位");
+            f.SetValue(null, false);
+        }
     }
 
     void Update()

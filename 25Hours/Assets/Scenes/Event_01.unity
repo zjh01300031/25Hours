@@ -372,7 +372,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 25.0, y: 1}
+  m_Size: {x: 25, y: 1}
   m_EdgeRadius: 0
 --- !u!4 &198871108
 Transform:
@@ -2646,12 +2646,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1588150370}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.34000015, y: -4.1415, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1667082543}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1667082541
 GameObject:
@@ -2734,7 +2734,8 @@ Transform:
   m_LocalPosition: {x: -0.65999985, y: -4.1415, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1588150372}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1667577056
@@ -3259,6 +3260,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   applyOnStart: 1
+  clampMinX: -11.4
+  clampMaxX: 11.4
 --- !u!4 &1920523280
 Transform:
   m_ObjectHideFlags: 0
@@ -3268,7 +3271,7 @@ Transform:
   m_GameObject: {fileID: 1920523278}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11, y: -3, z: 0}
+  m_LocalPosition: {x: -10, y: -3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3680,61 +3683,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2100000001
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2100000002}
-  - component: {fileID: 2100000003}
-  m_Layer: 0
-  m_Name: "\u68CB\u76D81\u7ED3\u7B97"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2100000002
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2100000001}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2100000003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2100000001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 832bd87b84714df2b0d9bfbc72fb26e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  boardEventId: board_01
-  removeItemId: item_doll_1
-  removeItemName: "\u7D27\u5F20\u4E4B\u5076"
-  gainItemId1: item_doll_coward
-  gainItemName1: "\u602F\u61E6\u4E4B\u5076"
-  gainItemId2: 
-  gainItemName2: 
-  fragmentId: courage
-  fragmentName: "\u52C7\u6C14\u7684\u788E\u7247"
-  rewardFlag: event01_rewarded
-  toastText: "\u7D27\u5F20\u4E4B\u5076\u6563\u5F00\u4E86\u3002\u4F60\u63E1\u4F4F\u602F\u61E6\u4E4B\u5076\uFF0C\u8FD8\u6709\u4E00\u679A\u52C7\u6C14\u7684\u788E\u7247\u3002"
 --- !u!1 &2108620148
 GameObject:
   m_ObjectHideFlags: 0
@@ -3839,7 +3787,6 @@ SceneRoots:
   - {fileID: 1538347121}
   - {fileID: 1378788806}
   - {fileID: 1667082543}
-  - {fileID: 1588150372}
   - {fileID: 2065580313}
   - {fileID: 936428098}
   - {fileID: 416588723}
@@ -3860,7 +3807,6 @@ SceneRoots:
   - {fileID: 1518194281}
   - {fileID: 1900000002}
   - {fileID: 2000000002}
-  - {fileID: 2100000002}
   - {fileID: 2000000102}
   - {fileID: 2000000202}
   - {fileID: 804086879}
