@@ -85,7 +85,16 @@ public class ShotRunner : MonoBehaviour
                     {
                         int pick = 0;
                         int.TryParse(Arg("-altartest"), out pick);
-                        altars[0].DebugOffer(pick);
+                        EventAltar real = null;
+                        string wantName = Arg("-altarname");
+                        foreach (var a in altars)
+                        {
+                            if (a.collectOnly) continue;
+                            if (!string.IsNullOrEmpty(wantName) && a.name != wantName) continue;
+                            real = a; break;
+                        }
+                        if (real == null) real = altars[0];
+                        real.DebugOffer(pick);
                     }
                 }
 

@@ -734,6 +734,13 @@ bool offered = false;
 
     public bool TryPlace(string id)
     {
+        if (collectOnly) { Debug.Log("[祭台] 这是收集点，不接受投物"); return false; }
+        if (string.IsNullOrEmpty(targetScene))
+        {
+            Debug.Log("[祭台] " + gameObject.name + " 没有目标场景，不参与投物");
+            Toast("这里不需要投入东西。");
+            return false;
+        }
         if (string.IsNullOrEmpty(id)) return false;
         string need = GuessRequiredItem();
         bool rightOne = string.IsNullOrEmpty(need) || id == need || SameDoll(id, need);
@@ -791,7 +798,7 @@ bool offered = false;
     public void DebugOffer(int index)
     {
         RebuildPickList();
-        Debug.Log("[祭台调试] 背包 " + pickIds.Count + " 件：" + string.Join(",", pickIds));
+        Debug.Log("[祭台调试] 用 " + gameObject.name + " collect=" + collectOnly + " target=" + targetScene + " | 背包 " + pickIds.Count + " 件：" + string.Join(",", pickIds));
         if (pickIds.Count == 0) return;
         int i = Mathf.Clamp(index, 0, pickIds.Count - 1);
         bool ok = TryPlace(pickIds[i]);
