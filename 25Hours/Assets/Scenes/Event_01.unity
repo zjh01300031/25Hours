@@ -1059,7 +1059,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 6
+  m_SortingOrder: -100
   m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
   m_Color: {r: 0.98, g: 0.86, b: 0.5, a: 1}
   m_FlipX: 0
@@ -1083,7 +1083,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7a1c0de5f3a4a1e9c2d7f0a1b2c3d44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  requiredEventId: Board_03
+  requiredEventId: 
   speaker: 
   lines:
   - "\u4F60\u5439\u54CD\u4E86\u53F7\u89D2"
@@ -2186,9 +2186,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: item_collect_d
   itemName: "\u8737\u66F2\u7684\u4EBA\u5076"
-  line: "\u7A7A\u683C  \u6361\u8D77"
+  promptLine: "\u7A7A\u683C  \u6361\u8D77"
   radius: 1.6
-  textHeight: 1.2
+  sprite: {fileID: 0}
+  spriteSize: {x: 0.8, y: 0.8}
+  spriteHeightOffset: 0.45
+  sortingOrder: 20
 --- !u!4 &1160444456
 Transform:
   m_ObjectHideFlags: 0
@@ -2319,9 +2322,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: item_collect_c
   itemName: "\u8737\u7F29\u7684\u4EBA\u5076"
-  line: "\u7A7A\u683C  \u6361\u8D77"
+  promptLine: "\u7A7A\u683C  \u6361\u8D77"
   radius: 1.6
-  textHeight: 1.2
+  sprite: {fileID: 0}
+  spriteSize: {x: 0.8, y: 0.8}
+  spriteHeightOffset: 0.45
+  sortingOrder: 20
 --- !u!4 &1208813955
 Transform:
   m_ObjectHideFlags: 0

@@ -169,11 +169,22 @@ public class ExitNpc : MonoBehaviour
         var t = FindObjectOfType<TopDownPlayer>();
         if (t != null) t.inputEnabled = false;
 
-        if (lines != null && lines.Length > 0 && ShelterDialogue.Instance != null)
+        // Lines 没填也要说话，不然就是"一按就黑屏回去"，玩家不知道发生了什么
+        string[] useLines = (lines != null && lines.Length > 0)
+            ? lines
+            : new[] { "（来时的路浮了出来。）", "（走吧，这里不能再待了。）" };
+
+        Debug.Log("[归处] 播放台词 " + useLines.Length + " 句，speaker=" + speaker);
+        if (ShelterDialogue.Instance != null)
         {
-            ShelterDialogue.Instance.Show(speaker, lines);
+            ShelterDialogue.Instance.Show(string.IsNullOrEmpty(speaker) ? "旁白" : speaker, useLines);
             while (ShelterDialogue.IsOpen) yield return null;
             yield return new WaitForSeconds(0.15f);
+        }
+        else
+        {
+            CenterHint.Show(useLines[0], 2f);
+            yield return new WaitForSeconds(2f);
         }
         Finish();
     }
