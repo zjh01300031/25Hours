@@ -308,7 +308,9 @@ public class BoardGate : MonoBehaviour
         }
         if (string.IsNullOrEmpty(boardScene))
         {
+            Debug.LogError("[棋盘入口] " + name + " 的 boardScene 是空的，无法进入棋盘");
             Say("这块棋盘还在设计，先把人偶收着吧");
+            Close("这块棋盘还没接上场景（Board Scene 为空）");
             return;
         }
 
@@ -322,7 +324,9 @@ public class BoardGate : MonoBehaviour
         // 放进去就立刻进棋盘：不再补一段演出/对话（原来要走完 introSlides 或按掉提示）
         if (string.IsNullOrEmpty(boardScene))
         {
+            Debug.LogError("[棋盘入口] " + name + " 的 boardScene 是空的，无法进入棋盘");
             Say("这块棋盘还在设计，先把人偶收着吧");
+            Close("这块棋盘还没接上场景（Board Scene 为空）");
             return;
         }
         InputGate.Blocked = false;
