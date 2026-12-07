@@ -31,6 +31,14 @@ public static class SceneFade
         fader = Fader.Ensure();
         fader.Begin(sceneName, fadeOut, hold, fadeIn);
     }
+
+    /// <summary>强制切场景：无视"正在转场中"，用来兜底"投物后必须马上进棋盘"。</summary>
+    public static void FadeToForced(string sceneName, float fadeOut = 0.15f, float hold = 0.15f, float fadeIn = 0.5f)
+    {
+        if (string.IsNullOrEmpty(sceneName)) return;
+        fader = Fader.Ensure();
+        fader.ForceBegin(sceneName, fadeOut, hold, fadeIn);
+    }
 }
 
 public class Fader : MonoBehaviour
@@ -94,6 +102,14 @@ public class Fader : MonoBehaviour
     public void Begin(string sceneName, float fadeOut, float hold, float fadeIn)
     {
         if (Busy) return;
+        busySince = Time.realtimeSinceStartup;
+        StartCoroutine(Run(sceneName, fadeOut, hold, fadeIn));
+    }
+
+    public void ForceBegin(string sceneName, float fadeOut, float hold, float fadeIn)
+    {
+        StopAllCoroutines();          // 打断上一次还没走完的淡入淡出
+        Busy = false;
         busySince = Time.realtimeSinceStartup;
         StartCoroutine(Run(sceneName, fadeOut, hold, fadeIn));
     }

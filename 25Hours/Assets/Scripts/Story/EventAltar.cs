@@ -502,7 +502,7 @@ bool offered = false;
             GameProgress.SetReturnPoint((Vector2)transform.position + new Vector2(0.9f, 0f),
                                         UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
             Debug.Log("[祭台] 准备切场景 " + targetScene + " canLoad=" + Application.CanStreamedLevelBeLoaded(targetScene));
-            SceneFade.FadeTo(targetScene, 0.15f, 0.15f, 0.6f);
+            SceneFade.FadeToForced(targetScene);
             yield break;
         }
 
@@ -746,7 +746,7 @@ bool offered = false;
         if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
 
         // 最后一道保险：东西确实放进去了，就直接切场景，不等面板/协程
-        if (!collectOnly && !string.IsNullOrEmpty(targetScene) && !SceneFade.Busy)
+        if (!collectOnly && !string.IsNullOrEmpty(targetScene))
         {
             done = true;
             if (!string.IsNullOrEmpty(doneFlag)) gp.SetFlag(doneFlag);
@@ -757,8 +757,8 @@ bool offered = false;
             if (pp != null) { pp.InputEnabled = true; pp.AutoMove = 0f; }
             var tt = FindObjectOfType<TopDownPlayer>();
             if (tt != null) tt.inputEnabled = true;
-            Debug.Log("[祭台] TryPlace 内直接切场景 " + targetScene);
-            SceneFade.FadeTo(targetScene, 0.15f, 0.15f, 0.6f);
+            Debug.Log("[祭台] TryPlace 内强制切场景 " + targetScene);
+            SceneFade.FadeToForced(targetScene);
         }
         return true;
     }
@@ -834,7 +834,7 @@ bool offered = false;
                 GameProgress.SetReturnPoint((Vector2)transform.position + new Vector2(0.9f, 0f),
                                             UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
                 Debug.Log("[祭台] 面板内直接切场景 " + targetScene);
-                SceneFade.FadeTo(targetScene, 0.15f, 0.15f, 0.6f);
+                SceneFade.FadeToForced(targetScene);
             }
         }
     }
