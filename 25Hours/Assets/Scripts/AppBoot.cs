@@ -55,6 +55,10 @@ public class AppBoot : MonoBehaviour
         // 把上一次运行写进 PlayerPrefs 的剧情标记清掉，避免「一进来就好像已经打完教学二」
         GameProgress.ClearPersistedFlags();
 
+        var diag = new GameObject("SceneDiag");
+        DontDestroyOnLoad(diag);
+        diag.AddComponent<SceneDiag>();
+
         if (TutorialShot.Requested) new GameObject("TutShot").AddComponent<TutorialShot>();
         if (ShotRunner.Requested) ShotRunner.Spawn();
         QualitySettings.vSyncCount = 1;
