@@ -345,7 +345,7 @@ public class EventAltar : InteractableBase
 
                 if (floatText != null) floatText.text = collectLine;
                 if (floatCanvas != null) floatCanvas.gameObject.SetActive(near && !string.IsNullOrEmpty(collectLine));
-                if (near && !busy && !sRunning && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
+                if (near && !busy && !sRunning && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)) && KeyGuard.TakeSpace())
                     Collect();
                 return;
             }
@@ -353,7 +353,7 @@ public class EventAltar : InteractableBase
             floatCanvas.gameObject.SetActive(near && !string.IsNullOrEmpty(floatText.text));
 
             // 投过但棋盘没打通：还能再按一次，重新走一遍投物（不用退出重进）
-            if (near && !busy && !sRunning && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
+            if (near && !busy && !sRunning && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)) && KeyGuard.TakeSpace())
             {
                 var p2 = NearestPlayer();
                 if (p2 != null) BeginRun(p2);
@@ -379,7 +379,7 @@ public class EventAltar : InteractableBase
                 floatCanvas.gameObject.SetActive(near && !busy);
                 if (floatText != null) floatText.text = brokenTitle;
             }
-            if (near && !busy && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
+            if (near && !busy && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)) && KeyGuard.TakeSpace())
             {
                 if (allowReenterAfterClear) StartCoroutine(ReenterBoard());
                 else StartCoroutine(RunBroken());
@@ -418,7 +418,7 @@ public class EventAltar : InteractableBase
             return;
         }
 
-        if (near && !busy && !sRunning && !ShelterDialogue.IsOpen && Input.GetKeyDown(KeyCode.Space))
+        if (near && !busy && !sRunning && !ShelterDialogue.IsOpen && Input.GetKeyDown(KeyCode.Space) && KeyGuard.TakeSpace())
         {
             BeginRun(FindObjectOfType<ShelterPlayer>());
         }

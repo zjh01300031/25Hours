@@ -146,7 +146,11 @@ public class ExitNpc : MonoBehaviour
             promptCanvas.SetActive(!spaceTrigger || true);
             if (promptText != null) promptText.text = string.IsNullOrEmpty(promptLine) ? "空格  吹响" : promptLine;
         }
-        if (spaceTrigger && !(Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))) return;
+        if (spaceTrigger)
+        {
+            bool key = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return);
+            if (!key || !KeyGuard.SpaceFree || !KeyGuard.TakeSpace()) return;
+        }
 
         StartCoroutine(Run(sp));
     }
