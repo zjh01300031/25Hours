@@ -297,6 +297,19 @@ public class EventAltar : InteractableBase
         bool near = InRange();
         bool cleared = GameProgress.Ensure().IsEventCleared(boardEventId);
 
+        if (collectOnly && Time.frameCount % 90 == 0)
+        {
+            var dd = FindObjectOfType<TopDownPlayer>();
+            var ss = FindObjectOfType<ShelterPlayer>();
+            Vector2 who = dd != null ? (Vector2)dd.transform.position
+                       : (ss != null ? (Vector2)ss.transform.position : Vector2.zero);
+            Debug.Log("[收集点] " + name + " 位置=" + transform.position + " 玩家=" + who +
+                      " 距离=" + Vector2.Distance(who, transform.position) +
+                      " 阈值=" + (detectRadius + 0.6f) + " near=" + near +
+                      " 激活=" + gameObject.activeSelf + " 锁=" + InputGate.Blocked +
+                      " sRunning=" + sRunning + " busy=" + busy + " done=" + done);
+        }
+
         // 献过东西之后，如果棋盘还没打完就不再多说；打完了走下面的「破碎的蛹」分支
         if (done && !cleared)
         {
@@ -359,11 +372,18 @@ public class EventAltar : InteractableBase
         }
 
         if (near) LockMove(true);   // 没通关时：碰到祭台就不能再走，只能交互
-        bool showApproach = near && !busy && showApproachLine;
+        bool showApproach = near && !busy && (collectOnly ? true : showApproachLine);
         if (floatCanvas != null && floatCanvas.gameObject.activeSelf != showApproach)
         {
             if (floatCanvas != null) floatCanvas.gameObject.SetActive(showApproach);
-            if (floatText != null) floatText.text = approachLine;
+            if (floatText != null)
+            {
+                // 收集点要明确告诉玩家按键，不然只有「查看」两个字看不出来
+                floatText.text = collectOnly
+                    ? (string.IsNullOrEmpty(collectLine) ? "空格  捡起" : collectLine)
+                    : approachLine;
+            }
+            if (collectOnly && floatCanvas != null) floatCanvas.sortingOrder = 130;  // 压在暗场之上
         }
 
         if (near && !busy && !sRunning && !ShelterDialogue.IsOpen && Input.GetKeyDown(KeyCode.Space))
