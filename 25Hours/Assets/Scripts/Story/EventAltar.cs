@@ -108,6 +108,8 @@ public class EventAltar : InteractableBase
     [Header("打完之后（棋盘 1 通关再来）")]
     [Tooltip("这时候靠近显示的名字")]
     public string brokenTitle = "破碎的蛹";
+    [Tooltip("已经投过、但棋盘还没打通时，靠近显示的一行字")]
+    public string doneLine = "凹槽里已经放进东西了。";
     [Tooltip("这时候按空格说的台词")]
     [TextArea(1, 2)] public string reenterLine = "碎壳轻轻碰了一下，路又亮起来了。";
     [TextArea(1, 3)] public string[] brokenLines = new string[]
@@ -257,7 +259,12 @@ public class EventAltar : InteractableBase
         // 献过东西之后，如果棋盘还没打完就不再多说；打完了走下面的「破碎的蛹」分支
         if (done && !cleared)
         {
-            if (floatCanvas != null) floatCanvas.gameObject.SetActive(false);
+            // 已经投过、但棋盘还没打通：靠近也要有提示，不然玩家不知道这里是什么
+            MakeFloatText();
+            floatText.text = string.IsNullOrEmpty(doneLine) ? approachLine : doneLine;
+            floatCanvas.gameObject.SetActive(near && !string.IsNullOrEmpty(floatText.text));
+            if (floatCanvas.gameObject.activeSelf)
+                floatCanvas.transform.position = transform.position + new Vector3(0f, floatOffsetY, 0f);
             return;
         }
 
