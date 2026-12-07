@@ -148,15 +148,62 @@ MonoBehaviour:
   m_GameObject: {fileID: 71649158}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56e62417ad28a684ba3f8e90cde989e3, type: 3}
+  m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   displayName: "\u4E30\u88D5\u4E4B\u89D2"
   verb: "\u62FE\u53D6"
   highlight: {fileID: 0}
-  itemId: item_horn_half
-  storyId: 
-  amount: 1
+  showApproachLine: 0
+  approachLine: 
+  floatFontSize: 40
+  floatTextHeight: 1.25
+  floatTextWidth: 6
+  floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
+  speaker: "\u65C1\u767D"
+  lines:
+  - "\u4E30\u88D5\u4E4B\u89D2\u5B89\u9759\u5730\u8EBA\u5728\u7070\u70EC\u91CC\u3002"
+  choiceTitle: "\u8981\u600E\u4E48\u505A\uFF1F"
+  optionA: 
+  optionB: 
+  options:
+  - text: "\u5439\u54CD\u5B83"
+    lines:
+    - "\u4F60\uFF1A\u597D\u2026\u2026"
+    - "\u4F60\uFF1A\u4F60\u6765\u63A5\u6211\u3002"
+    - "\u4F60\uFF1A\u5148\u8FDB\u5427\u3002"
+  - text: "\u5148\u6536\u8D77\u6765"
+    lines:
+    - "\u4F60\u628A\u5B83\u63E3\u8FDB\u6000\u91CC\u3002"
+  afterOptions: []
+  replyA: []
+  replyB: []
+  afterLines:
+  - "\u4F60\uFF1A\u2026\u2026\u5148\u79BB\u5F00\u8FD9\u91CC\u5427\u3002"
+  requiredItemId: 
+  wrongItemText: 
+  offerTitle: 
+  offerHint: 
+  emptyBagText: 
+  offerText: 
+  requireClearedEventId: board_03
+  lockedLine: 
+  silentWhileLocked: 1
+  autoStart: 0
+  giveBeforeDialogue: 0
+  skipOffer: 1
+  giveItemId: item_horn_half
+  giveItemName: "\u4E30\u88D5\u4E4B\u89D2"
+  giveCount: 1
+  giveItemId2: 
+  giveItemName2: 
+  giveCount2: 0
+  returnSceneAfter: Shelter_L0
+  allowReenterAfterClear: 0
+  showBody: 1
+  brokenTitle: 
+  reenterLine: 
+  brokenLines: []
 
 --- !u!4 &71649160
 Transform:

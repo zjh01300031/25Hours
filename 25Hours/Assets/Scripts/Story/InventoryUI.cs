@@ -313,7 +313,7 @@ public class InventoryUI : MonoBehaviour
     }
 
     [Header("\u5728\u80cc\u5305\u91cc\u7528\u5B83\u5C31\u79BB\u5F00\u573A\u666F")]
-    public string leaveItemId = "item_horn_half";
+    public string leaveItemId = "";   // 留空 = 不在背包里触发离场
     public string leaveScene = "Shelter_L0";
     [TextArea(1, 3)] public string leaveToast = "\u4F60\u628A\u5B83\u63E1\u5728\u624B\u91CC\uFF0C\u8D70\u5411\u51FA\u53E3\u3002";
 
