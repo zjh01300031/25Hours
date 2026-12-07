@@ -305,7 +305,7 @@ public class EventAltar : InteractableBase
                        : (ss != null ? (Vector2)ss.transform.position : Vector2.zero);
             Debug.Log("[收集点] " + name + " 位置=" + transform.position + " 玩家=" + who +
                       " 距离=" + Vector2.Distance(who, transform.position) +
-                      " 阈值=" + (detectRadius + 0.6f) + " near=" + near +
+                      " 阈值=" + (detectRadius + 1.1f) + " near=" + near +
                       " 激活=" + gameObject.activeSelf + " 锁=" + InputGate.Blocked +
                       " sRunning=" + sRunning + " busy=" + busy + " done=" + done);
         }
@@ -980,13 +980,13 @@ bool offered = false;
         if (p != null)
         {
             float d1 = Vector2.Distance(p.transform.position, transform.position);
-            if (d1 <= detectRadius + 0.6f) return p;
+            if (d1 <= detectRadius + 1.1f) return p;
         }
         var top = FindObjectOfType<TopDownPlayer>();
         if (top != null)
         {
             float d2 = Vector2.Distance(top.transform.position, transform.position);
-            if (d2 <= detectRadius + 0.6f) return null; // 俯视关卡里用 below 的 InRange 判断
+            if (d2 <= detectRadius + 1.1f) return null; // 俯视关卡里用 below 的 InRange 判断
         }
         return null;
     }
@@ -994,9 +994,9 @@ bool offered = false;
     bool InRange()
     {
         var p = FindObjectOfType<ShelterPlayer>();
-        if (p != null && Vector2.Distance(p.transform.position, transform.position) <= detectRadius + 0.6f) return true;
+        if (p != null && Vector2.Distance(p.transform.position, transform.position) <= detectRadius + 1.1f) return true;
         var top = FindObjectOfType<TopDownPlayer>();
-        if (top != null && Vector2.Distance(top.transform.position, transform.position) <= detectRadius + 0.6f) return true;
+        if (top != null && Vector2.Distance(top.transform.position, transform.position) <= detectRadius + 1.1f) return true;
         return false;
     }
 
