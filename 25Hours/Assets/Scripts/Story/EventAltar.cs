@@ -235,7 +235,11 @@ public class EventAltar : InteractableBase
             }
         }
 
-        done = GameProgress.Ensure().HasFlag(doneFlag);
+        // 收集点不能和祭台共用 doneFlag（否则投过一次物，所有收集点都会被判成已收集）
+        string myDoneFlag = collectOnly
+            ? (string.IsNullOrEmpty(collectItemId) ? doneFlag : "collect_" + collectItemId)
+            : doneFlag;
+        done = !string.IsNullOrEmpty(myDoneFlag) && GameProgress.Ensure().HasFlag(myDoneFlag);
     }
 
     static bool loggedUpdateError;
@@ -434,6 +438,7 @@ public class EventAltar : InteractableBase
     {
         var gp = GameProgress.Ensure();
         gp.AddItem(collectItemId, 1, collectItemName);
+        gp.SetFlag(string.IsNullOrEmpty(collectItemId) ? doneFlag : "collect_" + collectItemId);
         gp.Save();
         done = true;
         Toast("获得：" + collectItemName);
