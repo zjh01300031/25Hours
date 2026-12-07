@@ -72,7 +72,9 @@ public class InventoryUI : MonoBehaviour
 
     void Update()
     {
-        if (BoardIntroUI.IsPlaying || InputGate.Blocked) return;
+        if (BoardIntroUI.IsPlaying) return;
+        // 背包已经打开时，即使演出把输入锁了也要能按空格查看/退出（否则详情页卡死）
+        if (InputGate.Blocked && !IsOpen) return;
         // 有别的弹窗（棋盘入口 / 多选项）的时候，背包键不响应
         if (BoardGate.IsOpen || ChoiceUI.IsOpen) return;
 
