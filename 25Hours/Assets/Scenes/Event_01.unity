@@ -161,7 +161,8 @@ MonoBehaviour:
   floatTextWidth: 6
   floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
   speaker: "\u65C1\u767D"
-  lines: []
+  lines:
+  - "\u4E30\u88D5\u4E4B\u89D2\u5B89\u9759\u5730\u8EBA\u5728\u7070\u70EC\u91CC\u3002"
   choiceTitle: "\u8981\u600E\u4E48\u505A\uFF1F"
   optionA: "\u628A\u624B\u653E\u4E0A\u53BB"
   optionB: "\u5148\u770B\u770B\u522B\u5904"
@@ -176,7 +177,8 @@ MonoBehaviour:
   - "\u8BA9\u5B83\u6765\u627E\u6211\u5427"
   - "\u597D"
   replyB: []
-  afterLines: []
+  afterLines:
+  - "\u4F60\uFF1A\u2026\u2026\u5148\u79BB\u5F00\u8FD9\u91CC\u5427\u3002"
   requiredItemId: 
   wrongItemText: 
   offerTitle: 
@@ -185,19 +187,19 @@ MonoBehaviour:
   offerText: 
   requireClearedEventId: board_03
   lockedLine: 
-  silentWhileLocked: 1
-  autoStart: 1
+  silentWhileLocked: 0
+  autoStart: 0
   giveBeforeDialogue: 0
   skipOffer: 1
-  giveItemId: item_doll_3
-  giveItemName: "\u5BA2\u79BB\u4E4B\u5076"
+  giveItemId: item_horn_half
+  giveItemName: "\u4E30\u88D5\u4E4B\u89D2"
   giveCount: 1
-  giveItemId2: item_shard_generous
-  giveItemName2: "\u6177\u6168\u7684\u788E\u7247"
-  giveCount2: 1
+  giveItemId2:
+  giveItemName2:
+  giveCount2: 0
   returnSceneAfter: Shelter_L0
   allowReenterAfterClear: 0
-  showBody: 0
+  showBody: 1
   brokenTitle: 
   reenterLine: 
   brokenLines: []
