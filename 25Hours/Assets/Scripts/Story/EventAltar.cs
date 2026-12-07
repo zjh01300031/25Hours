@@ -78,7 +78,7 @@ public class EventAltar : InteractableBase
     [Tooltip("锁着的时候完全隐形：不浮字、按空格也没反应（勾上就什么都不显示）")]
     public bool silentWhileLocked = true;
     [Tooltip("棋盘通关后，再与石台交互可以再进一次棋盘（重玩）")]
-    public bool allowReenterAfterClear = true;
+    public bool allowReenterAfterClear = false;
 
     [Tooltip("关掉就不画石台方块（美术图里已经有石头时用）")]
     public bool showBody = true;
@@ -338,6 +338,7 @@ public class EventAltar : InteractableBase
         OpenOffer();
         while (offering) yield return null;
         offered = tookItem;
+        Debug.Log("[祭台] 投物面板结束，offered=" + offered + " 目标场景=" + targetScene);
 
         if (offered)
         {
@@ -347,6 +348,7 @@ public class EventAltar : InteractableBase
             yield return new WaitForSeconds(1.1f);
             GameProgress.Ensure().SetFlag(doneFlag);
             done = true;
+            Debug.Log("[祭台] 准备切场景 " + targetScene + " canLoad=" + Application.CanStreamedLevelBeLoaded(targetScene));
             SceneFade.FadeTo(targetScene, 0.5f, 0.5f, 0.8f);
             yield break;
         }
@@ -608,6 +610,7 @@ public class EventAltar : InteractableBase
         if (Input.GetKeyDown(KeyCode.Space))
         {
             int idx = cursor >= 0 ? cursor : 0;
+            Debug.Log("[祭台] 空格确认 idx=" + idx + " 背包里可选 " + pickIds.Count + " 件");
             if (pickIds.Count > idx)
             {
                 if (!TryPlace(pickIds[idx])) { cursor = -1; return; }
