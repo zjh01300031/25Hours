@@ -220,6 +220,8 @@ public class PuzzleController : EventRoomBase
     [Tooltip("白盒阶段：按 Tab 直接把所有可用格点亮并通关，方便连着看下一块棋盘。上线前关掉")]
     public bool allowDebugClear = true;
 
+    bool refreshDirty;   // 同一帧里多次请求刷新，只真正跑一次
+
     Image avatarImage;
     RectTransform boardRoot;
     RectTransform background;
@@ -977,7 +979,20 @@ public class PuzzleController : EventRoomBase
         return null;
     }
 
+    /// <summary>请求刷新：同一帧内多次调用只会真正执行一次（LateUpdate 里做），避免掉帧。</summary>
     void Refresh()
+    {
+        refreshDirty = true;
+    }
+
+    void LateUpdate()
+    {
+        if (!refreshDirty) return;
+        refreshDirty = false;
+        DoRefresh();
+    }
+
+    void DoRefresh()
     {
         CollectPreview();
 
