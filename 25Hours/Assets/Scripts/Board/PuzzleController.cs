@@ -1206,6 +1206,7 @@ public class PuzzleController : EventRoomBase
         cursor = next;
         lastDir = dir;
         UpdateCursor();
+        Refresh();          // 走位后立刻重算预点亮（以前靠每帧刷新兜着）
 
         if (cost > 0 && moveLimit > 0)
             SetHint("换方向走 1 格 · 消耗 1 次行动（剩 " + Mathf.Max(0, moveLimit - movesUsed) + " / " + moveLimit + "）");
