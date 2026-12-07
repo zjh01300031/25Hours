@@ -2202,8 +2202,9 @@ MonoBehaviour:
   allowReenterAfterClear: 0
   collectOnly: 1
   collectItemId: item_collect_a
-  collectItemName: "\u67D0\u4EBA\u7684\u65E7\u94A5\u5319"
-  collectLine: "\u5730\u4E0A\u6709\u4E00\u628A\u65E7\u94A5\u5319\uFF0C\u67C4\u4E0A\u78E8\u5F97\u53D1\u4EAE\u3002"
+  collectItemName: "\u9EBB\u6728\u7684\u4EBA\u5076"
+  collectLine: 
+  collectRequireEventId: event_01
   showBody: 1
   brokenTitle: "\u7834\u788E\u7684\u86F9"
   doneLine: "\u51F9\u69FD\u91CC\u5DF2\u7ECF\u653E\u8FDB\u4E1C\u897F\u4E86\u3002"
@@ -2341,7 +2342,8 @@ GameObject:
   m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!114 &1050578162
-MonoBeh  m_ObjectHideFlags: 0
+MonoBehaviour:
+  m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -2382,7 +2384,7 @@ MonoBeh  m_ObjectHideFlags: 0
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
   offerText: "\u4E1C\u897F\u6C89\u4E0B\u53BB\u4E86\u3002\u77F3\u53F0\u4EAE\u4E86\u4E00\u77AC\u3002"
-  requireClearedEventId: event_01
+  requireClearedEventId: 
   lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51C9\u7684\u3002\u8FD9\u91CC\u8FD8\u5DEE\u4E00\u70B9\u4EC0\u4E48\u3002"
   silentWhileLocked: 1
   autoStart: 0
@@ -2396,10 +2398,11 @@ MonoBeh  m_ObjectHideFlags: 0
   giveCount2: 1
   returnSceneAfter: 
   allowReenterAfterClear: 0
-  collectOnly: 1
-  collectItemId: item_collect_b
-  collectItemName: "\u534A\u5F20\u6298\u8D77\u7684\u7EB8"
-  collectLine: "\u5899\u89D2\u538B\u7740\u534A\u5F20\u7EB8\uFF0C\u8FB9\u7F18\u88AB\u6495\u8FC7\u3002"
+  collectOnly: 0
+  collectItemId: item_06
+  collectItemName: "\u6563\u843D\u7684\u788E\u7247"
+  collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectRequireEventId: 
   showBody: 1
   brokenTitle: "\u7834\u788E\u7684\u86F9"
   doneLine: "\u51F9\u69FD\u91CC\u5DF2\u7ECF\u653E\u8FDB\u4E1C\u897F\u4E86\u3002"
@@ -2414,7 +2417,7 @@ MonoBeh  m_ObjectHideFlags: 0
   bodyColor: {r: 0.8, g: 0.74, b: 0.55, a: 1}
   glowColor: {r: 1, g: 0.88, b: 0.55, a: 0.3}
   size: {x: 1, y: 0.7}
-  autoGuessRequiredItem: 1dItem: 1
+  autoGuessRequiredItem: 1
 --- !u!58 &1050578163
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -3231,6 +3234,204 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.0376, y: 3.9827, z: 0.09800464}
   m_LocalScale: {x: 0.5250037, y: 0.54166394, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1449184768
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1449184772}
+  - component: {fileID: 1449184771}
+  - component: {fileID: 1449184770}
+  - component: {fileID: 1449184769}
+  m_Layer: 9
+  m_Name: "\u6536\u96C6\u70B9_2"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1449184769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449184768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u4E1C\u897F"
+  verb: "\u67E5\u770B"
+  highlight: {fileID: 0}
+  showApproachLine: 1
+  approachLine: "\u77F3\u53F0\u4E0A\u6709\u4E00\u4E2A\u6D45\u6D45\u7684\u51F9\u69FD\u3002"
+  floatFontSize: 40
+  floatTextHeight: 1.25
+  floatTextWidth: 6
+  floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
+  speaker: "\u65C1\u767D"
+  lines:
+  - "\u77F3\u53F0\u662F\u6696\u7684\uFF0C\u50CF\u521A\u6709\u4EBA\u628A\u624B\u653E\u5728\u4E0A\u9762\u3002"
+  - "\u51F9\u69FD\u7684\u5F62\u72B6\u5F88\u5947\u602A\uFF0C\u4E0D\u50CF\u94A5\u5319\u5B54\u3002"
+  choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
+  optionA: "\u628A\u624B\u653E\u4E0A\u53BB"
+  optionB: "\u5148\u770B\u770B\u522B\u5904"
+  options: []
+  afterOptions: []
+  replyA:
+  - "\u77F3\u53F0\u6296\u4E86\u4E00\u4E0B\uFF0C\u50CF\u5728\u56DE\u5E94\u4F60\u3002"
+  replyB:
+  - "\u4F60\u7ED5\u4E86\u4E00\u5708\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u627E\u5230\u3002"
+  - "\u6700\u540E\u8FD8\u662F\u628A\u624B\u653E\u4E86\u56DE\u53BB\u3002"
+  afterLines:
+  - "\u51F9\u69FD\u91CC\u51FA\u73B0\u4E00\u9053\u5149\uFF0C\u4F3C\u4E4E\u5728\u7B49\u4EC0\u4E48\u4E1C\u897F\u3002"
+  requiredItemId: 
+  wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
+  offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
+  offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
+  emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
+  offerText: "\u4E1C\u897F\u6C89\u4E0B\u53BB\u4E86\u3002\u77F3\u53F0\u4EAE\u4E86\u4E00\u77AC\u3002"
+  requireClearedEventId: 
+  lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51C9\u7684\u3002\u8FD9\u91CC\u8FD8\u5DEE\u4E00\u70B9\u4EC0\u4E48\u3002"
+  silentWhileLocked: 1
+  autoStart: 0
+  giveBeforeDialogue: 0
+  skipOffer: 0
+  giveItemId: 
+  giveItemName: 
+  giveCount: 1
+  giveItemId2: 
+  giveItemName2: 
+  giveCount2: 1
+  returnSceneAfter: 
+  allowReenterAfterClear: 0
+  collectOnly: 1
+  collectItemId: item_collect_b
+  collectItemName: "\u534A\u5F20\u6298\u8D77\u7684\u7EB8"
+  collectLine: "\u5899\u89D2\u538B\u7740\u534A\u5F20\u7EB8\uFF0C\u8FB9\u7F18\u88AB\u6495\u8FC7\u3002"
+  collectRequireEventId: event_01
+  showBody: 1
+  brokenTitle: "\u7834\u788E\u7684\u86F9"
+  doneLine: "\u51F9\u69FD\u91CC\u5DF2\u7ECF\u653E\u8FDB\u4E1C\u897F\u4E86\u3002"
+  reenterLine: "\u788E\u58F3\u8F7B\u8F7B\u78B0\u4E86\u4E00\u4E0B\uFF0C\u8DEF\u53C8\u4EAE\u8D77\u6765\u4E86\u3002"
+  brokenLines:
+  - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
+  - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
+  targetScene: Board_01
+  boardEventId: board_01
+  doneFlag: event_altar_done
+  detectRadius: 2.2
+  bodyColor: {r: 0.8, g: 0.74, b: 0.55, a: 1}
+  glowColor: {r: 1, g: 0.88, b: 0.55, a: 0.3}
+  size: {x: 1, y: 0.7}
+  autoGuessRequiredItem: 1
+--- !u!58 &1449184770
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449184768}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.6
+--- !u!212 &1449184771
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449184768}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 6
+  m_Sprite: {fileID: 21300000, guid: 89f6da252c4a37249a70ca3a6394e431, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.56, y: 2.56}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!4 &1449184772
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449184768}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.2, y: 1.15, z: 0}
+  m_LocalScale: {x: 0.3125, y: 0.3125, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -4334,6 +4535,7 @@ MonoBehaviour:
   collectItemId: item_06
   collectItemName: "\u6563\u843D\u7684\u788E\u7247"
   collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectRequireEventId: 
   showBody: 0
   brokenTitle: "\u68F1\u955C\u9B54\u65B9"
   doneLine: "\u51F9\u69FD\u91CC\u5DF2\u7ECF\u653E\u8FDB\u4E1C\u897F\u4E86\u3002"
@@ -4413,3 +4615,4 @@ SceneRoots:
   - {fileID: 1920523280}
   - {fileID: 1004142843}
   - {fileID: 1050578165}
+  - {fileID: 1449184772}

@@ -28,6 +28,41 @@ public static class CollectPointTool
         Debug.Log("[收集点] 两个场景各放好 2 个");
     }
 
+    /// <summary>batchmode：只补第 0 层的第二个收集点（第一个已存在）。</summary>
+    public static void PlaceShelterSecondBatch()
+    {
+        var scene = EditorSceneManager.OpenScene("Assets/Scenes/Shelter_L0.unity", OpenSceneMode.Single);
+        var sprite = LoadSprite("item_06") ?? LoadSprite("doll_generic");
+        var go = new GameObject("收集点_2");
+        go.transform.position = new Vector3(3.2f, 1.15f, 0f);
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = sprite; sr.sortingOrder = 6;
+        if (sprite != null)
+        {
+            var k = 0.8f / Mathf.Max(0.01f, sprite.bounds.size.y);
+            go.transform.localScale = new Vector3(k, k, 1f);
+        }
+        var col = go.AddComponent<CircleCollider2D>();
+        col.isTrigger = true; col.radius = 0.6f;
+        go.layer = LayerMask.NameToLayer("Interactable");
+        var a = go.AddComponent<EventAltar>();
+        a.collectOnly = true;
+        a.collectItemId = "item_collect_b";
+        a.collectItemName = "半张折起的纸";
+        a.collectLine = "墙角压着半张纸，边缘被撕过。";
+        a.collectRequireEventId = "event_01";
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("[收集点] 第 0 层第二个补齐 @ (3.2, 1.15)");
+    }
+
+    /// <summary>batchmode：只补第 0 层。</summary>
+    public static void PlaceShelterBatch()
+    {
+        PlaceIn("Assets/Scenes/Shelter_L0.unity", 2, new Vector2(-4.5f, 1.15f), new Vector2(3.2f, 1.15f));
+        Debug.Log("[收集点] 第 0 层补齐");
+    }
+
     /// <summary>batchmode 入口：两个场景各放 2 个并保存。</summary>
     public static void PlaceBothBatch()
     {

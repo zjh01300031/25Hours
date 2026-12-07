@@ -108,6 +108,8 @@ public class EventAltar : InteractableBase
     public string collectItemId = "item_06";
     public string collectItemName = "散落的碎片";
     [TextArea(1, 2)] public string collectLine = "地上有一小片东西。";
+    [Tooltip("收集点专用前置：填 event_01 就是「过完事件1才能拿」；留空 = 一开始就能拿")]
+    public string collectRequireEventId = "";
 
     [Tooltip("关掉就不画石台方块（美术图里已经有石头时用）")]
     public bool showBody = true;
@@ -275,8 +277,8 @@ public class EventAltar : InteractableBase
             if (collectOnly)
             {
                 // 没完成前置事件时：不出字、也不能拿（silentWhileLocked 默认开）
-                bool unlocked = string.IsNullOrEmpty(requireClearedEventId)
-                                || GameProgress.Ensure().IsEventCleared(requireClearedEventId);
+                string needEv = !string.IsNullOrEmpty(collectRequireEventId) ? collectRequireEventId : requireClearedEventId;
+                bool unlocked = string.IsNullOrEmpty(needEv) || GameProgress.Ensure().IsEventCleared(needEv);
                 if (!unlocked)
                 {
                     if (floatCanvas != null) floatCanvas.gameObject.SetActive(false);
