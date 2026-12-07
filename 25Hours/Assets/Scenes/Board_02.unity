@@ -1935,10 +1935,10 @@ MonoBehaviour:
   skills: []
   returnScene: Event_01
   rewards:
-  - itemId: item_reward_b02
+  - itemId: item_reward_b021
     itemName: "\u653E\u7EB5\u4E4B\u5076"
     count: 1
-  - itemId: item_reward_b02
+  - itemId: item_reward_b022
     itemName: "\u8282\u5236\u7684\u788E\u7247"
     count: 1
   avatarSprite: {fileID: 21300000, guid: 66ea56d65f3d1f140998a480c23ee002, type: 3}

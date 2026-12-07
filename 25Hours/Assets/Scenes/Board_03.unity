@@ -7414,10 +7414,10 @@ MonoBehaviour:
   skills: []
   returnScene: Event_01
   rewards:
-  - itemId: item_reward_b03
+  - itemId: item_reward_b031
     itemName: "\u541D\u556C\u4E4B\u5076"
     count: 1
-  - itemId: item_reward_b03
+  - itemId: item_reward_b032
     itemName: "\u6177\u6168\u7684\u788E\u7247"
     count: 1
   avatarSprite: {fileID: 21300000, guid: 66ea56d65f3d1f140998a480c23ee002, type: 3}

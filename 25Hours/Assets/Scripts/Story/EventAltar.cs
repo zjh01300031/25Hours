@@ -637,11 +637,25 @@ bool offered = false;
 
 
     /// <summary>把背包里第 index 件东西放上石台；成功返回 true。</summary>
+
+    /// <summary>item_doll_1 与 item_relic_1 视为同一件人偶：比较结尾编号。</summary>
+    static bool SameDoll(string a, string b)
+    {
+        if (a == b) return true;
+        if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b)) return false;
+        string da = System.Text.RegularExpressions.Regex.Match(a, "(\\d+)$").Value;
+        string db = System.Text.RegularExpressions.Regex.Match(b, "(\\d+)$").Value;
+        if (da.Length == 0 || db.Length == 0) return false;
+        bool aDoll = a.Contains("doll") || a.Contains("relic");
+        bool bDoll = b.Contains("doll") || b.Contains("relic");
+        return aDoll && bDoll && da == db;
+    }
+
     public bool TryPlace(string id)
     {
         if (string.IsNullOrEmpty(id)) return false;
         string need = GuessRequiredItem();
-        bool rightOne = string.IsNullOrEmpty(need) || id == need;
+        bool rightOne = string.IsNullOrEmpty(need) || id == need || SameDoll(id, need);
 
         if (!rightOne)
         {
@@ -654,12 +668,13 @@ bool offered = false;
         string name = gp.ItemName(id);
         var sprite = ItemIcons.Load(id);
 
-        // 只「放上去」，不从背包拿走：棋盘入口还要用这件人偶
+        // 人偶嵌进石台后从背包消失（棋盘里用的是 BoardSession 传过去的外观）
+        gp.RemoveItem(id, 1);
         gp.Save();
         tookItem = true;
 
         BoardSession.Set(id, name, sprite);
-        Debug.Log("[祭台] 放上 " + id + "（" + name + "），背包保留 " + gp.ItemCount(id) + " 件（不消耗）");
+        Debug.Log("[祭台] 放上 " + id + "（" + name + "），背包剩 " + gp.ItemCount(id) + " 件");
         Toast("放上去了：" + name);
 
         if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
