@@ -692,10 +692,17 @@ bool offered = false;
             Debug.Log("[祭台] 空格确认 idx=" + idx + " 背包里可选 " + pickIds.Count + " 件");
             if (pickIds.Count > idx)
             {
-                if (!TryPlace(pickIds[idx])) { cursor = -1; return; }
+                if (!TryPlace(pickIds[idx]))
+                {
+                    Debug.Log("[祭台] 放入失败，面板保持打开（等玩家换一件或 Esc 取消）");
+                    cursor = -1;
+                    return;
+                }
             }
             cursor = -1;
             CloseOffer();          // 放上去就关面板，跟不跟 Esc 无关
+            Toast("已放入，正在进入棋盘…");
+            Debug.Log("[祭台] 已关闭投物面板，准备切场景 " + targetScene);
         }
     }
 
