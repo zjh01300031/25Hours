@@ -804,6 +804,22 @@ bool offered = false;
             cursor = -1;
             CloseOffer();          // 放上去就关面板，跟不跟 Esc 无关
             Debug.Log("[祭台] 已关闭投物面板，准备切场景 " + targetScene);
+
+            // 直接在这里切场景：不再等协程，避免"面板关了但没走"的任何可能
+            if (!string.IsNullOrEmpty(targetScene) && !SceneFade.Busy)
+            {
+                InputGate.Blocked = false;
+                var pl = FindObjectOfType<ShelterPlayer>();
+                if (pl != null) { pl.InputEnabled = true; pl.AutoMove = 0f; }
+                var td = FindObjectOfType<TopDownPlayer>();
+                if (td != null) td.inputEnabled = true;
+                GameProgress.Ensure().SetFlag(doneFlag);
+                done = true;
+                GameProgress.SetReturnPoint((Vector2)transform.position + new Vector2(0.9f, 0f),
+                                            UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+                Debug.Log("[祭台] 面板内直接切场景 " + targetScene);
+                SceneFade.FadeTo(targetScene, 0.15f, 0.15f, 0.6f);
+            }
         }
     }
 
