@@ -263,8 +263,6 @@ public class EventAltar : InteractableBase
             MakeFloatText();
             floatText.text = string.IsNullOrEmpty(doneLine) ? approachLine : doneLine;
             floatCanvas.gameObject.SetActive(near && !string.IsNullOrEmpty(floatText.text));
-            if (floatCanvas.gameObject.activeSelf)
-                floatCanvas.transform.position = transform.position + new Vector3(0f, floatOffsetY, 0f);
             return;
         }
 
