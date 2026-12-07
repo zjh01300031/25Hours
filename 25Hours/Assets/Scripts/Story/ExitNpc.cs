@@ -28,7 +28,7 @@ public class ExitNpc : MonoBehaviour
     public float autoRadius = 2.2f;
 
     SpriteRenderer sr;
-    bool busy, fired, loggedBusy;
+    bool busy, fired, loggedBusy, loggedLocked;
 
     void Start()
     {
@@ -56,13 +56,23 @@ public class ExitNpc : MonoBehaviour
     {
         if (busy || fired) return;
         var gp = GameProgress.Ensure();
+        // 调试：F9 无视条件直接触发，用来验证演出
+        if (Input.GetKeyDown(KeyCode.F9))
+        {
+            Debug.Log("[归处] F9 手动触发");
+            StartCoroutine(Run(FindObjectOfType<ShelterPlayer>()));
+            return;
+        }
+
         bool open = string.IsNullOrEmpty(requiredEventId) || gp.IsEventCleared(requiredEventId);
 
         // 没解锁时完全看不见
         if (sr != null && sr.enabled != open) sr.enabled = open;
-        if (!open && Time.frameCount % 120 == 0)
-            Debug.Log("[归处] 还没解锁：需要 " + requiredEventId + " 通关（当前=" +
-                      GameProgress.Ensure().IsEventCleared(requiredEventId) + "）");
+        if (!open && !loggedLocked)
+        {
+            loggedLocked = true;
+            Debug.Log("[归处] 还没解锁（只提示一次）：需要 " + requiredEventId + " 通关");
+        }
         if (!open) return;
         if (PanelBusy())
         {
