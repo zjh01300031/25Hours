@@ -259,6 +259,17 @@ public class InventoryUI : MonoBehaviour
             new Color(0.72f, 0.75f, 0.8f), font, new Vector2(680f, 34f), new Vector2(0f, -220f));
     }
 
+    static bool SameDoll(string a, string b)
+    {
+        if (a == b) return true;
+        if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b)) return false;
+        if (!(a.Contains("doll") || a.Contains("relic"))) return false;
+        if (!(b.Contains("doll") || b.Contains("relic"))) return false;
+        string da = System.Text.RegularExpressions.Regex.Match(a, "(\\d+)$").Value;
+        string db = System.Text.RegularExpressions.Regex.Match(b, "(\\d+)$").Value;
+        return da.Length > 0 && da == db;
+    }
+
     void Rebuild()
     {
         ids.Clear();
@@ -269,6 +280,14 @@ public class InventoryUI : MonoBehaviour
         foreach (var pair in progress.Items)
         {
             if (pair.Value <= 0) continue;
+
+            // item_doll_1 与 item_relic_1 视为同一件：只显示一行，数量相加
+            int same = -1;
+            for (int i = 0; i < ids.Count; i++)
+                if (SameDoll(ids[i], pair.Key)) { same = i; break; }
+
+            if (same >= 0) { counts[same] += pair.Value; continue; }
+
             ids.Add(pair.Key);
             names.Add(progress.ItemName(pair.Key));
             counts.Add(pair.Value);
