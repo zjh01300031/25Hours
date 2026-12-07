@@ -210,7 +210,10 @@ public class EventAltar : InteractableBase
         var progress = GameProgress.Ensure();
         if (done) yield break;
         if (!string.IsNullOrEmpty(requireClearedEventId) && !progress.IsEventCleared(requireClearedEventId)) yield break;
-        if (!string.IsNullOrEmpty(doneFlag) && progress.HasFlag(doneFlag)) yield break;
+        string guardFlag = collectOnly
+            ? (string.IsNullOrEmpty(collectItemId) ? doneFlag : "collect_" + collectItemId)
+            : doneFlag;
+        if (!string.IsNullOrEmpty(guardFlag) && progress.HasFlag(guardFlag)) yield break;
 
         if (giveBeforeDialogue && !string.IsNullOrEmpty(giveItemId))
         {
@@ -436,6 +439,7 @@ public class EventAltar : InteractableBase
 
     void Collect()
     {
+        Debug.Log("[收集点] 开始收集 " + collectItemId + " / " + collectItemName);
         var gp = GameProgress.Ensure();
         gp.AddItem(collectItemId, 1, collectItemName);
         gp.SetFlag(string.IsNullOrEmpty(collectItemId) ? doneFlag : "collect_" + collectItemId);
