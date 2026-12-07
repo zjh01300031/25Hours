@@ -230,6 +230,7 @@ public class EventAltar : InteractableBase
     }
 
     static bool loggedUpdateError;
+    static EventAltar sPanelOwner;   // 同一时刻只允许一块祭台开面板
 
     void Update()
     {
@@ -250,6 +251,7 @@ public class EventAltar : InteractableBase
     void UpdateCore()
     {
         // 面板永远优先：只要面板开着，就必须能按 W/S/空格/Esc，不受 done/Locked 影响
+        if (sPanelOwner != null && sPanelOwner != this) return;   // 别的祭台面板开着，谁都不许抢
         if (offering) { UpdateOffer(); return; }
         if (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) { UpdateChoice(); return; }
 
@@ -557,6 +559,7 @@ bool offered = false;
 
     void OpenChoice(AltarOption[] arr, int count)
     {
+        sPanelOwner = this;
         AnyPanelOpen = true;
         if (choiceCanvas == null) BuildChoice(count);
         choiceTitleText.text = choiceTitle;
@@ -595,6 +598,12 @@ bool offered = false;
 
     // ---------------- 投物面板 ----------------
     void OpenOffer()
+    {
+        sPanelOwner = this;
+        OpenOfferBody();
+    }
+
+    void OpenOfferBody()
     {
         AnyPanelOpen = true;
         if (offerCanvas == null) BuildOffer();
@@ -720,6 +729,7 @@ bool offered = false;
 
     void CloseOffer()
     {
+        if (sPanelOwner == this) sPanelOwner = null;
         AnyPanelOpen = false;
         offering = false;
         if (offerCanvas != null) offerCanvas.gameObject.SetActive(false);
