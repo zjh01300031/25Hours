@@ -480,17 +480,18 @@ bool offered = false;
         sRunning = false;
         if (offered)
         {
-            // 放上去之后不再要求再按一次空格：用浮条显示一句，1 秒后直接进棋盘
-            if (!string.IsNullOrEmpty(offerText) && ShelterHUD.Instance != null)
-                Toast(offerText);
-            yield return null;   // 投完立刻走，不等
+            // 投对了就什么都不说，直接进棋盘（不要浮字、不要 Toast）
+            yield return null;
+            InputGate.Blocked = false;                 // 切场景前把输入放开，进去就能动
+            if (player != null) player.InputEnabled = true;
+            if (top != null) top.inputEnabled = true;
             GameProgress.Ensure().SetFlag(doneFlag);
             done = true;
             // 记下"回来时站在祭台旁边"，下一次进这个场景就不再回出生点
             GameProgress.SetReturnPoint((Vector2)transform.position + new Vector2(0.9f, 0f),
                                         UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
             Debug.Log("[祭台] 准备切场景 " + targetScene + " canLoad=" + Application.CanStreamedLevelBeLoaded(targetScene));
-            SceneFade.FadeTo(targetScene, 0.5f, 0.5f, 0.8f);
+            SceneFade.FadeTo(targetScene, 0.15f, 0.15f, 0.6f);
             yield break;
         }
 
@@ -791,7 +792,6 @@ bool offered = false;
             }
             cursor = -1;
             CloseOffer();          // 放上去就关面板，跟不跟 Esc 无关
-            Toast("已放入，正在进入棋盘…");
             Debug.Log("[祭台] 已关闭投物面板，准备切场景 " + targetScene);
         }
     }
