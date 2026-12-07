@@ -73,8 +73,19 @@ public class TopDownPlayer : MonoBehaviour
         return new Vector2(x, y);
     }
 
+    float logT;
+
     void Update()
     {
+        logT += Time.unscaledDeltaTime;
+        if (logT > 1.5f)
+        {
+            logT = 0f;
+            if (!inputEnabled || InputGate.Blocked)
+                Debug.Log("[俯视玩家] 动不了：inputEnabled=" + inputEnabled + " 总锁=" + InputGate.Blocked +
+                          " 位置=" + transform.position);
+        }
+
         bool canMove = inputEnabled && !InputGate.Blocked;
         input = canMove ? ReadInput() : Vector2.zero;
         if (input.sqrMagnitude > 1f) input.Normalize();
