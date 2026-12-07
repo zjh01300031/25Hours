@@ -40,6 +40,7 @@ public class AppBoot : MonoBehaviour
 
                 // 每次换场景都把「输入总锁」复位：从棋盘 / 对话里回来不会卡死在锁住的状态
                 InputGate.Blocked = false;
+                Time.timeScale = 1f;      // 棋盘通关可能把时间停住，换场景一定恢复
 
                 // 静态的「面板开着」标记也要复位：上一场景的对话没关就切场景，标记会一直是 true
                 ResetStaticFlags();

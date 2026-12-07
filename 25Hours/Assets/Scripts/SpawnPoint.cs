@@ -24,6 +24,16 @@ public class SpawnPoint : MonoBehaviour
         else enabled = false;   // 稳定后就不管了
     }
 
+    /// <summary>把落点吸到"地面碰撞体上方"，避免出生在地板里面动不了</summary>
+    static Vector2 SnapToGround(Vector2 p, float halfHeight)
+    {
+        var hit = Physics2D.Raycast(new Vector2(p.x, p.y + 4f), Vector2.down, 12f);
+        if (hit.collider == null) return p;
+        var ny = hit.point.y + halfHeight + 0.05f;
+        if (Mathf.Abs(ny - p.y) > 6f) return p;
+        return new Vector2(p.x, ny);
+    }
+
     public void Apply()
     {
         if (player == null)
@@ -45,6 +55,7 @@ public class SpawnPoint : MonoBehaviour
             // 夹到有地面的范围内，避免站在背景图外面
             back.x = Mathf.Clamp(back.x, clampMinX, clampMaxX);
 
+            back = SnapToGround(back, 0.72f);
             var rb0 = player.GetComponent<Rigidbody2D>();
             if (rb0 != null) { rb0.velocity = Vector2.zero; rb0.position = back; }
             player.position = back;
@@ -57,9 +68,10 @@ public class SpawnPoint : MonoBehaviour
         var sp = player.GetComponent<ShelterPlayer>();
         if (sp != null) sp.spawnPoint = transform.position;   // 掉下去重生也用它
 
+        var landing = SnapToGround(transform.position, 0.72f);
         var rb = player.GetComponent<Rigidbody2D>();
-        if (rb != null) { rb.velocity = Vector2.zero; rb.position = transform.position; }
-        player.position = transform.position;
+        if (rb != null) { rb.velocity = Vector2.zero; rb.position = landing; }
+        player.position = landing;
     }
 
     void OnDrawGizmos()
