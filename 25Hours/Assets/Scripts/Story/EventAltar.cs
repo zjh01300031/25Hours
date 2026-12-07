@@ -406,12 +406,15 @@ public class EventAltar : InteractableBase
         if (collectOnly)
         {
             if (floatCanvas != null) floatCanvas.gameObject.SetActive(near);
-            bool key = Input.GetKeyDown(KeyCode.Space)
-                    || Input.GetKeyDown(KeyCode.Return)
-                    || Input.GetKeyDown(KeyCode.KeypadEnter)
-                    || Input.GetKeyDown(KeyCode.E);
-            if (near && key) Debug.Log("[收集点] 按键命中 " + name + " busy=" + busy + " sRunning=" + sRunning);
-            if (near && !busy && !sRunning && key) Collect();
+            bool space = Input.GetKeyDown(KeyCode.Space) ||
+                         Input.GetKeyDown(KeyCode.Return) ||
+                         Input.GetKeyDown(KeyCode.KeypadEnter) ||
+                         Input.GetKeyDown(KeyCode.E);
+            if (near && space && KeyGuard.SpaceFree && KeyGuard.TakeSpace())
+            {
+                Debug.Log("[收集点] 抢到空格 " + name + " busy=" + busy + " sRunning=" + sRunning);
+                if (!busy && !sRunning) Collect();
+            }
             return;
         }
 
