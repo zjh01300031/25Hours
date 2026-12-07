@@ -760,10 +760,14 @@ bool offered = false;
 
         if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
 
-        // 最后一道保险：东西确实放进去了，就直接切场景，不等面板/协程
+        // 关键：先把面板关掉（含其它祭台的面板），否则面板挡着会让人觉得"没反应"
         if (!collectOnly)
         {
-            CloseAllPanels(this);
+            cursor = -1;
+            offering = false;                 // 协程里的 while (offering) 立刻结束
+            CloseOffer();                     // 只关自己的
+            CloseAllPanels(this);             // 再把场上所有祭台面板一起关
+            Debug.Log("[祭台] 投物成功 → 已关闭所有面板");
         }
 
         if (!collectOnly && !string.IsNullOrEmpty(targetScene))
