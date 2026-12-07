@@ -206,7 +206,7 @@ MonoBehaviour:
   doneLine: "\u51F9\u69FD\u91CC\u5DF2\u7ECF\u653E\u8FDB\u4E1C\u897F\u4E86\u3002"
   reenterLine: 
   brokenLines: []
-  targetScene: Board_01
+  targetScene: 
   boardEventId: board_01
   doneFlag: event_altar_done
   detectRadius: 0.1
