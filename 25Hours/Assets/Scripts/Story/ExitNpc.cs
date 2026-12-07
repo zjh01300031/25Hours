@@ -1,0 +1,119 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+/// 事件一里的一块「归处」：棋盘三通了以后自动亮起来，
+/// 玩家走过去就自动说两句话，然后送回第 0 层。
+public class ExitNpc : MonoBehaviour
+{
+    [Header("条件")]
+    [Tooltip("这块棋盘打完之后才出现/生效")]
+    public string requiredEventId = "board_03";
+
+    [Header("台词")]
+    public string speaker = "旁白";
+    [TextArea(1, 3)] public string[] lines = new string[]
+    {
+        "藤蔓退开了。",
+        "来时的路，忽然变得很清楚。",
+    };
+
+    [Header("回哪去")]
+    public string fadeTo = "Shelter_L0";
+    public string doneFlag = "event01_left";
+
+    [Header("外观")]
+    public Color color = new Color(1f, 0.86f, 0.45f, 1f);
+    public Vector2 size = new Vector2(1.3f, 3.2f);
+    public float autoRadius = 2.2f;
+
+    SpriteRenderer sr;
+    bool busy, fired, loggedBusy;
+
+    void Start()
+    {
+        Debug.Log("[归处] ExitNpc Start " + gameObject.name + " required=" + requiredEventId);
+    }
+
+    void Awake()
+    {
+        sr = GetComponentInChildren<SpriteRenderer>();
+        if (sr == null)
+        {
+            var go = new GameObject("图");
+            go.transform.SetParent(transform, false);
+            sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4),
+                                      new Vector2(0.5f, 0.5f), 4f, 0, SpriteMeshType.FullRect);
+        }
+        sr.color = color;
+        sr.sortingOrder = 6;
+        sr.transform.localScale = size;
+        sr.transform.localPosition = new Vector3(0f, size.y * 0.5f, 0f);
+    }
+
+    void Update()
+    {
+        if (busy || fired) return;
+        var gp = GameProgress.Ensure();
+        bool open = string.IsNullOrEmpty(requiredEventId) || gp.IsEventCleared(requiredEventId);
+
+        // 没解锁时完全看不见
+        if (sr != null && sr.enabled != open) sr.enabled = open;
+        if (!open) return;
+        if (PanelBusy())
+        {
+            if (!loggedBusy)
+            {
+                loggedBusy = true;
+                Debug.Log("[归处] 被面板挡住：锁=" + InputGate.Blocked + " 对话=" + ShelterDialogue.IsOpen +
+                          " 背包=" + InventoryUI.IsOpen + " 选项=" + ChoiceUI.IsOpen +
+                          " 入口=" + BoardGate.IsOpen + " 暂停=" + PauseMenu.IsOpen);
+            }
+            return;
+        }
+
+        var p = FindObjectOfType<ShelterPlayer>();
+        if (p == null) return;
+        if (Vector2.Distance(p.transform.position, transform.position) > autoRadius) return;
+
+        StartCoroutine(Run(p));
+    }
+
+    bool PanelBusy()
+    {
+        return InputGate.Blocked || ShelterDialogue.IsOpen || InventoryUI.IsOpen
+            || ChoiceUI.IsOpen || BoardGate.IsOpen || PauseMenu.IsOpen;
+    }
+
+    IEnumerator Run(ShelterPlayer p)
+    {
+        busy = true;
+        InputGate.Blocked = true;
+        if (p != null) p.InputEnabled = false;
+        var t = FindObjectOfType<TopDownPlayer>();
+        if (t != null) t.inputEnabled = false;
+
+        if (lines != null && lines.Length > 0 && ShelterDialogue.Instance != null)
+        {
+            ShelterDialogue.Instance.Show(speaker, lines);
+            while (ShelterDialogue.IsOpen) yield return null;
+            yield return new WaitForSeconds(0.15f);
+        }
+        Finish();
+    }
+
+    void Finish()
+    {
+        fired = true;
+        busy = false;
+        GameProgress.Ensure().SetFlag(doneFlag);
+        InputGate.Blocked = false;
+        var p = FindObjectOfType<ShelterPlayer>();
+        if (p != null) p.InputEnabled = true;
+        var t = FindObjectOfType<TopDownPlayer>();
+        if (t != null) t.inputEnabled = true;
+        Debug.Log("[归处] 送回 " + fadeTo);
+        if (!string.IsNullOrEmpty(fadeTo)) SceneFade.FadeToForced(fadeTo);
+    }
+}

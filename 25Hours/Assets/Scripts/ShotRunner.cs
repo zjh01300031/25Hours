@@ -61,6 +61,43 @@ public class ShotRunner : MonoBehaviour
             yield return null;
         }
 
+        // 场景重载后 GameProgress 可能重建，这里再补一次通关标记
+        if (!string.IsNullOrEmpty(mc))
+        {
+            var gp2 = GameProgress.Ensure();
+            foreach (var id in mc.Split(','))
+                if (!string.IsNullOrEmpty(id)) gp2.MarkEventCleared(id.Trim());
+            Debug.Log("[测试] 重载后再次标记通关 " + mc);
+        }
+
+        // -teleport x,y：把玩家挪到指定点（探针用）
+        string tp = Arg("-teleport");
+        if (!string.IsNullOrEmpty(tp))
+        {
+            var parts = tp.Split(',');
+            if (parts.Length == 2)
+            {
+                float tx = float.Parse(parts[0]), ty = float.Parse(parts[1]);
+                yield return null; yield return null;
+                Transform who = null;
+                var pl = UnityEngine.Object.FindObjectOfType<ShelterPlayer>();
+                if (pl != null) who = pl.transform;
+                if (who == null)
+                {
+                    var tdp = UnityEngine.Object.FindObjectOfType<TopDownPlayer>();
+                    if (tdp != null) who = tdp.transform;
+                }
+                if (who != null)
+                {
+                    var rb = who.GetComponent<Rigidbody2D>();
+                    who.position = new Vector3(tx, ty, 0f);
+                    if (rb != null) rb.position = new Vector2(tx, ty);
+                    Debug.Log("[遥测] 玩家移动到 " + tx + "," + ty + "（" + who.name + "）");
+                }
+            }
+        }
+
+
 
         // -bag：塞三个人偶并打开背包，用来截背包图
         if (!string.IsNullOrEmpty(Arg("-bag")))
