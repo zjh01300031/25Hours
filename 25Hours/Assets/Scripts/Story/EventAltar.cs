@@ -44,6 +44,9 @@ public class EventAltar : InteractableBase
     [Header("收束对话之后的选项（也为空则直接投物）")]
     public AltarOption[] afterOptions = new AltarOption[0];
     AltarOption[] activeOptions;
+
+    /// <summary>选项/投物面板是否正开着（玩家交互层要看它，别抢空格）</summary>
+    public static bool AnyPanelOpen { get; private set; }
     bool choiceIsLegacy;
     [TextArea(1, 3)] public string[] replyA = new string[]
     {
@@ -469,6 +472,7 @@ public class EventAltar : InteractableBase
 
     void OpenChoice(AltarOption[] arr, int count)
     {
+        AnyPanelOpen = true;
         if (choiceCanvas == null) BuildChoice(count);
         choiceTitleText.text = choiceTitle;
         for (int i = 0; i < optionRows.Count; i++)
@@ -507,6 +511,7 @@ public class EventAltar : InteractableBase
     // ---------------- 投物面板 ----------------
     void OpenOffer()
     {
+        AnyPanelOpen = true;
         if (offerCanvas == null) BuildOffer();
         RebuildPickList();
 
@@ -623,6 +628,7 @@ public class EventAltar : InteractableBase
 
     void CloseOffer()
     {
+        AnyPanelOpen = false;
         offering = false;
         if (offerCanvas != null) offerCanvas.gameObject.SetActive(false);
     }
@@ -731,6 +737,7 @@ public class EventAltar : InteractableBase
         RuntimeUI.Label(choicePanel, "提示", "W / S 选择　空格 确定", 22, TextAnchor.MiddleCenter,
             new Color(0.6f, 0.62f, 0.66f, 1f), UiFont(), new Vector2(700f, 40f), new Vector2(0f, -h * 0.5f + 34f));
         choiceCanvas.gameObject.SetActive(false);
+        AnyPanelOpen = false;
     }
 
     void BuildOffer()

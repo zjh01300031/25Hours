@@ -27,7 +27,8 @@ public class ShelterInteractor : MonoBehaviour
             if (current != null) current.SetHighlight(true);
         }
 
-        bool dialogueOpen = ShelterDialogue.IsOpen || ChoiceUI.IsOpen || InventoryUI.IsOpen || BoardGate.IsOpen;
+        bool dialogueOpen = ShelterDialogue.IsOpen || ChoiceUI.IsOpen || InventoryUI.IsOpen ||
+                            BoardGate.IsOpen || EventAltar.AnyPanelOpen || PauseMenu.IsOpen;
         string prompt = (current == null || dialogueOpen || !current.CanShowPrompt) ? null : current.PromptText;
         if (prompt != lastPrompt)
         {
