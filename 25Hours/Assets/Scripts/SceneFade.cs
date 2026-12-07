@@ -116,6 +116,12 @@ public class Fader : MonoBehaviour
         yield return FadeTo(0f, fadeIn);
         curtain.raycastTarget = false;
         Busy = false;
+
+        // 转场收尾：把输入彻底放出来（黑幕期间是故意挡住的，别让它延续到新场景）
+        InputGate.Blocked = false;
+        foreach (var sp in Object.FindObjectsOfType<ShelterPlayer>()) sp.InputEnabled = true;
+        foreach (var tp in Object.FindObjectsOfType<TopDownPlayer>()) tp.inputEnabled = true;
+        Debug.Log("[Fade] 转场完成，输入已放开");
     }
 
     IEnumerator FadeTo(float target, float duration)
