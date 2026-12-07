@@ -27,11 +27,17 @@ public class SpawnPoint : MonoBehaviour
     /// <summary>把落点吸到"地面碰撞体上方"，避免出生在地板里面动不了</summary>
     static Vector2 SnapToGround(Vector2 p, float halfHeight)
     {
-        var hit = Physics2D.Raycast(new Vector2(p.x, p.y + 4f), Vector2.down, 12f);
-        if (hit.collider == null) return p;
-        var ny = hit.point.y + halfHeight + 0.05f;
-        if (Mathf.Abs(ny - p.y) > 6f) return p;
-        return new Vector2(p.x, ny);
+        // 只在点位附近、且朝着"脚下"的碰撞体上落地；不要被上方的墙/天花板吸走
+        var hits = Physics2D.RaycastAll(new Vector2(p.x, p.y + 1.0f), Vector2.down, 4f);
+        float best = float.NegativeInfinity;
+        foreach (var h in hits)
+        {
+            if (h.collider == null || h.collider.isTrigger) continue;
+            if (h.normal.y < 0.6f) continue;                 // 只认"朝上"的面
+            if (h.point.y > best) best = h.point.y;
+        }
+        if (best == float.NegativeInfinity) return p;
+        return new Vector2(p.x, best + halfHeight + 0.05f);
     }
 
     public void Apply()
