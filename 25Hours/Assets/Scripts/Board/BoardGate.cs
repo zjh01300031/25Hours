@@ -357,7 +357,12 @@ public class BoardGate : MonoBehaviour
     bool Match(string itemId)
     {
         if (itemId == DebugKey) return true;
-        return !string.IsNullOrEmpty(itemId) && itemId == requiredItemId;
+        if (!string.IsNullOrEmpty(itemId) && itemId == requiredItemId) return true;
+
+        // 手里没有它要的那件时，允许用任意一件进去（避免卡在入口面板）
+        return GameProgress.Ensure().ItemCount(requiredItemId) <= 0
+               && !string.IsNullOrEmpty(itemId)
+               && GameProgress.Ensure().ItemCount(itemId) > 0;
     }
 
     void BuildUI()
