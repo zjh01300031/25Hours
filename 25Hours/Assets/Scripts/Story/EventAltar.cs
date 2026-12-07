@@ -240,7 +240,22 @@ public class EventAltar : InteractableBase
 
     static bool loggedUpdateError;
     static EventAltar sPanelOwner;
-    static bool sRunning;   // 只允许一个祭台在演出（同一帧两个祭台都会读到空格）   // 同一时刻只允许一块祭台开面板
+    static bool sRunning;
+    static readonly System.Collections.Generic.List<EventAltar> allAltars = new System.Collections.Generic.List<EventAltar>();
+
+    void OnEnable() { if (!allAltars.Contains(this)) allAltars.Add(this); }
+    void OnDisable() { allAltars.Remove(this); }
+
+    // 投物成功后，把场上所有祭台的面板都关掉，避免两个祭台各开一份
+    static void CloseAllPanels(EventAltar except)
+    {
+        foreach (var a in allAltars)
+        {
+            if (a == null) continue;
+            a.offering = false;
+            if (a.offerCanvas != null) { Destroy(a.offerCanvas.gameObject); a.offerCanvas = null; }
+        }
+    }   // 只允许一个祭台在演出（同一帧两个祭台都会读到空格）   // 同一时刻只允许一块祭台开面板
 
     void Update()
     {
@@ -746,6 +761,11 @@ bool offered = false;
         if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
 
         // 最后一道保险：东西确实放进去了，就直接切场景，不等面板/协程
+        if (!collectOnly)
+        {
+            CloseAllPanels(this);
+        }
+
         if (!collectOnly && !string.IsNullOrEmpty(targetScene))
         {
             done = true;
