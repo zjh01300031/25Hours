@@ -230,7 +230,8 @@ public class EventAltar : InteractableBase
     }
 
     static bool loggedUpdateError;
-    static EventAltar sPanelOwner;   // 同一时刻只允许一块祭台开面板
+    static EventAltar sPanelOwner;
+    static bool sRunning;   // 只允许一个祭台在演出（同一帧两个祭台都会读到空格）   // 同一时刻只允许一块祭台开面板
 
     void Update()
     {
@@ -267,7 +268,7 @@ public class EventAltar : InteractableBase
             floatCanvas.gameObject.SetActive(near && !string.IsNullOrEmpty(floatText.text));
 
             // 投过但棋盘没打通：还能再按一次，重新走一遍投物（不用退出重进）
-            if (near && !busy && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
+            if (near && !busy && !sRunning && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
             {
                 var p2 = NearestPlayer();
                 if (p2 != null) StartCoroutine(Run(p2));
@@ -309,7 +310,7 @@ public class EventAltar : InteractableBase
             if (floatText != null) floatText.text = approachLine;
         }
 
-        if (near && !busy && !ShelterDialogue.IsOpen && Input.GetKeyDown(KeyCode.Space))
+        if (near && !busy && !sRunning && !ShelterDialogue.IsOpen && Input.GetKeyDown(KeyCode.Space))
         {
             StartCoroutine(Run(FindObjectOfType<ShelterPlayer>()));
         }
@@ -335,7 +336,7 @@ public class EventAltar : InteractableBase
 
     void InteractBody(ShelterPlayer player)
     {
-        if (done || busy) return;
+        if (done || busy || sRunning) return;
         StartCoroutine(Run(player));
     }
 
@@ -360,6 +361,7 @@ public class EventAltar : InteractableBase
         if (choiceCanvas != null) choiceCanvas.gameObject.SetActive(false);
 
         busy = true;
+        sRunning = true;
         InputGate.Blocked = true;
         if (player != null) player.InputEnabled = false;
         var top = FindObjectOfType<TopDownPlayer>();
@@ -433,6 +435,7 @@ bool offered = false;
         offered = tookItem;
         Debug.Log("[祭台] 投物面板结束，offered=" + offered + " 目标场景=" + targetScene);
 
+        sRunning = false;
         if (offered)
         {
             // 放上去之后不再要求再按一次空格：用浮条显示一句，1 秒后直接进棋盘
@@ -752,7 +755,8 @@ bool offered = false;
         if (sPanelOwner == this) sPanelOwner = null;
         AnyPanelOpen = false;
         offering = false;
-        if (offerCanvas != null) offerCanvas.gameObject.SetActive(false);
+        if (offerCanvas != null) { Destroy(offerCanvas.gameObject); offerCanvas = null; }
+        if (choiceCanvas != null) { Destroy(choiceCanvas.gameObject); choiceCanvas = null; }
     }
 
     void RefreshOffer()
