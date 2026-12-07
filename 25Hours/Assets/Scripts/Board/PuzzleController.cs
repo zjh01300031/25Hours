@@ -274,7 +274,6 @@ public class PuzzleController : EventRoomBase
 
     void BuildBoard()
     {
-        HideStrayPreviewCanvases();
         cellArts = new CellArt[0];   // demo 版面不用格子贴图
         ApplyLayoutIfAny();
         AdoptEditorLayout();
