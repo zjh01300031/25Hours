@@ -695,7 +695,7 @@ bool offered = false;
                 if (!TryPlace(pickIds[idx])) { cursor = -1; return; }
             }
             cursor = -1;
-            CloseOffer();
+            CloseOffer();          // 放上去就关面板，跟不跟 Esc 无关
         }
     }
 

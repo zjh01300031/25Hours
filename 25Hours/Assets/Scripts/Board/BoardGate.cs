@@ -316,7 +316,15 @@ public class BoardGate : MonoBehaviour
 
         if (consumeItem) GameProgress.Ensure().RemoveItem(requiredItemId, 1);
         Close("「" + requiredItemName + "」嵌了进去");
-        PlayIntroThenGo();
+
+        // 放进去就立刻进棋盘：不再补一段演出/对话（原来要走完 introSlides 或按掉提示）
+        if (string.IsNullOrEmpty(boardScene))
+        {
+            Say("这块棋盘还在设计，先把人偶收着吧");
+            return;
+        }
+        InputGate.Blocked = false;
+        SceneFade.FadeTo(boardScene, 0.35f, 0.35f, 0.8f);
     }
 
     /// <summary>这件物品能不能投进这块棋盘：调试人偶永远可以，其它必须和 requiredItemId 完全一致。</summary>
