@@ -37,6 +37,14 @@ public class AppBoot : MonoBehaviour
                 PlayerPrefs.SetString("25h.prevScene", PlayerPrefs.GetString("25h.curScene", ""));
                 PlayerPrefs.SetString("25h.curScene", sc.name);
                 PlayerPrefs.Save();
+
+                // 每次换场景都把「输入总锁」复位：从棋盘 / 对话里回来不会卡死在锁住的状态
+                InputGate.Blocked = false;
+                var sp2 = UnityEngine.Object.FindObjectOfType<ShelterPlayer>();
+                if (sp2 != null) sp2.InputEnabled = true;
+                var tp2 = UnityEngine.Object.FindObjectOfType<TopDownPlayer>();
+                if (tp2 != null) tp2.inputEnabled = true;
+                Debug.Log("[AppBoot] 进入场景 " + sc.name + "，输入已复位");
             };
         }
 
