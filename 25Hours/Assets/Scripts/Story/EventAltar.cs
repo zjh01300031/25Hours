@@ -402,6 +402,13 @@ public class EventAltar : InteractableBase
             if (collectOnly && floatCanvas != null) floatCanvas.sortingOrder = 130;  // 压在暗场之上
         }
 
+        // 收集点改成"走过即拾取"：不再依赖空格，避免按键被别的东西吃掉
+        if (collectOnly)
+        {
+            if (near && !busy && !sRunning) Collect();
+            return;
+        }
+
         if (near && !busy && !sRunning && !ShelterDialogue.IsOpen && Input.GetKeyDown(KeyCode.Space))
         {
             BeginRun(FindObjectOfType<ShelterPlayer>());
