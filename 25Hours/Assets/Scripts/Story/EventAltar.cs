@@ -260,6 +260,9 @@ public class EventAltar : InteractableBase
 
     void UpdateCore()
     {
+        // 注意：sRunning 被异常吞掉时，这里兜底解锁，否则全场祭台都不响应
+        if (sRunning && !busy) sRunning = false;
+
         // 面板永远优先：只要面板开着，就必须能按 W/S/空格/Esc，不受 done/Locked 影响
         if (sPanelOwner != null && sPanelOwner != this) return;   // 别的祭台面板开着，谁都不许抢
         if (offering || (offerCanvas != null && offerCanvas.gameObject.activeSelf)) { UpdateOffer(); return; }
@@ -298,7 +301,7 @@ public class EventAltar : InteractableBase
             if (near && !busy && !sRunning && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
             {
                 var p2 = NearestPlayer();
-                if (p2 != null) StartCoroutine(Run(p2));
+                if (p2 != null) BeginRun(p2);
             }
             return;
         }
@@ -339,7 +342,7 @@ public class EventAltar : InteractableBase
 
         if (near && !busy && !sRunning && !ShelterDialogue.IsOpen && Input.GetKeyDown(KeyCode.Space))
         {
-            StartCoroutine(Run(FindObjectOfType<ShelterPlayer>()));
+            BeginRun(FindObjectOfType<ShelterPlayer>());
         }
     }
 
@@ -365,7 +368,7 @@ public class EventAltar : InteractableBase
     {
         if (done || busy || sRunning) return;
         if (collectOnly) { Collect(); return; }
-        StartCoroutine(Run(player));
+        BeginRun(player);
     }
 
     // Event_01 / Event_02 里没有 ShelterHUD，直接 Toast 会 NullReferenceException
@@ -391,6 +394,14 @@ public class EventAltar : InteractableBase
         Debug.Log("[收集点] 获得 " + collectItemId + "（" + collectItemName + "）");
         if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
         gameObject.SetActive(false);          // 拿走就消失
+    }
+
+    /// <summary>同步占住"正在演出"，再启动协程 —— 否则两个祭台同一帧都会通过检查。</summary>
+    void BeginRun(ShelterPlayer player)
+    {
+        if (sRunning) return;
+        sRunning = true;
+        StartCoroutine(Run(player));
     }
 
     IEnumerator Run(ShelterPlayer player)
