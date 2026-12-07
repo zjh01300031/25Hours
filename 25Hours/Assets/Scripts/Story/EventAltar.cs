@@ -102,6 +102,13 @@ public class EventAltar : InteractableBase
     [Tooltip("棋盘通关后，再与石台交互可以再进一次棋盘（重玩）")]
     public bool allowReenterAfterClear = false;
 
+    [Header("纯收集点（不投物、不切场景）")]
+    [Tooltip("勾上：靠近出字，按空格拿走一件东西，石台消失")]
+    public bool collectOnly;
+    public string collectItemId = "item_06";
+    public string collectItemName = "散落的碎片";
+    [TextArea(1, 2)] public string collectLine = "地上有一小片东西。";
+
     [Tooltip("关掉就不画石台方块（美术图里已经有石头时用）")]
     public bool showBody = true;
 
@@ -265,6 +272,15 @@ public class EventAltar : InteractableBase
             // 已经投过、但棋盘还没打通：靠近也要有提示，不然玩家不知道这里是什么
             MakeFloatText();
             floatText.text = string.IsNullOrEmpty(doneLine) ? approachLine : doneLine;
+            if (collectOnly)
+            {
+                if (floatText != null) floatText.text = collectLine;
+                if (floatCanvas != null) floatCanvas.gameObject.SetActive(near && !string.IsNullOrEmpty(collectLine));
+                if (near && !busy && !sRunning && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
+                    Collect();
+                return;
+            }
+
             floatCanvas.gameObject.SetActive(near && !string.IsNullOrEmpty(floatText.text));
 
             // 投过但棋盘没打通：还能再按一次，重新走一遍投物（不用退出重进）
@@ -337,6 +353,7 @@ public class EventAltar : InteractableBase
     void InteractBody(ShelterPlayer player)
     {
         if (done || busy || sRunning) return;
+        if (collectOnly) { Collect(); return; }
         StartCoroutine(Run(player));
     }
 
@@ -351,6 +368,18 @@ public class EventAltar : InteractableBase
             CenterHint.Show(msg);
             Debug.Log("[祭台] " + msg);
         }
+    }
+
+    void Collect()
+    {
+        var gp = GameProgress.Ensure();
+        gp.AddItem(collectItemId, 1, collectItemName);
+        gp.Save();
+        done = true;
+        Toast("获得：" + collectItemName);
+        Debug.Log("[收集点] 获得 " + collectItemId + "（" + collectItemName + "）");
+        if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
+        gameObject.SetActive(false);          // 拿走就消失
     }
 
     IEnumerator Run(ShelterPlayer player)
