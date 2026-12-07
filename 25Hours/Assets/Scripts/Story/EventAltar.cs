@@ -252,7 +252,7 @@ public class EventAltar : InteractableBase
     {
         // 面板永远优先：只要面板开着，就必须能按 W/S/空格/Esc，不受 done/Locked 影响
         if (sPanelOwner != null && sPanelOwner != this) return;   // 别的祭台面板开着，谁都不许抢
-        if (offering) { UpdateOffer(); return; }
+        if (offering || (offerCanvas != null && offerCanvas.gameObject.activeSelf)) { UpdateOffer(); return; }
         if (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) { UpdateChoice(); return; }
 
         bool near = InRange();
@@ -354,6 +354,11 @@ public class EventAltar : InteractableBase
 
     IEnumerator Run(ShelterPlayer player)
     {
+        // 上一次异常退出的残留面板先关掉，否则会叠出"关不掉的投物面板"
+        if (offerCanvas != null) offerCanvas.gameObject.SetActive(false);
+        offering = false;
+        if (choiceCanvas != null) choiceCanvas.gameObject.SetActive(false);
+
         busy = true;
         InputGate.Blocked = true;
         if (player != null) player.InputEnabled = false;
@@ -424,7 +429,7 @@ public class EventAltar : InteractableBase
 
 bool offered = false;
         OpenOffer();
-        while (offering) yield return null;
+        while (offerCanvas != null && offerCanvas.gameObject.activeSelf) yield return null;
         offered = tookItem;
         Debug.Log("[祭台] 投物面板结束，offered=" + offered + " 目标场景=" + targetScene);
 
