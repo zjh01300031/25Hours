@@ -8770,10 +8770,7 @@ MonoBehaviour:
   returnScene: Event_02
   rewards:
   - itemId: item_reward_b04
-    itemName: "\u5BD2\u9178\u7684\u4EBA\u5076"
-    count: 1
-  - itemId: item_reward_b04
-    itemName: "\u5927\u65B9\u7684\u788E\u7247"
+    itemName: 棋盘 4 的奖励
     count: 1
   avatarSprite: {fileID: 21300000, guid: 66ea56d65f3d1f140998a480c23ee002, type: 3}
   moveRepeat: 0.14
