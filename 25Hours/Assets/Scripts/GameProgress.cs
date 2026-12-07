@@ -324,4 +324,26 @@ public class GameProgress : MonoBehaviour
 
         return Instance;
     }
+
+    // ---------------- 进棋盘前记下"回来时站哪"（静态，跨场景有效） ----------------
+    static bool hasReturnPoint;
+    static Vector2 returnPoint;
+    static string returnScene;
+
+    public static void SetReturnPoint(Vector2 pos, string sceneName)
+    {
+        hasReturnPoint = true;
+        returnPoint = pos;
+        returnScene = sceneName;
+    }
+
+    /// <summary>当前场景有返回点就取走并返回 true（取走即清空）</summary>
+    public static bool ConsumeReturnPoint(string sceneName, out Vector2 pos)
+    {
+        pos = returnPoint;
+        if (!hasReturnPoint) return false;
+        bool match = string.IsNullOrEmpty(returnScene) || returnScene == sceneName;
+        hasReturnPoint = false;
+        return match;
+    }
 }

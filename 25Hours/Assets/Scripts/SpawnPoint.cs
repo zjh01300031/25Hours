@@ -35,6 +35,19 @@ public class SpawnPoint : MonoBehaviour
         }
         if (player == null) return;
 
+        // 从棋盘回来时用祭台旁边的位置，而不是场景里的出生点
+        Vector2 back;
+        if (GameProgress.ConsumeReturnPoint(gameObject.scene.name, out back))
+        {
+            var rb0 = player.GetComponent<Rigidbody2D>();
+            if (rb0 != null) { rb0.velocity = Vector2.zero; rb0.position = back; }
+            player.position = back;
+            var sp0 = player.GetComponent<ShelterPlayer>();
+            if (sp0 != null) sp0.spawnPoint = back;
+            Debug.Log("[出生点] 用棋盘返回点 " + back + "（场景 " + gameObject.scene.name + "）");
+            return;
+        }
+
         var sp = player.GetComponent<ShelterPlayer>();
         if (sp != null) sp.spawnPoint = transform.position;   // 掉下去重生也用它
 

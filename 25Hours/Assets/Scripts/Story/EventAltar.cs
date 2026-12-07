@@ -422,6 +422,9 @@ bool offered = false;
             yield return null;   // 投完立刻走，不等
             GameProgress.Ensure().SetFlag(doneFlag);
             done = true;
+            // 记下"回来时站在祭台旁边"，下一次进这个场景就不再回出生点
+            GameProgress.SetReturnPoint((Vector2)transform.position + new Vector2(0.9f, 0f),
+                                        UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
             Debug.Log("[祭台] 准备切场景 " + targetScene + " canLoad=" + Application.CanStreamedLevelBeLoaded(targetScene));
             SceneFade.FadeTo(targetScene, 0.5f, 0.5f, 0.8f);
             yield break;
