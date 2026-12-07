@@ -312,12 +312,26 @@ public class InventoryUI : MonoBehaviour
         }
     }
 
+    [Header("\u5728\u80cc\u5305\u91cc\u7528\u5B83\u5C31\u79BB\u5F00\u573A\u666F")]
+    public string leaveItemId = "item_horn_half";
+    public string leaveScene = "Shelter_L0";
+    [TextArea(1, 3)] public string leaveToast = "\u4F60\u628A\u5B83\u63E1\u5728\u624B\u91CC\uFF0C\u8D70\u5411\u51FA\u53E3\u3002";
+
     void Use(int i)
     {
         if (i < 0 || i >= ids.Count) return;
 
         string id = ids[i];
         string name = names[i];
+
+        // 0) 特殊道具：在背包里用它 = 离开这个场景
+        if (!string.IsNullOrEmpty(leaveItemId) && id == leaveItemId && !string.IsNullOrEmpty(leaveScene))
+        {
+            Close();
+            if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(leaveToast);
+            SceneFade.FadeTo(leaveScene, 0.6f, 0.8f, 1.1f);
+            return;
+        }
 
         // 1) 先看是不是「能开棋盘的收集物」
         if (boards != null)
