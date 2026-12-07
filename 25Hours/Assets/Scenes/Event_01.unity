@@ -3478,7 +3478,7 @@ MonoBehaviour:
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
   showApproachLine: 0
-  approachLine: 
+  approachLine: "\u9152\u676F"
   floatFontSize: 34
   floatTextHeight: 1.25
   floatTextWidth: 6
@@ -3527,7 +3527,7 @@ MonoBehaviour:
   returnSceneAfter: 
   allowReenterAfterClear: 0
   showBody: 1
-  brokenTitle: "\u7834\u788E\u7684\u86F9"
+  brokenTitle: "\u7834\u788E\u7684\u9152\u676F"
   reenterLine: "\u788E\u58F3\u8F7B\u8F7B\u78B0\u4E86\u4E00\u4E0B\uFF0C\u8DEF\u53C8\u4EAE\u8D77\u6765\u4E86\u3002"
   brokenLines:
   - "\u4F60\uFF1A\u79D8\u5BC6\u5462"
@@ -3587,8 +3587,8 @@ MonoBehaviour:
   displayName: "\u85E4\u8513\u7F20\u7ED5\u7684\u4E30\u88D5\u4E4B\u89D2"
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
-  showApproachLine: 0
-  approachLine: 
+  showApproachLine: 1
+  approachLine: "\u85E4\u8513\u7F20\u7ED5\u7684\u4E30\u88D5\u4E4B\u89D2"
   floatFontSize: 34
   floatTextHeight: 1.25
   floatTextWidth: 6

@@ -419,7 +419,7 @@ bool offered = false;
             // 放上去之后不再要求再按一次空格：用浮条显示一句，1 秒后直接进棋盘
             if (!string.IsNullOrEmpty(offerText) && ShelterHUD.Instance != null)
                 Toast(offerText);
-            yield return new WaitForSeconds(1.1f);
+            yield return null;   // 投完立刻走，不等
             GameProgress.Ensure().SetFlag(doneFlag);
             done = true;
             Debug.Log("[祭台] 准备切场景 " + targetScene + " canLoad=" + Application.CanStreamedLevelBeLoaded(targetScene));
