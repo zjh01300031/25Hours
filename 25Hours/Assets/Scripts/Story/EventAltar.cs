@@ -768,18 +768,7 @@ bool offered = false;
         Debug.Log("[祭台] 放上 " + id + "（" + name + "），背包剩 " + gp.ItemCount(id) + " 件");
         Toast("放上去了：" + name);
 
-        if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
-
-        // 关键：先把面板关掉（含其它祭台的面板），否则面板挡着会让人觉得"没反应"
-        if (!collectOnly)
-        {
-            cursor = -1;
-            offering = false;                 // 协程里的 while (offering) 立刻结束
-            CloseOffer();                     // 只关自己的
-            CloseAllPanels(this);             // 再把场上所有祭台面板一起关
-            Debug.Log("[祭台] 投物成功 → 已关闭所有面板");
-        }
-
+        // 关键：先把"切场景"这一步做掉——面板/UI 万一抛异常也不能挡住传送
         if (!collectOnly && !string.IsNullOrEmpty(targetScene))
         {
             done = true;
@@ -793,6 +782,24 @@ bool offered = false;
             if (tt != null) tt.inputEnabled = true;
             Debug.Log("[祭台] TryPlace 内强制切场景 " + targetScene);
             SceneFade.FadeToForced(targetScene);
+        }
+
+        // UI 收尾放在最后，并且吃掉异常：界面问题不能让"进棋盘"失败
+        try
+        {
+            if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
+            if (!collectOnly)
+            {
+                cursor = -1;
+                offering = false;             // 协程里的 while (offering) 立刻结束
+                CloseOffer();
+                CloseAllPanels(this);
+                Debug.Log("[祭台] 投物成功 → 已关闭所有面板");
+            }
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError("[祭台] 收尾时出错（已忽略，不影响传送）：" + e);
         }
         return true;
     }
