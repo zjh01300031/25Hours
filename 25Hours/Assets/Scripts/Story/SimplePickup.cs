@@ -19,12 +19,13 @@ public class SimplePickup : MonoBehaviour
     Canvas canvas;
     Text text;
 
-    const string PrefPrefix = "pickup.";
+    // 只在"本次运行"里记住：每次 Play / 每次开游戏都能重新捡一次
+    static readonly System.Collections.Generic.HashSet<string> pickedInSession =
+        new System.Collections.Generic.HashSet<string>();
 
     void Start()
     {
-        // 已经捡过（跨进程）就直接不出现
-        if (PlayerPrefs.GetInt(PrefPrefix + itemId, 0) == 1)
+        if (pickedInSession.Contains(itemId))
         {
             gameObject.SetActive(false);
             return;
@@ -106,8 +107,7 @@ public class SimplePickup : MonoBehaviour
             gp.AddItem(itemId, 1, itemName);
             gp.Save();
             if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
-            PlayerPrefs.SetInt(PrefPrefix + itemId, 1);
-            PlayerPrefs.Save();
+            pickedInSession.Add(itemId);
             string msg = "获得：" + itemName;
             if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(msg);
             CenterHint.Show(msg, 2.2f);       // 两种都弹，保证一定看得到
