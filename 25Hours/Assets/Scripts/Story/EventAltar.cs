@@ -395,6 +395,8 @@ public class EventAltar : InteractableBase
 
     IEnumerator Run(ShelterPlayer player)
     {
+        if (collectOnly) { Collect(); yield break; }      // 纯收集点：永远不弹任何面板
+
         // 上一次异常退出的残留面板先关掉，否则会叠出"关不掉的投物面板"
         if (offerCanvas != null) offerCanvas.gameObject.SetActive(false);
         offering = false;
@@ -607,6 +609,8 @@ bool offered = false;
 
     void OpenChoice(AltarOption[] arr, int count)
     {
+        if (collectOnly) return;
+
         sPanelOwner = this;
         AnyPanelOpen = true;
         if (choiceCanvas == null) BuildChoice(count);
@@ -647,6 +651,8 @@ bool offered = false;
     // ---------------- 投物面板 ----------------
     void OpenOffer()
     {
+        if (collectOnly) return;
+
         sPanelOwner = this;
         OpenOfferBody();
     }

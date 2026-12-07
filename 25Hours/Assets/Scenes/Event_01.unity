@@ -205,6 +205,7 @@ MonoBehaviour:
   collectItemId: item_06
   collectItemName: "\u6563\u843D\u7684\u788E\u7247"
   collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectRequireEventId: 
   showBody: 1
   brokenTitle: 
   doneLine: 
@@ -1013,7 +1014,7 @@ Transform:
   m_GameObject: {fileID: 663294709}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.55, y: -2.31, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1635,27 +1636,21 @@ MonoBehaviour:
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
   showApproachLine: 1
-  approachLine: "\u77F3\u53F0\u4E0A\u6709\u4E00\u4E2A\u6D45\u6D45\u7684\u51F9\u69FD\u3002"
+  approachLine: "\u67E5\u770B"
   floatFontSize: 40
   floatTextHeight: 1.25
   floatTextWidth: 6
   floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
   speaker: "\u65C1\u767D"
-  lines:
-  - "\u77F3\u53F0\u662F\u6696\u7684\uFF0C\u50CF\u521A\u6709\u4EBA\u628A\u624B\u653E\u5728\u4E0A\u9762\u3002"
-  - "\u51F9\u69FD\u7684\u5F62\u72B6\u5F88\u5947\u602A\uFF0C\u4E0D\u50CF\u94A5\u5319\u5B54\u3002"
+  lines: []
   choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
   optionA: "\u628A\u624B\u653E\u4E0A\u53BB"
   optionB: "\u5148\u770B\u770B\u522B\u5904"
   options: []
   afterOptions: []
-  replyA:
-  - "\u77F3\u53F0\u6296\u4E86\u4E00\u4E0B\uFF0C\u50CF\u5728\u56DE\u5E94\u4F60\u3002"
-  replyB:
-  - "\u4F60\u7ED5\u4E86\u4E00\u5708\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u627E\u5230\u3002"
-  - "\u6700\u540E\u8FD8\u662F\u628A\u624B\u653E\u4E86\u56DE\u53BB\u3002"
-  afterLines:
-  - "\u51F9\u69FD\u91CC\u51FA\u73B0\u4E00\u9053\u5149\uFF0C\u4F3C\u4E4E\u5728\u7B49\u4EC0\u4E48\u4E1C\u897F\u3002"
+  replyA: []
+  replyB: []
+  afterLines: []
   requiredItemId: 
   wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
   offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
@@ -1677,23 +1672,22 @@ MonoBehaviour:
   returnSceneAfter: 
   allowReenterAfterClear: 0
   collectOnly: 1
-  collectItemId: item_collect_a
-  collectItemName: "\u67D0\u4EBA\u7684\u65E7\u94A5\u5319"
-  collectLine: "\u5730\u4E0A\u6709\u4E00\u628A\u65E7\u94A5\u5319\uFF0C\u67C4\u4E0A\u78E8\u5F97\u53D1\u4EAE\u3002"
+  collectItemId: item_collect_c
+  collectItemName: "\u626D\u66F2\u7684\u4EBA\u5076"
+  collectLine: 
+  collectRequireEventId: 
   showBody: 1
   brokenTitle: "\u7834\u788E\u7684\u86F9"
   doneLine: "\u51F9\u69FD\u91CC\u5DF2\u7ECF\u653E\u8FDB\u4E1C\u897F\u4E86\u3002"
   reenterLine: "\u788E\u58F3\u8F7B\u8F7B\u78B0\u4E86\u4E00\u4E0B\uFF0C\u8DEF\u53C8\u4EAE\u8D77\u6765\u4E86\u3002"
-  brokenLines:
-  - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
-  - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
+  brokenLines: []
   targetScene: Board_01
   boardEventId: board_01
   doneFlag: event_altar_done
-  detectRadius: 2.2
+  detectRadius: 0.1
   bodyColor: {r: 0.8, g: 0.74, b: 0.55, a: 1}
   glowColor: {r: 1, g: 0.88, b: 0.55, a: 0.3}
-  size: {x: 1, y: 0.7}
+  size: {x: 0, y: 0}
   autoGuessRequiredItem: 1
 --- !u!58 &1004142841
 CircleCollider2D:
@@ -1770,7 +1764,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 6
+  m_SortingOrder: -5
   m_Sprite: {fileID: 21300000, guid: 89f6da252c4a37249a70ca3a6394e431, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1791,7 +1785,7 @@ Transform:
   m_GameObject: {fileID: 1004142839}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.2, y: -2.1, z: 0}
+  m_LocalPosition: {x: -4.26, y: -2.35, z: 0}
   m_LocalScale: {x: 0.3125, y: 0.3125, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1963,27 +1957,21 @@ MonoBehaviour:
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
   showApproachLine: 1
-  approachLine: "\u77F3\u53F0\u4E0A\u6709\u4E00\u4E2A\u6D45\u6D45\u7684\u51F9\u69FD\u3002"
+  approachLine: "\u67E5\u770B"
   floatFontSize: 40
   floatTextHeight: 1.25
   floatTextWidth: 6
   floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
   speaker: "\u65C1\u767D"
-  lines:
-  - "\u77F3\u53F0\u662F\u6696\u7684\uFF0C\u50CF\u521A\u6709\u4EBA\u628A\u624B\u653E\u5728\u4E0A\u9762\u3002"
-  - "\u51F9\u69FD\u7684\u5F62\u72B6\u5F88\u5947\u602A\uFF0C\u4E0D\u50CF\u94A5\u5319\u5B54\u3002"
+  lines: []
   choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
   optionA: "\u628A\u624B\u653E\u4E0A\u53BB"
   optionB: "\u5148\u770B\u770B\u522B\u5904"
   options: []
   afterOptions: []
-  replyA:
-  - "\u77F3\u53F0\u6296\u4E86\u4E00\u4E0B\uFF0C\u50CF\u5728\u56DE\u5E94\u4F60\u3002"
-  replyB:
-  - "\u4F60\u7ED5\u4E86\u4E00\u5708\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u627E\u5230\u3002"
-  - "\u6700\u540E\u8FD8\u662F\u628A\u624B\u653E\u4E86\u56DE\u53BB\u3002"
-  afterLines:
-  - "\u51F9\u69FD\u91CC\u51FA\u73B0\u4E00\u9053\u5149\uFF0C\u4F3C\u4E4E\u5728\u7B49\u4EC0\u4E48\u4E1C\u897F\u3002"
+  replyA: []
+  replyB: []
+  afterLines: []
   requiredItemId: 
   wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
   offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
@@ -1991,7 +1979,7 @@ MonoBehaviour:
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
   offerText: "\u4E1C\u897F\u6C89\u4E0B\u53BB\u4E86\u3002\u77F3\u53F0\u4EAE\u4E86\u4E00\u77AC\u3002"
   requireClearedEventId: 
-  lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51C9\u7684\u3002\u8FD9\u91CC\u8FD8\u5DEE\u4E00\u70B9\u4EC0\u4E48\u3002"
+  lockedLine: 
   silentWhileLocked: 1
   autoStart: 0
   giveBeforeDialogue: 0
@@ -2005,23 +1993,22 @@ MonoBehaviour:
   returnSceneAfter: 
   allowReenterAfterClear: 0
   collectOnly: 1
-  collectItemId: item_collect_b
-  collectItemName: "\u534A\u5F20\u6298\u8D77\u7684\u7EB8"
-  collectLine: "\u5899\u89D2\u538B\u7740\u534A\u5F20\u7EB8\uFF0C\u8FB9\u7F18\u88AB\u6495\u8FC7\u3002"
+  collectItemId: item_collect_d
+  collectItemName: "\u8BC8\u7B11\u7684\u4EBA\u5076"
+  collectLine: 
+  collectRequireEventId: 
   showBody: 1
-  brokenTitle: "\u7834\u788E\u7684\u86F9"
-  doneLine: "\u51F9\u69FD\u91CC\u5DF2\u7ECF\u653E\u8FDB\u4E1C\u897F\u4E86\u3002"
-  reenterLine: "\u788E\u58F3\u8F7B\u8F7B\u78B0\u4E86\u4E00\u4E0B\uFF0C\u8DEF\u53C8\u4EAE\u8D77\u6765\u4E86\u3002"
-  brokenLines:
-  - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
-  - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
+  brokenTitle: 
+  doneLine: 
+  reenterLine: 
+  brokenLines: []
   targetScene: Board_01
   boardEventId: board_01
   doneFlag: event_altar_done
-  detectRadius: 2.2
+  detectRadius: 0.1
   bodyColor: {r: 0.8, g: 0.74, b: 0.55, a: 1}
   glowColor: {r: 1, g: 0.88, b: 0.55, a: 0.3}
-  size: {x: 1, y: 0.7}
+  size: {x: 0, y: 0}
   autoGuessRequiredItem: 1
 --- !u!58 &1050578163
 CircleCollider2D:
@@ -2098,7 +2085,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 6
+  m_SortingOrder: -5
   m_Sprite: {fileID: 21300000, guid: 89f6da252c4a37249a70ca3a6394e431, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -2119,7 +2106,7 @@ Transform:
   m_GameObject: {fileID: 1050578161}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.6, y: -2.1, z: 0}
+  m_LocalPosition: {x: 3.6, y: -2.37, z: 0}
   m_LocalScale: {x: 0.3125, y: 0.3125, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3446,7 +3433,7 @@ Transform:
   m_GameObject: {fileID: 1741395588}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -7.03, y: -1.93, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3670,7 +3657,7 @@ Transform:
   m_GameObject: {fileID: 1920523278}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10, y: -3, z: 0}
+  m_LocalPosition: {x: -10, y: -2.77, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3773,6 +3760,7 @@ MonoBehaviour:
   collectItemId: item_06
   collectItemName: "\u6563\u843D\u7684\u788E\u7247"
   collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectRequireEventId: 
   showBody: 1
   brokenTitle: "\u7834\u788E\u7684\u86F9"
   doneLine: "\u51F9\u69FD\u91CC\u5DF2\u7ECF\u653E\u8FDB\u4E1C\u897F\u4E86\u3002"
@@ -3886,6 +3874,7 @@ MonoBehaviour:
   collectItemId: item_06
   collectItemName: "\u6563\u843D\u7684\u788E\u7247"
   collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectRequireEventId: 
   showBody: 1
   brokenTitle: "\u7834\u788E\u7684\u9152\u676F"
   doneLine: "\u51F9\u69FD\u91CC\u5DF2\u7ECF\u653E\u8FDB\u4E1C\u897F\u4E86\u3002"
@@ -3995,6 +3984,7 @@ MonoBehaviour:
   collectItemId: item_06
   collectItemName: "\u6563\u843D\u7684\u788E\u7247"
   collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectRequireEventId: 
   showBody: 1
   brokenTitle: "\u4E30\u88D5\u4E4B\u89D2"
   doneLine: "\u51F9\u69FD\u91CC\u5DF2\u7ECF\u653E\u8FDB\u4E1C\u897F\u4E86\u3002"
