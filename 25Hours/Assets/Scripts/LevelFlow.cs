@@ -25,6 +25,13 @@ public class LevelFlow : MonoBehaviour
     [Tooltip("这一层的 id，给第0层门的 Requires Level 用。留空 = 自动用当前场景名（level01）")]
     public string levelId;
 
+    [Header("收尾前先做别的事")]
+    [Tooltip("勾上后，棋盘全清不会自动回第0层，要等 waitFlag 被置上才回（比如先找人偶对话拿东西）")]
+    public bool waitForFlag = false;
+
+    [Tooltip("上一条用的标记名，例如 event01_end")]
+    public string waitFlag = "";
+
     [Tooltip("进层时如果所有事件之前就已完成，直接回第0层（探索区重复进入时用）")]
     public bool returnWhenAllDoneOnStart = false;
 
@@ -169,6 +176,12 @@ public class LevelFlow : MonoBehaviour
                 return;
             }
 
+            if (waitForFlag && !string.IsNullOrEmpty(waitFlag) && !GameProgress.Ensure().HasFlag(waitFlag))
+            {
+                if (statusText != null) statusText.text = "棋盘全部完成 · 去看看那个东西";
+                return;   // 等标记，Update 里再收尾
+            }
+
             if (statusText != null) statusText.text = "棋盘全部完成 · 正在回第 0 层";
             StartCoroutine(ReturnRoutine());
             return;
@@ -189,6 +202,17 @@ public class LevelFlow : MonoBehaviour
         {
             ShelterHUD.Instance.Toast("事件完成 · 还剩 " + left + " 个");
         }
+    }
+
+    void Update()
+    {
+        if (!waitForFlag || returning) return;
+        if (string.IsNullOrEmpty(waitFlag)) return;
+        if (!AllCleared()) return;
+        if (!GameProgress.Ensure().HasFlag(waitFlag)) return;
+
+        if (statusText != null) statusText.text = "棋盘全部完成 · 正在回第 0 层";
+        StartCoroutine(ReturnRoutine());
     }
 
     IEnumerator ReturnRoutine()

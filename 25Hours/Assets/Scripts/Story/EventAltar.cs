@@ -80,6 +80,15 @@ public class EventAltar : InteractableBase
 
     [Tooltip("锁着的时候完全隐形：不浮字、按空格也没反应（勾上就什么都不显示）")]
     public bool silentWhileLocked = true;
+    [Header("不投物、直接结算（收尾用）")]
+    [Tooltip("勾上后不走投物面板：说完台词直接给东西 / 回场景")]
+    public bool skipOffer = false;
+    public string giveItemId = "";
+    public string giveItemName = "";
+    public int giveCount = 1;
+    [Tooltip("结算后自动切到哪个场景（留空 = 不切）")]
+    public string returnSceneAfter = "";
+
     [Tooltip("棋盘通关后，再与石台交互可以再进一次棋盘（重玩）")]
     public bool allowReenterAfterClear = false;
 
@@ -338,7 +347,28 @@ public class EventAltar : InteractableBase
         }
 
         // ---- 投物 ----
-        bool offered = false;
+                // ---- 收尾型：不给投物面板，直接给东西 / 回场景 ----
+        if (skipOffer)
+        {
+            if (!string.IsNullOrEmpty(giveItemId))
+            {
+                GameProgress.Ensure().AddItem(giveItemId, Mathf.Max(1, giveCount), giveItemName);
+                Toast("获得 " + (string.IsNullOrEmpty(giveItemName) ? giveItemId : giveItemName));
+            }
+            if (!string.IsNullOrEmpty(doneFlag)) GameProgress.Ensure().SetFlag(doneFlag);
+            done = true;
+            busy = false;
+            InputGate.Blocked = false;
+            if (player != null) player.InputEnabled = true;
+            if (top != null) top.inputEnabled = true;
+
+            yield return new WaitForSeconds(1.0f);
+            if (!string.IsNullOrEmpty(returnSceneAfter) && Application.CanStreamedLevelBeLoaded(returnSceneAfter))
+                SceneFade.FadeTo(returnSceneAfter, 0.5f, 0.4f, 0.8f);
+            yield break;
+        }
+
+bool offered = false;
         OpenOffer();
         while (offering) yield return null;
         offered = tookItem;
