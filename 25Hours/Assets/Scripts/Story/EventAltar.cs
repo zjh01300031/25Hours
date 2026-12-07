@@ -80,6 +80,13 @@ public class EventAltar : InteractableBase
 
     [Tooltip("锁着的时候完全隐形：不浮字、按空格也没反应（勾上就什么都不显示）")]
     public bool silentWhileLocked = true;
+    [Header("自动播放（不需要靠近，进门就演）")]
+    [Tooltip("勾上后：满足 Require Cleared Event Id 时，进场景自动播这一段（不显示石台、不用按空格触发）")]
+    public bool autoStart = false;
+
+    [Tooltip("勾上后：先把东西给玩家，再播台词/选项")]
+    public bool giveBeforeDialogue = false;
+
     [Header("不投物、直接结算（收尾用）")]
     [Tooltip("勾上后不走投物面板：说完台词直接给东西 / 回场景")]
     public bool skipOffer = false;
@@ -177,6 +184,31 @@ public class EventAltar : InteractableBase
     }
 
     void Start()
+    {
+        StartOld();                       // 原来的初始化（done / 自动推断要投的人偶）
+        if (autoStart) StartCoroutine(AutoRoutine());
+    }
+
+    System.Collections.IEnumerator AutoRoutine()
+    {
+        yield return new WaitForSeconds(0.4f);
+
+        var progress = GameProgress.Ensure();
+        if (done) yield break;
+        if (!string.IsNullOrEmpty(requireClearedEventId) && !progress.IsEventCleared(requireClearedEventId)) yield break;
+        if (!string.IsNullOrEmpty(doneFlag) && progress.HasFlag(doneFlag)) yield break;
+
+        if (giveBeforeDialogue && !string.IsNullOrEmpty(giveItemId))
+        {
+            progress.AddItem(giveItemId, Mathf.Max(1, giveCount), giveItemName);
+            Toast("获得 " + (string.IsNullOrEmpty(giveItemName) ? giveItemId : giveItemName));
+            yield return new WaitForSeconds(0.8f);
+        }
+
+        yield return Run(FindObjectOfType<ShelterPlayer>());
+    }
+
+    void StartOld()
     {
         // 场景里没填也能用：按要去的棋盘推断要投哪个人偶
         if (autoGuessRequiredItem && string.IsNullOrEmpty(requiredItemId))
@@ -350,7 +382,7 @@ public class EventAltar : InteractableBase
                 // ---- 收尾型：不给投物面板，直接给东西 / 回场景 ----
         if (skipOffer)
         {
-            if (!string.IsNullOrEmpty(giveItemId))
+            if (!string.IsNullOrEmpty(giveItemId) && !giveBeforeDialogue)
             {
                 GameProgress.Ensure().AddItem(giveItemId, Mathf.Max(1, giveCount), giveItemName);
                 Toast("获得 " + (string.IsNullOrEmpty(giveItemName) ? giveItemId : giveItemName));

@@ -37,6 +37,20 @@ public class ShotRunner : MonoBehaviour
 
     IEnumerator Run()
     {
+        string mc = Arg("-markcleared");
+        if (!string.IsNullOrEmpty(mc))
+        {
+            var gp = GameProgress.Ensure();
+            foreach (var id in mc.Split(','))
+            {
+                if (!string.IsNullOrEmpty(id))
+                {
+                    gp.MarkEventCleared(id.Trim());
+                    Debug.Log("[测试] 标记通关 " + id.Trim());
+                }
+            }
+        }
+
         string scene = Arg("-loadscene");
         string path = Arg("-shot");
 

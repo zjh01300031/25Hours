@@ -23,22 +23,24 @@ public static class EndingSeeder
         var go = new GameObject("尽头的人偶");
         go.transform.position = new Vector3(8.6f, -1.9f, 0f);
         var a = go.AddComponent<EventAltar>();
-        a.displayName = "尽头的人偶";
-        a.verb = "上前";
+        a.displayName = "熄灭的灯芯";
+        a.verb = "收下";
         a.requireClearedEventId = "board_03";
         a.silentWhileLocked = true;
         a.showBody = false;
-        a.speaker = "尽头的人偶";
+        a.autoStart = true;
+        a.giveBeforeDialogue = true;
+        a.speaker = "旁白";
         a.lines = new[]
         {
-            "棋盘的最后一格亮起来的时候，它就在这里了。",
-            "她把那只旧灯放在你手边，像是早就准备好。",
+            "最后一格亮起时，口袋里多了一样东西。",
+            "你摸到一小截温热的灯芯——它还在轻轻发亮。",
         };
-        a.choiceTitle = "你要怎么做？";
-        a.optionA = "伸手接过";
-        a.optionB = "先看着她";
-        a.replyA = new[] { "你：……谢谢。", "人偶没有回答，只是把手收了回去。" };
-        a.replyB = new[] { "你：你在等这个吗。", "它没有回答，灯芯轻轻晃了一下。" };
+        a.choiceTitle = "你要拿它怎么办？";
+        a.optionA = "握在手里";
+        a.optionB = "先收进口袋";
+        a.replyA = new[] { "你：还烫着。", "光从指缝里漏出来，照亮了走廊尽头。" };
+        a.replyB = new[] { "你：……先放着吧。", "口袋轻轻一沉，像有人应了一声。" };
         a.afterLines = new[] { "「剩下的路，要你自己走了。」" };
         a.skipOffer = true;
         a.giveItemId = "item_relic_end";
