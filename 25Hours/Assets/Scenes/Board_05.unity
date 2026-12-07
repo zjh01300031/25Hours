@@ -4413,12 +4413,17 @@ MonoBehaviour:
   returnScene: Event_02
   rewards:
   - itemId: item_reward_b05
-    itemName: "\u68CB\u76D8\u0020\u0030\u0035\u0020\u7684\u5956\u52B1"
+    itemName: "\u81EA\u5351\u7684\u4EBA\u5076"
+    count: 1
+  - itemId: item_reward_b05
+    itemName: "\u5927\u5EA6\u7684\u788E\u7247"
     count: 1
   avatarSprite: {fileID: 21300000, guid: 66ea56d65f3d1f140998a480c23ee002, type: 3}
   moveRepeat: 0.14
   font: {fileID: 12800000, guid: 367ad0adafc1591488c121c9838778e3, type: 3}
   ignoreMoveLimit: 0
+  inputLocked: 0
+  hideStatusLine: 1
   cellSize: 112
   gap: 10
   litColor: {r: 0.98, g: 0.85, b: 0.52, a: 1}
@@ -4427,8 +4432,16 @@ MonoBehaviour:
   frameColor: {r: 0.1, g: 0.11, b: 0.14, a: 1}
   mirrorColor: {r: 0.36, g: 0.26, b: 0.55, a: 1}
   mirrorLitColor: {r: 0.74, g: 0.58, b: 0.98, a: 1}
+  cellArts: []
   textColor: {r: 0.92, g: 0.92, b: 0.9, a: 1}
   accentColor: {r: 1, g: 0.78, b: 0.45, a: 1}
+  previewBeforeCast: 1
+  previewColor: {r: 1, g: 0.84, b: 0.42, a: 1}
+  previewOverlapColor: {r: 0.78, g: 0.6, b: 0.3, a: 1}
+  previewBlend: 0.75
+  guidedMode: 0
+  startX: -1
+  startY: -1
   allowDebugClear: 1
 --- !u!4 &431139687
 Transform:
@@ -9884,7 +9897,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "× 4"
+  m_Text: "\xD7 4"
 --- !u!222 &995959476
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -13961,7 +13974,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "剩余 18 步　·　点亮 0 / 65　·　0%"
+  m_Text: "\u5269\u4F59 18 \u6B65\u3000\xB7\u3000\u70B9\u4EAE 0 / 65\u3000\xB7\u30000%"
 --- !u!222 &1530546495
 CanvasRenderer:
   m_ObjectHideFlags: 0

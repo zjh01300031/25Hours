@@ -49,6 +49,7 @@ public class InventoryUI : MonoBehaviour
     static Text detailName;
     static Text detailBody;
     static bool detailOpen;
+    public static bool DetailOpen { get { return detailOpen; } }
     static bool detailFromReview;          // 从「查看三个」演出里打开的
     static string detailOverrideText;      // 演出自定义台词，优先于 descriptions.txt
 

@@ -160,6 +160,8 @@ public class RelicReturnFlow : MonoBehaviour
         }
 
         if (!reviewing || InventoryUI.Instance == null || !InventoryUI.Instance.ReviewActive) return;
+        // 详情面板开着时，空格归详情面板管（否则两边抢键，按空格像是没反应）
+        if (InventoryUI.DetailOpen) return;
         if (ShelterDialogue.IsOpen) return;
 
         if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))

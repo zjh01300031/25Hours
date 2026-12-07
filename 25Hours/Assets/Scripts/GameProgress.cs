@@ -146,6 +146,12 @@ public class GameProgress : MonoBehaviour
 
         if (!string.IsNullOrEmpty(displayName)) itemNames[id] = displayName;
 
+        // 谁发的奖？把调用方类名打出来，方便排查「莫名多出来的奖励」
+        var caller = new System.Diagnostics.StackTrace(1, false).GetFrame(0);
+        string from = caller != null && caller.GetMethod() != null && caller.GetMethod().DeclaringType != null
+            ? caller.GetMethod().DeclaringType.Name : "?";
+        Debug.Log("[物品] 获得 " + id + " x" + amount + "（来自 " + from + "）");
+
         int count = ItemCount(id) + amount;
         items[id] = count;
         Save();
