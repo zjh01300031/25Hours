@@ -1083,7 +1083,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7a1c0de5f3a4a1e9c2d7f0a1b2c3d44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  requiredEventId: 
+  requiredEventId: Board_03
   speaker: 
   lines:
   - "\u4F60\u5439\u54CD\u4E86\u53F7\u89D2"
@@ -1094,6 +1094,8 @@ MonoBehaviour:
   color: {r: 1, g: 0.86, b: 0.45, a: 1}
   size: {x: 1, y: 1}
   autoRadius: 1
+  spaceTrigger: 1
+  promptLine: "\u7A7A\u683C  \u5439\u54CD"
 --- !u!114 &770000005
 MonoBehaviour:
   m_ObjectHideFlags: 0

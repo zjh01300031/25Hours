@@ -164,6 +164,7 @@ public class EventAltar : InteractableBase
     readonly List<string> pickNames = new List<string>();
 
     bool busy;
+    bool wasNear;
     bool offering;
     bool done;
     int cursor;
@@ -303,6 +304,14 @@ public class EventAltar : InteractableBase
 
         bool near = InRange();
         bool cleared = GameProgress.Ensure().IsEventCleared(boardEventId);
+
+        // 收集点：走近就用屏幕中央提示，别再用脚底浮动字（它会被暗场压住）
+        if (collectOnly)
+        {
+            if (near && !wasNear)
+                CenterHint.Show(string.IsNullOrEmpty(collectLine) ? "空格  捡起" : collectLine, 2.5f);
+            wasNear = near;
+        }
 
         if (collectOnly && Time.frameCount % 90 == 0)
         {
