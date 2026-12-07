@@ -77,6 +77,8 @@ public class EventAltar : InteractableBase
 
     [Tooltip("锁着的时候完全隐形：不浮字、按空格也没反应（勾上就什么都不显示）")]
     public bool silentWhileLocked = true;
+    [Tooltip("棋盘通关后，再与石台交互可以再进一次棋盘（重玩）")]
+    public bool allowReenterAfterClear = true;
 
     [Tooltip("关掉就不画石台方块（美术图里已经有石头时用）")]
     public bool showBody = true;
@@ -85,6 +87,7 @@ public class EventAltar : InteractableBase
     [Tooltip("这时候靠近显示的名字")]
     public string brokenTitle = "破碎的蛹";
     [Tooltip("这时候按空格说的台词")]
+    [TextArea(1, 2)] public string reenterLine = "碎壳轻轻碰了一下，路又亮起来了。";
     [TextArea(1, 3)] public string[] brokenLines = new string[]
     {
         "蛹壳裂开了，里面是空的。",
@@ -227,7 +230,8 @@ public class EventAltar : InteractableBase
             }
             if (near && !busy && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
             {
-                StartCoroutine(RunBroken());
+                if (allowReenterAfterClear) StartCoroutine(ReenterBoard());
+                else StartCoroutine(RunBroken());
             }
             return;
         }
@@ -374,6 +378,19 @@ public class EventAltar : InteractableBase
         busy = true;
         yield return SayLines(brokenLines);
         busy = false;
+    }
+
+    IEnumerator ReenterBoard()
+    {
+        busy = true;
+        SayOpen(string.IsNullOrEmpty(reenterLine) ? "碎壳轻轻碰了一下，路又亮起来了。" : reenterLine);
+        armFrame = Time.frameCount + 2;
+        while (Time.frameCount <= armFrame || !(Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
+            yield return null;
+        SayClose();
+        yield return null;
+        busy = false;
+        if (!string.IsNullOrEmpty(targetScene)) SceneFade.FadeTo(targetScene, 0.4f, 0.3f, 0.6f);
     }
 
     void LockMove(bool lockIt)
