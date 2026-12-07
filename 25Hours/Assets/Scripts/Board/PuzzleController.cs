@@ -1219,6 +1219,17 @@ public class PuzzleController : EventRoomBase
     }
 
     /// <summary>请求刷新：同一帧内多次调用只会真正执行一次（LateUpdate 里做），避免掉帧。</summary>
+    // 美术给的格子图：没点亮 / 点亮
+    static Sprite sCellNormal, sCellLit;
+    static bool sCellLoaded;
+    static void LoadCellSprites()
+    {
+        if (sCellLoaded) return;
+        sCellLoaded = true;
+        sCellNormal = Resources.Load<Sprite>("Board/cell_normal_c");
+        sCellLit = Resources.Load<Sprite>("Board/cell_lit_c");
+    }
+
     void Refresh()
     {
         refreshDirty = true;
@@ -1256,7 +1267,15 @@ public class PuzzleController : EventRoomBase
                 else
                 {
                     bool on = board.IsLit(x, y);
-                    if (board.IsMirror(x, y)) image.color = on ? mirrorLitColor : mirrorColor;
+                    LoadCellSprites();
+                    if (!board.IsMirror(x, y) && sCellNormal != null && sCellLit != null)
+                    {
+                        // 有美术图就贴图：未点亮＝W015，点亮＝W016
+                        image.sprite = on ? sCellLit : sCellNormal;
+                        image.type = Image.Type.Sliced;
+                        image.color = Color.white;
+                    }
+                    else if (board.IsMirror(x, y)) image.color = on ? mirrorLitColor : mirrorColor;
                     else image.color = on ? litColor : darkColor;
                     CellChanged?.Invoke(x, y, on);
                 }
