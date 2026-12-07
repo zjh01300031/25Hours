@@ -622,13 +622,6 @@ bool offered = false;
         string need = GuessRequiredItem();
         bool rightOne = string.IsNullOrEmpty(need) || id == need;
 
-        // 手里根本没有它要的那件时，就收下玩家手里的这件：不让玩家卡在面板里按 Esc
-        if (!rightOne && GameProgress.Ensure().ItemCount(need) <= 0)
-        {
-            Debug.Log("[祭台] 没有 " + need + "，改用 " + id + " 开门");
-            rightOne = true;
-        }
-
         if (!rightOne)
         {
             Toast(wrongItemText);
