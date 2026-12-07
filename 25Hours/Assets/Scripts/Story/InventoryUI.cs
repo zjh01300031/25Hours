@@ -49,6 +49,7 @@ public class InventoryUI : MonoBehaviour
     static Text detailName;
     static Text detailBody;
     static bool detailOpen;
+    static int detailFrame;
     public static bool DetailOpen { get { return detailOpen; } }
     static bool detailFromReview;          // 从「查看三个」演出里打开的
     static string detailOverrideText;      // 演出自定义台词，优先于 descriptions.txt
@@ -89,6 +90,8 @@ public class InventoryUI : MonoBehaviour
 
         if (detailOpen)
         {
+            // 打开详情的那一帧不要立刻被同一次空格关掉
+            if (Time.frameCount == detailFrame) return;
             if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Escape) ||
                 Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(toggleKey))
             {
@@ -159,6 +162,7 @@ public class InventoryUI : MonoBehaviour
         detailOverrideText = overrideText;
         if (detailRoot == null) BuildDetail();
         detailOpen = true;
+        detailFrame = Time.frameCount;
 
         var sprite = ItemIcons.Load(id);
         if (sprite == null)
