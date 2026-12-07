@@ -3319,7 +3319,7 @@ MonoBehaviour:
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
   showApproachLine: 0
-  approachLine: "\u5FAE\u5F31\u7684\u706F\u5149\u968F\u7740\u98A4\u52A8\u7684\u6C14\u606F\u5FFD\u660E\u5FFD\u6697"
+  approachLine: 
   floatFontSize: 40
   floatTextHeight: 1
   floatTextWidth: 6

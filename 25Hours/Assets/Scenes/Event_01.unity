@@ -1083,7 +1083,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7a1c0de5f3a4a1e9c2d7f0a1b2c3d44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  requiredEventId: board_03
+  requiredEventId: 
   speaker: 
   lines:
   - "\u4F60\u5439\u54CD\u4E86\u53F7\u89D2"

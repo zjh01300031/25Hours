@@ -26,6 +26,10 @@ public class ExitNpc : MonoBehaviour
     public Color color = new Color(0.25f, 1f, 0.45f, 1f);
     public Vector2 size = new Vector2(1.3f, 3.2f);
     public float autoRadius = 2.2f;
+    [Header("触发方式")]
+    [Tooltip("勾上=走近后按空格才触发；不勾=走近自动触发")]
+    public bool spaceTrigger = true;
+    public string promptLine = "空格  吹响";
 
     SpriteRenderer sr;
     bool busy, fired, loggedBusy, loggedLocked;
@@ -63,6 +67,30 @@ public class ExitNpc : MonoBehaviour
         Debug.Log("[归处] 位置=" + transform.position + " 尺寸=" + size);
     }
 
+    GameObject promptCanvas;
+    UnityEngine.UI.Text promptText;
+
+    void BuildPrompt()
+    {
+        promptCanvas = new GameObject("归处_提示");
+        promptCanvas.transform.SetParent(transform, false);
+        var c = promptCanvas.AddComponent<Canvas>();
+        c.renderMode = RenderMode.ScreenSpaceOverlay;
+        c.sortingOrder = 140;
+        var t = new GameObject("文字").AddComponent<UnityEngine.UI.Text>();
+        t.transform.SetParent(promptCanvas.transform, false);
+        t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        t.fontSize = 26;
+        t.alignment = TextAnchor.MiddleCenter;
+        t.color = new Color(1f, 0.92f, 0.7f, 1f);
+        t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        var rt = t.rectTransform;
+        rt.sizeDelta = new Vector2(600f, 60f);
+        rt.anchoredPosition = new Vector2(0f, -220f);
+        promptText = t;
+        promptCanvas.SetActive(false);
+    }
+
     void Update()
     {
         if (busy || fired) return;
@@ -97,11 +125,30 @@ public class ExitNpc : MonoBehaviour
             return;
         }
 
-        var p = FindObjectOfType<ShelterPlayer>();
-        if (p == null) return;
-        if (Vector2.Distance(p.transform.position, transform.position) > autoRadius) return;
+        // 找到最近的玩家（俯视关用 TopDownPlayer，横版用 ShelterPlayer）
+        Transform who = null;
+        var sp = FindObjectOfType<ShelterPlayer>();
+        if (sp != null) who = sp.transform;
+        if (who == null)
+        {
+            var tp = FindObjectOfType<TopDownPlayer>();
+            if (tp != null) who = tp.transform;
+        }
+        if (who == null) return;
 
-        StartCoroutine(Run(p));
+        float dist = Vector2.Distance(who.position, transform.position);
+        if (dist > autoRadius) return;
+
+        // 走近 → 提示；按空格才触发（免得路过就被传走）
+        if (promptCanvas == null) BuildPrompt();
+        if (promptCanvas != null)
+        {
+            promptCanvas.SetActive(!spaceTrigger || true);
+            if (promptText != null) promptText.text = string.IsNullOrEmpty(promptLine) ? "空格  吹响" : promptLine;
+        }
+        if (spaceTrigger && !(Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))) return;
+
+        StartCoroutine(Run(sp));
     }
 
     bool PanelBusy()
