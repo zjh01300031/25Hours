@@ -1,0 +1,86 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>最简单的一版收集物：靠近浮字，按空格进背包，然后自己消失。</summary>
+public class SimplePickup : MonoBehaviour
+{
+    public string itemId = "item_collect_a";
+    public string itemName = "某件东西";
+    public string line = "空格  捡起";
+    public float radius = 1.6f;
+    public float textHeight = 1.2f;
+
+    Canvas canvas;
+    Text text;
+
+    void Start() { EnsureUI(); }
+    void OnDisable() { if (canvas != null) canvas.gameObject.SetActive(false); }
+
+    void EnsureUI()
+    {
+        if (canvas != null) return;
+        var go = new GameObject("拾取提示", typeof(Canvas));
+        go.transform.SetParent(transform, false);
+        canvas = go.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 300;
+
+        var t = new GameObject("字", typeof(Text));
+        t.transform.SetParent(go.transform, false);
+        text = t.GetComponent<Text>();
+        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        text.fontSize = 26;
+        text.alignment = TextAnchor.MiddleCenter;
+        text.color = new Color(1f, 0.95f, 0.78f, 1f);
+        text.raycastTarget = false;
+        var rt = text.rectTransform;
+        rt.sizeDelta = new Vector2(640f, 60f);
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        canvas.gameObject.SetActive(false);
+    }
+
+    void Update()
+    {
+        EnsureUI();
+        var who = FindWho();
+        if (who == null) { canvas.gameObject.SetActive(false); return; }
+
+        float d = Vector2.Distance(who.position, transform.position);
+        bool near = d <= radius;
+
+        // 把字摆到物件头顶
+        var cam = Camera.main;
+        if (canvas != null && near && cam != null)
+        {
+            Vector3 sp = cam.WorldToScreenPoint(transform.position + Vector3.up * textHeight);
+            canvas.gameObject.SetActive(sp.z > 0f);
+            text.text = line;
+            text.rectTransform.position = sp;
+        }
+        else if (canvas != null)
+        {
+            canvas.gameObject.SetActive(false);
+        }
+
+        if (near && Input.GetKeyDown(KeyCode.Space) && KeyGuard.SpaceFree && KeyGuard.TakeSpace())
+        {
+            var gp = GameProgress.Ensure();
+            gp.AddItem(itemId, 1, itemName);
+            gp.Save();
+            if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
+            if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast("获得：" + itemName);
+            else CenterHint.Show("获得：" + itemName);
+            Debug.Log("[拾取] " + name + " -> " + itemId + "（" + itemName + "）");
+            gameObject.SetActive(false);
+        }
+    }
+
+    static Transform FindWho()
+    {
+        var td = FindObjectOfType<TopDownPlayer>();
+        if (td != null) return td.transform;
+        var sp = FindObjectOfType<ShelterPlayer>();
+        return sp != null ? sp.transform : null;
+    }
+}
