@@ -98,9 +98,11 @@ public class PuzzleController : EventRoomBase
     public bool previewBeforeCast = true;
     [Tooltip("还没亮、这次会被点亮的格子")] public Color previewColor = new Color(1f, 0.84f, 0.42f, 1f);
     [Tooltip("本来就亮着、这次会重叠覆盖的格子")] public Color previewOverlapColor = new Color(0.78f, 0.60f, 0.30f, 1f);
+    [Tooltip("镜像格复制出来的预览格")] public Color previewMirrorColor = new Color(0.56f, 0.72f, 1f, 1f);
     [Range(0f, 1f)] public float previewBlend = 0.75f;
 
     readonly HashSet<int> previewFresh = new HashSet<int>();
+    readonly HashSet<int> previewMirror = new HashSet<int>();
     readonly HashSet<int> previewOverlap = new HashSet<int>();
 
     bool IsPreviewing
@@ -117,6 +119,7 @@ public class PuzzleController : EventRoomBase
     {
         previewFresh.Clear();
         previewOverlap.Clear();
+        previewMirror.Clear();
         if (!IsPreviewing) return;
 
         var offsets = FlippedOffsets(skills[selectedSkill].shape);
@@ -126,6 +129,7 @@ public class PuzzleController : EventRoomBase
             var c = covered[i];
             int key = c.y * width + c.x;
             if (board.IsLit(c.x, c.y)) previewOverlap.Add(key);
+            else if (board.IsMirror(c.x, c.y)) previewMirror.Add(key);
             else previewFresh.Add(key);
         }
     }
@@ -220,6 +224,8 @@ public class PuzzleController : EventRoomBase
     [Tooltip("白盒阶段：按 Tab 直接把所有可用格点亮并通关，方便连着看下一块棋盘。上线前关掉")]
     public bool allowDebugClear = true;
 
+    string lastCoverageText;
+    string[] lastChargeText;
     bool refreshDirty;   // 同一帧里多次请求刷新，只真正跑一次
 
     Image avatarImage;
@@ -1030,6 +1036,11 @@ public class PuzzleController : EventRoomBase
             var img = cellImages[key];
             if (img != null) img.color = Color.Lerp(img.color, previewColor, previewBlend);
         }
+        foreach (int key in previewMirror)
+        {
+            var img = cellImages[key];
+            if (img != null) img.color = Color.Lerp(img.color, previewMirrorColor, previewBlend);
+        }
         foreach (int key in previewOverlap)
         {
             var img = cellImages[key];
@@ -1039,7 +1050,14 @@ public class PuzzleController : EventRoomBase
         for (int i = 0; !guidedMode && i < skills.Length && i < skillButtons.Count; i++)
         {
             bool usable = skills[i].charges > 0;
-            skillChargeTexts[i].text = "×" + skills[i].charges;
+            string chargeStr = "×" + skills[i].charges;
+            if (lastChargeText == null || lastChargeText.Length != skills.Length)
+                lastChargeText = new string[skills.Length];
+            if (lastChargeText[i] != chargeStr)
+            {
+                lastChargeText[i] = chargeStr;
+                skillChargeTexts[i].text = chargeStr;
+            }
             skillChargeTexts[i].color = usable ? accentColor : new Color(0.5f, 0.5f, 0.5f);
 
             var image = skillButtons[i].GetComponent<Image>();
@@ -1062,8 +1080,13 @@ public class PuzzleController : EventRoomBase
                 ? "剩余 " + left + " 步　·　"
                 : (left == 0 ? "步数已用完　·　" : "步数不限　·　");
 
-            coverageText.text = actionPart + who + "点亮 " + lit + " / " + playable
+            string coverageStr = actionPart + who + "点亮 " + lit + " / " + playable
                 + "　·　" + percent + "%";
+            if (lastCoverageText != coverageStr)
+            {
+                lastCoverageText = coverageStr;
+                coverageText.text = coverageStr;
+            }
 
             // 行动次数快用完时整行变色提醒
             coverageText.color = left == 0 ? new Color(0.95f, 0.42f, 0.38f)
