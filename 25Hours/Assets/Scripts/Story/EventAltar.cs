@@ -200,15 +200,19 @@ public class EventAltar : InteractableBase
 
     void UpdateCore()
     {
+        // 面板永远优先：只要面板开着，就必须能按 W/S/空格/Esc，不受 done/Locked 影响
+        if (offering) { UpdateOffer(); return; }
+        if (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) { UpdateChoice(); return; }
+
+        bool near = InRange();
+        bool cleared = GameProgress.Ensure().IsEventCleared(boardEventId);
+
         // 献过东西之后，如果棋盘还没打完就不再多说；打完了走下面的「破碎的蛹」分支
-        if (done && !GameProgress.Ensure().IsEventCleared(boardEventId))
+        if (done && !cleared)
         {
             if (floatCanvas != null) floatCanvas.gameObject.SetActive(false);
             return;
         }
-
-        bool near = InRange();
-        bool cleared = GameProgress.Ensure().IsEventCleared(boardEventId);
 
         if (Locked())
         {
@@ -243,9 +247,6 @@ public class EventAltar : InteractableBase
             if (floatCanvas != null) floatCanvas.gameObject.SetActive(showApproach);
             if (floatText != null) floatText.text = approachLine;
         }
-
-        if (offering) { UpdateOffer(); return; }
-        if (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) { UpdateChoice(); return; }
 
         if (near && !busy && !ShelterDialogue.IsOpen && Input.GetKeyDown(KeyCode.Space))
         {
