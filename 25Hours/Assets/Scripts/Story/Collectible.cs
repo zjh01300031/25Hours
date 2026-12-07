@@ -45,6 +45,60 @@ public class Collectible : InteractableBase
         }
     }
 
+    // 俯视场景：靠近就自动拿（不需要碰撞体、不需要按键）
+    void Update()
+    {
+        if (Time.frameCount < armedFrame) return;
+        var top = Object.FindObjectOfType<TopDownPlayer>();
+        if (top == null) return;
+        if (Vector2.Distance(top.transform.position, transform.position) <= 1.25f)
+            CollectInternal(null);
+    }
+
+    // 事件关（俯视小人）里没有 ShelterInteractor，走进来就自动拿
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (Time.frameCount < armedFrame) return;
+        var top = other.GetComponentInParent<TopDownPlayer>();
+        if (top == null) return;
+        CollectInternal(null);
+    }
+
+    int armedFrame;
+
+    void Awake()
+    {
+        armedFrame = Time.frameCount + 2;
+
+        // 场景里没挂图的新收集物：自己画一个绿方块，保证玩家看得见
+        var sr = GetComponent<SpriteRenderer>();
+        if (sr != null && sr.sprite == null)
+        {
+            var tex = new Texture2D(8, 8);
+            for (int y = 0; y < 8; y++)
+                for (int x = 0; x < 8; x++) tex.SetPixel(x, y, Color.white);
+            tex.Apply();
+            sr.sprite = Sprite.Create(tex, new Rect(0, 0, 8, 8), new Vector2(0.5f, 0.5f), 8f, 0, SpriteMeshType.FullRect);
+            sr.color = new Color(0.55f, 0.82f, 0.55f, 0.95f);
+            sr.sortingOrder = 6;
+        }
+    }
+
+    void CollectInternal(ShelterPlayer player)
+    {
+        if (!gameObject.activeSelf) return;
+        var progress = GameProgress.Ensure();
+        int before = progress.ItemCount(itemId);
+        progress.AddItem(itemId, 1, displayName);
+        gameObject.SetActive(false);
+        Debug.Log("[收集物] 拿走 " + itemId + "（" + displayName + "）");
+        bool firstTime = before == 0;
+        if (firstTime && lines != null && lines.Length > 0 && ShelterDialogue.Instance != null)
+            ShelterDialogue.Instance.Show(displayName, lines);
+        CenterHint.Show("获得：" + displayName, 2.2f);
+        if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
+    }
+
     public override void Interact(ShelterPlayer player)
     {
         var progress = GameProgress.Ensure();
