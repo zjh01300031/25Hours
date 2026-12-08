@@ -944,8 +944,8 @@ GameObject:
   m_Component:
   - component: {fileID: 770000002}
   - component: {fileID: 770000003}
-  - component: {fileID: 770000004}
   - component: {fileID: 770000005}
+  - component: {fileID: 770000006}
   m_Layer: 0
   m_Name: "\u5F52\u5904"
   m_TagString: Untagged
@@ -1020,31 +1020,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &770000004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 770000001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b7a1c0de5f3a4a1e9c2d7f0a1b2c3d44, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  requiredEventId: 
-  speaker: 
-  lines:
-  - "\u4F60\u5439\u54CD\u4E86\u53F7\u89D2"
-  - "\u56DE\u58F0\uFF1A\u8BA9\u5B83\u6765\u627E\u6211\u5427"
-  - "\u56DE\u58F0\uFF1A\u597D"
-  fadeTo: Shelter_L0
-  doneFlag: event01_left
-  color: {r: 1, g: 0.86, b: 0.45, a: 1}
-  size: {x: 1, y: 1}
-  autoRadius: 1
-  spaceTrigger: 1
-  promptLine: "\u7A7A\u683C  \u5439\u54CD"
 --- !u!114 &770000005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1114,6 +1089,33 @@ MonoBehaviour:
   glowColor: {r: 1, g: 0.88, b: 0.55, a: 0.3}
   size: {x: 1, y: 0.7}
   autoGuessRequiredItem: 1
+--- !u!114 &770000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 770000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3c20758598df0f4697f54be01a360ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u7B2C 0 \u5C42"
+  verb: "\u79BB\u5F00"
+  highlight: {fileID: 0}
+  targetScene: Shelter_L0
+  requiredEventId: 
+  unlockIfBoardCleared: 
+  requireItems: []
+  missingLine: "\u95E8\u6CA1\u6709\u53CD\u5E94 \u2014\u2014 \u597D\u50CF\u8FD8\u7F3A\u4E86\u4EC0\u4E48\u3002"
+  lockedSpeaker: "\u65C1\u767D"
+  lockedLines: []
+  openSpeaker: "\u65C1\u767D"
+  openLines:
+  - "\u4F60\u5439\u54CD\u4E86\u53F7\u89D2"
+  - "\u56DE\u58F0\uFF1A\u8BA9\u5B83\u6765\u627E\u6211\u5427"
+  - "\u56DE\u58F0\uFF1A\u597D"
 --- !u!1 &804086877
 GameObject:
   m_ObjectHideFlags: 0

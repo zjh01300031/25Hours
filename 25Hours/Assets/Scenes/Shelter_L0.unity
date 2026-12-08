@@ -573,7 +573,7 @@ Transform:
   m_GameObject: {fileID: 154770186}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.1534, y: 0.72, z: 0}
+  m_LocalPosition: {x: -1.15, y: 0.63, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2877,7 +2877,7 @@ MonoBehaviour:
   itemId: item_doll_5
   itemName: "\u8737\u7F29\u7684\u4EBA\u5076"
   promptLine: "\u7A7A\u683C  \u6361\u8D77"
-  radius: 1.6
+  radius: 2
   pickupLine: 
   gainLine: 
   sprite: {fileID: 0}
@@ -2893,7 +2893,7 @@ Transform:
   m_GameObject: {fileID: 1381467967}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2, y: 0.95, z: 0}
+  m_LocalPosition: {x: 2, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
