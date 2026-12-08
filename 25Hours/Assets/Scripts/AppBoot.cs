@@ -18,6 +18,7 @@ public class AppBoot : MonoBehaviour
 
     void Awake()
     {
+        EnsureEventDarkness();
         var bootScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
         Area2Bootstrap.Ensure(bootScene);
         var bg = GameObject.Find("背景图");
@@ -358,5 +359,19 @@ public class AppBoot : MonoBehaviour
         Debug.Log(sb.ToString());
         foreach (var d in FindObjectsOfType<EventEntryDoor>())
             Debug.Log("[进度诊断] 门 " + d.name + " -> " + d.targetScene + " unlocked=" + d.IsUnlockedForDebug());
+    }
+
+    // 事件一没有「事件暗场」对象时，运行时补一个（半径/柔边可在 Inspector 里改；这里是默认值）
+    static void EnsureEventDarkness()
+    {
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Event_01") return;
+        if (FindObjectOfType<EventDarkness>() != null) return;
+        var go = new GameObject("事件暗场");
+        var d = go.AddComponent<EventDarkness>();
+        d.radius = 3.2f;
+        d.softness = 1.6f;
+        d.darkness = 1f;
+        d.sortingOrder = 120;
+        Debug.Log("[暗场] Event_01 缺暗场，已运行时补上 radius=3.2");
     }
 }
