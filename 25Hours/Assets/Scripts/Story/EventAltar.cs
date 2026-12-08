@@ -102,6 +102,8 @@ public class EventAltar : InteractableBase
     public string returnChoiceTitle = "";
     public string[] returnChoices = new string[0];
     [TextArea(1, 3)] public string[] returnChoiceLines = new string[0];
+    [Tooltip("每个选项选完后去哪个场景（可留空）。填 Shelter_L0 就是『回到第 0 层』")]
+    public string[] returnChoiceScenes = new string[0];
     public string returnDoneFlag = "";
     public string giveItemId = "";
     public string giveItemName = "";
