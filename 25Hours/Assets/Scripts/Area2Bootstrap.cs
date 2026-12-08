@@ -16,7 +16,7 @@ public static class Area2Bootstrap
     public static void Ensure(string sceneName)
     {
         if (sceneName == "Shelter_2F") { EnsureGiftNpc(); EnsurePortalPads(); }
-        else if (sceneName == "Shelter_L0") EnsureDoor();
+        else if (sceneName == "Shelter_L0") { EnsureDoor(); EnsureTeleportDoors(); }
     }
 
     static Sprite Load(string path)
@@ -126,5 +126,40 @@ public static class Area2Bootstrap
         col.isTrigger = true;
         col.radius = 0.5f;
         return go.AddComponent<PortalPad>();
+    }
+
+    // 第0层：两扇「传送门」互相穿越（场景里只有碰撞体、没有脚本，运行时不回来）
+    static void EnsureTeleportDoors()
+    {
+        var a = GameObject.Find("传送门");
+        var b = GameObject.Find("传送门2");
+        if (a == null || b == null)
+        {
+            Debug.LogWarning("[传送门] 找不到 传送门 / 传送门2");
+            return;
+        }
+
+        var pa = a.GetComponent<PortalPad>();
+        if (pa == null) pa = a.AddComponent<PortalPad>();
+        var pb = b.GetComponent<PortalPad>();
+        if (pb == null) pb = b.AddComponent<PortalPad>();
+
+        foreach (var go in new[] { a, b })
+        {
+            var col = go.GetComponent<Collider2D>();
+            if (col == null)
+            {
+                var c = go.AddComponent<BoxCollider2D>();
+                c.isTrigger = true;
+                c.size = new Vector2(1.2f, 2.6f);
+            }
+            else col.isTrigger = true;
+        }
+
+        pa.pair = pb; pb.pair = pa;
+        pa.spawnOffset = new Vector3(1.0f, 0f, 0f);
+        pb.spawnOffset = new Vector3(-1.0f, 0f, 0f);
+        pa.cooldown = pb.cooldown = 0.8f;
+        Debug.Log("[传送门] 已把 传送门 / 传送门2 配成互相穿越");
     }
 }
