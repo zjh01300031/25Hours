@@ -20,7 +20,6 @@ public class AppBoot : MonoBehaviour
     {
         var bootScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
         Area2Bootstrap.Ensure(bootScene);
-        EventExitBootstrap.Ensure(bootScene);
         var bg = GameObject.Find("背景图");
         if (bg != null)
         {
