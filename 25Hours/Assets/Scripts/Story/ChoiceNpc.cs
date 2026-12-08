@@ -101,6 +101,21 @@ public class ChoiceNpc : InteractableBase
     }
 
 
+    [Tooltip("不依赖交互器：站在这个距离内按空格也能对话（兜底）")]
+    public float fallbackRadius = 3f;
+    float lastFallbackTime = -1f;
+
+    void Update()
+    {
+        // 兜底触发：交互器找不到目标（LayerMask/Collider 出问题）时，NPC 仍然能对话
+        if (InputGate.Blocked || ShelterDialogue.IsOpen) return;
+        if (Time.time - lastFallbackTime < 0.3f) return;
+        var player = FindObjectOfType<ShelterPlayer>();
+        if (player == null) return;
+        if (Vector2.Distance(player.transform.position, transform.position) > fallbackRadius) return;
+        if (Input.GetKeyDown(KeyCode.Space)) { lastFallbackTime = Time.time; Interact(player); }
+    }
+
     public override void Interact(ShelterPlayer player)
     {
         if (!string.IsNullOrEmpty(requireEventId)
@@ -310,7 +325,7 @@ public class ChoiceUI : MonoBehaviour
     void Update()
     {
         if (BoardIntroUI.IsPlaying || InputGate.Blocked) return;
-        if (!IsOpen) return;
+
         if (Time.frameCount == openedFrame) return;   // 打开这一帧按的空格别当成确定
 
         if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
