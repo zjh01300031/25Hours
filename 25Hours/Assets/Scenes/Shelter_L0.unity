@@ -3020,7 +3020,7 @@ MonoBehaviour:
   highlight: {fileID: 0}
   detectRadius: 2.2
   targetScene: Shelter_2F
-  requiredEventId: 
+  requiredEventId: event_02
   unlockIfBoardCleared: 
   requireItems: []
   missingLine: "\u95E8\u6CA1\u6709\u53CD\u5E94 \u2014\u2014 \u597D\u50CF\u8FD8\u7F3A\u4E86\u4EC0\u4E48\u3002"
@@ -3082,7 +3082,7 @@ Transform:
   m_GameObject: {fileID: 1516763833}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.55, y: -1.2, z: 0}
+  m_LocalPosition: {x: -0.22, y: 5.15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

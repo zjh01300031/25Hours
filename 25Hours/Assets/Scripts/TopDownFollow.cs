@@ -13,6 +13,8 @@ public class TopDownFollow : MonoBehaviour
     public float orthoSize = 4.5f;
     [Header("只显示背景图范围（不给就自动找「背景图」）")]
     public bool fitToBackground = false;
+    [Header("构图：人物在画面水平方向的 0~1 位置（0.667 = 右侧 2/3，0.333 = 左侧 1/3）")]
+    [Range(0.1f, 0.9f)] public float screenAnchorX = 0.667f;
     public SpriteRenderer background;
 
     Camera cam;
@@ -20,6 +22,9 @@ public class TopDownFollow : MonoBehaviour
     void Start()
     {
         cam = GetComponent<Camera>();
+        Debug.Log("[构图] cam=" + name + " ortho=" + (cam != null ? cam.orthographic.ToString() : "?") +
+                  " size=" + (cam != null ? cam.orthographicSize.ToString("0.00") : "?") +
+                  " anchor=" + screenAnchorX.ToString("0.000"));
         if (cam != null && forceOrtho)
         {
             cam.orthographic = true;
@@ -49,7 +54,9 @@ public class TopDownFollow : MonoBehaviour
         float halfH = cam != null ? cam.orthographicSize : orthoSize;
         float halfW = cam != null ? cam.orthographicSize * cam.aspect : orthoSize * 16f / 9f;
 
-        float tx = Mathf.Clamp(target.position.x, minX + halfW, maxX - halfW);
+        // 让 target 落在屏幕 widthFrac 处：相机相对目标左移 (0.5 - f) * 视野宽
+        float biasX = (0.5f - screenAnchorX) * halfW * 2f;
+        float tx = Mathf.Clamp(target.position.x + biasX, minX + halfW, maxX - halfW);
         float ty = Mathf.Clamp(target.position.y, minY + halfH, maxY - halfH);
         var want = new Vector3(tx, ty, transform.position.z);
         transform.position = Vector3.Lerp(transform.position, want, 1f - Mathf.Exp(-smooth * Time.deltaTime));
