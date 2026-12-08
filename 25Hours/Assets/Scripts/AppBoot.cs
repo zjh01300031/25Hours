@@ -82,6 +82,9 @@ public class AppBoot : MonoBehaviour
 
         SanitizeGhostColliders();
 
+        if (Array.IndexOf(Environment.GetCommandLineArgs(), "-dlgtest") >= 0)
+            StartCoroutine(DlgTest());
+
         // F1 调试面板：坐标 / 速度 / 踩地 / 输入状态
         if (FindObjectOfType<DebugOverlay>() == null)
             new GameObject("调试面板").AddComponent<DebugOverlay>();
@@ -374,4 +377,19 @@ public class AppBoot : MonoBehaviour
         d.sortingOrder = 120;
         Debug.Log("[暗场] Event_01 缺暗场，已运行时补上 radius=3.2");
     }
+
+    System.Collections.IEnumerator DlgTest()
+    {
+        yield return new WaitForSeconds(1.2f);
+        var dlg = ShelterDialogue.Instance;
+        if (dlg == null) { Debug.Log("[对话测试] 场景里没有 ShelterDialogue"); yield break; }
+        dlg.Show("白云少女", new string[] { "测试台词第一句：字能不能显示出来", "第二句：空格继续" });
+        Debug.Log("[对话测试] 已 Show");
+        yield return new WaitForSeconds(1.2f);
+        string path = "D:/Unity2D/Build/shots/dlgtest.png";
+        System.IO.Directory.CreateDirectory("D:/Unity2D/Build/shots");
+        ScreenCapture.CaptureScreenshot(path);
+        Debug.Log("[对话测试] 截图 " + path);
+    }
+
 }
