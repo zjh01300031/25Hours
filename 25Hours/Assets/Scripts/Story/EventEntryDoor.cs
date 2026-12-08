@@ -74,6 +74,11 @@ public class EventEntryDoor : InteractableBase
         }
 
         bool unlocked = Unlocked;
+        if (!unlocked && (lockedLines == null || lockedLines.Length == 0))
+        {
+            CenterHint.Show(string.IsNullOrEmpty(missingLine) ? "入口还没有打开。" : "入口还没有打开。", 2f);
+            yield break;
+        }
         var lines = unlocked ? openLines : lockedLines;
         var speaker = unlocked ? openSpeaker : lockedSpeaker;
 
