@@ -225,7 +225,13 @@ public class InventoryUI : MonoBehaviour
     {
         if (panel != null) return;
 
-                var canvas = RuntimeUI.CreateCanvas("背包界面", 70);
+                // 场景来回切时，旧画布可能还留着：先清干净，保证只有一个背包面板
+        int stale = 0;
+        foreach (var c in Object.FindObjectsOfType<Canvas>())
+            if (c.name == "背包界面" && c.gameObject != gameObject) { Object.Destroy(c.gameObject); stale++; }
+        Debug.Log("[背包] 新建面板 实例=" + GetInstanceID() + " 清掉旧画布=" + stale);
+
+        var canvas = RuntimeUI.CreateCanvas("背包界面", 70);
         // 不能挂在玩家子物体上：嵌套 Canvas 会继承父级缩放，面板会歪
 
 

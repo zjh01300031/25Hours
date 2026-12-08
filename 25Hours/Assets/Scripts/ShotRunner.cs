@@ -99,6 +99,19 @@ public class ShotRunner : MonoBehaviour
 
 
 
+        if (!string.IsNullOrEmpty(Arg("-bagrt")))
+        {
+            Debug.Log("[背包往返] 去事件一再回来");
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Event_01");
+            yield return new WaitForSeconds(1.6f);
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Shelter_L0");
+            yield return new WaitForSeconds(1.6f);
+            var inv2 = UnityEngine.Object.FindObjectOfType<InventoryUI>();
+            if (inv2 != null) inv2.SendMessage("Open", SendMessageOptions.DontRequireReceiver);
+            Debug.Log("[背包往返] 回来后重新打开背包 inv=" + (inv2 != null));
+            yield return new WaitForSeconds(0.6f);
+        }
+
         // -bag：塞三个人偶并打开背包，用来截背包图
         if (!string.IsNullOrEmpty(Arg("-bag")))
         {
