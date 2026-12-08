@@ -1535,10 +1535,12 @@ MonoBehaviour:
   - title: "\u628A\u624B\u6309\u4E0A\u53BB"
     lines:
     - "\u6307\u5C16\u4F20\u6765\u4E00\u70B9\u6E29\u5EA6\u3002"
+    goToScene: 0
     targetScene: 
   - title: "\u5148\u56DE\u7B2C 0 \u5C42"
     lines:
     - "\u4F60\u9000\u540E\u4E24\u6B65\u3002"
+    goToScene: 1
     targetScene: Shelter_L0
   radius: 2
   oneShot: 0
@@ -2624,10 +2626,12 @@ MonoBehaviour:
   - title: "\u6253\u5F00\u770B\u770B"
     lines:
     - "\u91CC\u9762\u53EA\u6709\u51E0\u5757\u788E\u5E03\u3002"
+    goToScene: 0
     targetScene: 
   - title: "\u53BB\u533A\u57DF\u4E8C"
     lines:
     - "\u4F60\u51B3\u5B9A\u6362\u4E2A\u5730\u65B9\u3002"
+    goToScene: 1
     targetScene: Shelter_2F
   radius: 2
   oneShot: 0
@@ -4796,9 +4800,11 @@ MonoBehaviour:
   - title: "\u6570\u4E00\u6570"
     lines:
     - "\u6570\u5230\u4E09\u5341\u5C31\u4E71\u4E86\u3002"
+    goToScene: 0
     targetScene: 
   - title: "\u79BB\u5F00"
     lines: []
+    goToScene: 1
     targetScene: Shelter_L0
   radius: 2
   oneShot: 0

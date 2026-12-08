@@ -12,7 +12,11 @@ public class StoryProp : MonoBehaviour
     {
         [TextArea(1, 2)] public string title = "";      // 按钮上的字
         [TextArea(1, 3)] public string[] lines = new string[0];   // 点了之后说的话
-        [Tooltip("选完切到哪个场景（留空 = 不切）")] public string targetScene = "";
+        [Tooltip("勾上：这一步结束后自动切到 Target Scene（对话念完再切）")] public bool goToScene = false;
+        [Tooltip("切到哪个场景（goToScene 勾上才用）")] public string targetScene = "";
+        [Tooltip("需要这个标记才可选（留空 = 无限制）")] public string requireFlag = "";
+        [Tooltip("需要这块棋盘通关才可选（留空 = 无限制）")] public string requireBoardCleared = "";
+        [Tooltip("条件不满足时直接不显示（默认：显示但置灰不可点）")] public bool hideWhenLocked = false;
     }
 
     [Header("外观")]
@@ -112,11 +116,12 @@ public class StoryProp : MonoBehaviour
             CloseChoice();
             yield return Say(options[pick].lines);
 
-            if (!string.IsNullOrEmpty(options[pick].targetScene))
+            if (options[pick].goToScene && !string.IsNullOrEmpty(options[pick].targetScene))
             {
                 CloseSay();
                 busy = false;
                 if (player != null) player.InputEnabled = true;
+                yield return new WaitForSeconds(0.15f);
                 SceneFade.FadeTo(options[pick].targetScene, 0.5f, 0.4f, 0.6f);
                 if (oneShot) used = true;
                 yield break;
@@ -147,16 +152,44 @@ public class StoryProp : MonoBehaviour
         sayPanel.gameObject.SetActive(false);
     }
 
+    static int[] rowToOption = new int[0];
+
+    bool OptionAvailable(Option o)
+    {
+        if (o == null) return false;
+        var gp = GameProgress.Ensure();
+        if (!string.IsNullOrEmpty(o.requireFlag) && !gp.HasFlag(o.requireFlag)) return false;
+        if (!string.IsNullOrEmpty(o.requireBoardCleared) && !gp.IsEventCleared(o.requireBoardCleared)) return false;
+        return true;
+    }
+
     void OpenChoice()
     {
         EnsureCanvas();
         choicePanel.gameObject.SetActive(true);
+
+        var list = new System.Collections.Generic.List<int>();
+        for (int i = 0; i < options.Length; i++)
+        {
+            bool ok = OptionAvailable(options[i]);
+            if (!ok && options[i].hideWhenLocked) continue;
+            list.Add(i);
+        }
+        rowToOption = list.ToArray();
+
         for (int i = 0; i < optionRows.Length; i++)
         {
-            bool on = i < options.Length;
+            bool on = i < rowToOption.Length;
             optionRows[i].gameObject.SetActive(on);
             optionButtons[i].gameObject.SetActive(on);
-            if (on) optionRows[i].text = options[i].title;
+            if (on)
+            {
+                int real = rowToOption[i];
+                bool unlocked = OptionAvailable(options[real]);
+                optionRows[i].text = options[real].title + (unlocked ? "" : "（条件未满足）");
+                optionRows[i].color = unlocked ? new Color(0.80f, 0.81f, 0.84f) : new Color(0.42f, 0.43f, 0.46f);
+                optionButtons[i].interactable = unlocked;
+            }
         }
     }
 
@@ -190,7 +223,12 @@ public class StoryProp : MonoBehaviour
             var btn = row.gameObject.AddComponent<Button>();
             btn.targetGraphic = row;
             int captured = i;
-            btn.onClick.AddListener(() => { cursor = captured; choosing = false; });
+            btn.onClick.AddListener(() =>
+            {
+                if (rowToOption == null || captured >= rowToOption.Length) return;
+                cursor = rowToOption[captured];
+                choosing = false;
+            });
             optionButtons[i] = btn;
         }
         choicePanel.gameObject.SetActive(false);
