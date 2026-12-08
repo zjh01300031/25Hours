@@ -12,6 +12,12 @@ public class EventDarkness : MonoBehaviour
     [Tooltip("边缘过渡宽度（世界单位）")]
     public float softness = 1.6f;
 
+    [Tooltip("亮区高度倍数：1=圆形，2=竖直方向亮两倍（高度可调）")]
+    public float heightScale = 1f;
+
+    [Tooltip("该事件通关后暗场自动消失（留空=不消失）")]
+    public string hideAfterEventId = "board_01";
+
     [Tooltip("最黑处的不透明度")]
     [Range(0f, 1f)] public float darkness = 1f;
 
@@ -29,7 +35,7 @@ public class EventDarkness : MonoBehaviour
     void Start()
     {
         // 事件一打完之后，这层不再黑暗
-        if (GameProgress.Ensure().IsEventCleared("board_01"))
+        if (!string.IsNullOrEmpty(hideAfterEventId) && GameProgress.Ensure().IsEventCleared(hideAfterEventId))
         {
             gameObject.SetActive(false);
             return;
@@ -59,7 +65,7 @@ public class EventDarkness : MonoBehaviour
         sr = go.AddComponent<SpriteRenderer>();
         sr.color = new Color(0f, 0f, 0f, darkness);
         sr.sortingOrder = sortingOrder;
-        sr.sprite = MakeMask(radius, softness, Size());
+        sr.sprite = MakeMask(radius, softness, heightScale, Size());
         cacheRadius = radius; cacheSoft = softness; cacheSize = Size();
     }
 
@@ -129,7 +135,7 @@ public class EventDarkness : MonoBehaviour
         return _solid;
     }
 
-    static Sprite MakeMask(float r, float soft, float worldSize)
+    static Sprite MakeMask(float r, float soft, float hScale, float worldSize)
     {
         const int N = 256;
         var tex = new Texture2D(N, N, TextureFormat.RGBA32, false);
@@ -147,7 +153,7 @@ public class EventDarkness : MonoBehaviour
             for (int x = 0; x < N; x++)
             {
                 float dx = (x + 0.5f - half) / half;
-                float dy = (y + 0.5f - half) / half;
+                float dy = (y + 0.5f - half) / half / Mathf.Max(0.05f, hScale);
                 float d = Mathf.Sqrt(dx * dx + dy * dy);     // 0=中心, 1=边缘
                 float a = Mathf.Clamp01((d - holeFrac) / softFrac);
                 px[y * N + x] = new Color32(0, 0, 0, (byte)(a * 255f));
@@ -169,12 +175,21 @@ public class EventDarkness : MonoBehaviour
         if (cam == null || sr == null) return;
         if (player == null && topDown == null) FindPlayer();
 
+        // 通关了就彻底消失
+        if (!string.IsNullOrEmpty(hideAfterEventId) && GameProgress.Ensure().IsEventCleared(hideAfterEventId))
+        {
+            if (sr != null) sr.enabled = false;
+            var masks = transform.parent != null ? transform.parent.Find("事件黑边") : null;
+            if (masks != null) masks.gameObject.SetActive(false);
+            return;
+        }
+
         float size = Size();
         if (!Mathf.Approximately(cacheRadius, radius) || !Mathf.Approximately(cacheSoft, softness)
             || !Mathf.Approximately(cacheSize, size))
         {
             cacheRadius = radius; cacheSoft = softness; cacheSize = size;
-            sr.sprite = MakeMask(radius, softness, size);
+            sr.sprite = MakeMask(radius, softness, heightScale, size);
         }
 
         if (sr.transform.parent != camT)
