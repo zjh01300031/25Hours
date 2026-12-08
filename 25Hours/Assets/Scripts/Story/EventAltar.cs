@@ -35,6 +35,13 @@ public class EventAltar : InteractableBase
     {
         [TextArea(1, 2)] public string text = "";
         [TextArea(1, 3)] public string[] lines = new string[0];
+
+        [Header("选项说完之后（可留空）")]
+        [Tooltip("再接一段台词")]
+        [TextArea(1, 3)] public string[] nextLines = new string[0];
+        [Tooltip("再接一组选项（可无限递归）")]
+        public string nextTitle = "";
+        public AltarOption[] nextOptions = new AltarOption[0];
     }
 
     [Header("二选一")]
@@ -530,10 +537,11 @@ public class EventAltar : InteractableBase
             while (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) yield return null;
         }
         int picked = cursor;
-        string[] chosen = PickLines(options, optCount, picked);
+        // 选中项的台词 / 后续选项 / 后续台词，全部递归执行
+        if (options != null && picked >= 0 && picked < options.Length)
+            yield return RunChain(options[picked]);
 
         yield return null;
-        if (chosen != null && chosen.Length > 0) yield return SayLines(chosen);
         yield return null;
         yield return SayLines(afterLines);
         yield return null;
@@ -801,6 +809,23 @@ bool offered = false;
         for (int i = 0; i < texts.Length; i++) arr[i] = new AltarOption { text = texts[i], lines = new string[0] };
         choiceTitleOverride = title;
         OpenChoice(arr, Mathf.Min(texts.Length, optionRows.Count > 0 ? optionRows.Count : texts.Length));
+    }
+
+    IEnumerator RunChain(AltarOption opt)
+    {
+        if (opt == null) yield break;
+        if (opt.lines != null && opt.lines.Length > 0) yield return SayLines(opt.lines);
+
+        if (opt.nextOptions != null && opt.nextOptions.Length > 0)
+        {
+            choiceTitleOverride = string.IsNullOrEmpty(opt.nextTitle) ? "然后呢？" : opt.nextTitle;
+            OpenChoice(opt.nextOptions, opt.nextOptions.Length);
+            while (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) yield return null;
+            int pick = Mathf.Clamp(cursor, 0, opt.nextOptions.Length - 1);
+            yield return RunChain(opt.nextOptions[pick]);
+        }
+
+        if (opt.nextLines != null && opt.nextLines.Length > 0) yield return SayLines(opt.nextLines);
     }
 
     void OpenChoice(AltarOption[] arr, int count)
