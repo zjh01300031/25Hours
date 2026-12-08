@@ -10,6 +10,9 @@ public class SimplePickup : MonoBehaviour
     public string itemName = "某件东西";
     public string promptLine = "空格  捡起";
     public float radius = 1.6f;
+    [Tooltip("走进范围就自动捡（不依赖按键）")]
+    public bool autoPickWhenNear = true;
+    float nearSince = -1f;
 
     [Header("台词（留空就不弹对话）")]
     [TextArea(1, 2)] public string pickupLine = "";
@@ -103,7 +106,12 @@ public class SimplePickup : MonoBehaviour
             canvas.gameObject.SetActive(near);
             if (near && prompt != null) prompt.text = promptLine;
         }
-        if (!near) return;
+        if (!near) { nearSince = -1f; return; }
+        if (autoPickWhenNear)
+        {
+            if (nearSince < 0f) nearSince = Time.time;
+            if (Time.time - nearSince > 0.3f) { StartCoroutine(Pickup()); return; }
+        }
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
