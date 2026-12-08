@@ -18,9 +18,7 @@ public class AppBoot : MonoBehaviour
 
     void Awake()
     {
-        var bootScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-        Area2Bootstrap.Ensure(bootScene);
-        if (bootScene == "Event_01") InspectPointsBootstrap.Ensure(null);
+        Area2Bootstrap.Ensure(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
         var bg = GameObject.Find("背景图");
         if (bg != null)
         {
