@@ -216,7 +216,7 @@ public class EventEntryDoor : InteractableBase
         Gizmos.DrawCube(transform.position, new Vector3(size.x, size.y, 0.01f));
 #if UNITY_EDITOR
         UnityEditor.Handles.Label(transform.position + Vector3.up * (size.y * 0.5f + 0.25f),
-            "出口 -> " + targetScene + (string.IsNullOrEmpty(requiredEventId) ? "" : "（需 " + requiredEventId + "）"));
+            "入口门 -> " + targetScene + (string.IsNullOrEmpty(requiredEventId) ? "" : "（需 " + requiredEventId + "）"));
 #endif
     }
 }
