@@ -105,8 +105,12 @@ public class SimplePickup : MonoBehaviour
         }
         if (!near) return;
 
-        if (Input.GetKeyDown(KeyCode.Space) && KeyGuard.SpaceFree && KeyGuard.TakeSpace())
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            Debug.Log("[拾取] 收到空格 " + name + " near=" + near);
+            KeyGuard.TakeSpace();
             StartCoroutine(Pickup());
+        }
     }
 
     IEnumerator Pickup()
