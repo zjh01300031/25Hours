@@ -728,7 +728,8 @@ bool offered = false;
         SayClose();
         yield return null;
         busy = false;
-        if (!string.IsNullOrEmpty(targetScene)) SceneFade.FadeTo(targetScene, 0.4f, 0.3f, 0.6f);
+        if (!string.IsNullOrEmpty(targetScene)) RememberReturnPoint();
+            SceneFade.FadeTo(targetScene, 0.4f, 0.3f, 0.6f);
     }
 
     void LockMove(bool lockIt)
@@ -871,6 +872,17 @@ bool offered = false;
     }
 
     // ---------------- 投物面板 ----------------
+    void RememberReturnPoint()
+    {
+        // 记住"从棋盘回来时站在哪"：祭台前方一点，避免和祭台重叠
+        var here = transform.position + Vector3.right * 0.9f;
+        PlayerPrefs.SetString("ret.scene", gameObject.scene.name);
+        PlayerPrefs.SetFloat("ret.x", here.x);
+        PlayerPrefs.SetFloat("ret.y", here.y);
+        PlayerPrefs.Save();
+        Debug.Log($"[祭台] 记住返回点 {gameObject.scene.name} @ ({here.x:0.00},{here.y:0.00})");
+    }
+
     void OpenOffer()
     {
         if (collectOnly) return;
@@ -1011,7 +1023,8 @@ bool offered = false;
         {
             GameProgress.Ensure().SetFlag(doneFlag);
             done = true;
-            if (SceneFade.Busy == false) SceneFade.FadeTo(targetScene, 0.4f, 0.3f, 0.6f);
+            if (SceneFade.Busy == false) RememberReturnPoint();
+            SceneFade.FadeTo(targetScene, 0.4f, 0.3f, 0.6f);
         }
     }
 

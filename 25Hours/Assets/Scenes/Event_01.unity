@@ -535,6 +535,144 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &238979440
+GameObject:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 238979441}
+  - component: {fileID: 238979444}
+  - component: {fileID: 238979445}
+  m_Layer: 0
+  m_Name: cm
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &238979441
+Transform:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 238979440}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 672314543}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &238979444
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 238979440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &238979445
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 238979440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad980451443d70438faac0bc6c235a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_TrackedObjectOffset: {x: 10, y: 5.5, z: 0}
+  m_LookaheadTime: 0
+  m_LookaheadSmoothing: 0
+  m_LookaheadIgnoreY: 0
+  m_XDamping: 1
+  m_YDamping: 1
+  m_ZDamping: 1
+  m_TargetMovementOnly: 1
+  m_ScreenX: 0.5
+  m_ScreenY: 0.5
+  m_CameraDistance: 10
+  m_DeadZoneWidth: 0
+  m_DeadZoneHeight: 0
+  m_DeadZoneDepth: 0
+  m_UnlimitedSoftZone: 0
+  m_SoftZoneWidth: 0.8
+  m_SoftZoneHeight: 0.8
+  m_BiasX: 0
+  m_BiasY: 0
+  m_CenterOnActivate: 1
+  m_GroupFramingMode: 2
+  m_AdjustmentMode: 0
+  m_GroupFramingSize: 0.8
+  m_MaxDollyIn: 5000
+  m_MaxDollyOut: 5000
+  m_MinimumDistance: 1
+  m_MaximumDistance: 5000
+  m_MinimumFOV: 3
+  m_MaximumFOV: 60
+  m_MinimumOrthoSize: 1
+  m_MaximumOrthoSize: 5000
+--- !u!1 &301938620
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 301938621}
+  - component: {fileID: 301938622}
+  m_Layer: 0
+  m_Name: "\u6697\u573A"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &301938621
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 301938620}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 20.894703, y: 8, z: 611152.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1074766200}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &301938622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 301938620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4697bf821b1c5764c89906bd34884cd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  radius: 3.2
+  softness: 1.6
+  heightScale: 2
+  hideAfterEventId: board_01
+  darkness: 1
+  sortingOrder: 120
 --- !u!1 &334941322
 GameObject:
   m_ObjectHideFlags: 0
@@ -1116,6 +1254,78 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &672314541
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 672314543}
+  - component: {fileID: 672314542}
+  m_Layer: 0
+  m_Name: Virtual Camera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &672314542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672314541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ExcludedPropertiesInInspector:
+  - m_Script
+  m_LockStageInInspector: 
+  m_StreamingVersion: 20170927
+  m_Priority: 10
+  m_StandbyUpdate: 2
+  m_LookAt: {fileID: 0}
+  m_Follow: {fileID: 1074766200}
+  m_Lens:
+    FieldOfView: 60
+    OrthographicSize: 8.3
+    NearClipPlane: 0.3
+    FarClipPlane: 1000
+    Dutch: 0
+    ModeOverride: 0
+    LensShift: {x: 0, y: 0}
+    GateFit: 2
+    FocusDistance: 10
+    m_SensorSize: {x: 1, y: 1}
+  m_Transitions:
+    m_BlendHint: 0
+    m_InheritPosition: 0
+    m_OnCameraLive:
+      m_PersistentCalls:
+        m_Calls: []
+  m_LegacyBlendHint: 0
+  m_ComponentOwner: {fileID: 238979441}
+--- !u!4 &672314543
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672314541}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.5, y: 2.82, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 238979441}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &696757232
 GameObject:
   m_ObjectHideFlags: 0
@@ -1384,11 +1594,11 @@ Transform:
   m_GameObject: {fileID: 877594269}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -52.48, y: -9.81, z: 0}
+  m_LocalPosition: {x: -45.98, y: -7.13, z: 0}
   m_LocalScale: {x: 8.397496, y: 6.582349, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1074766200}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &908504465
 GameObject:
@@ -2053,7 +2263,10 @@ Transform:
   m_LocalPosition: {x: -6.5, y: -2.68, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 877594271}
+  - {fileID: 1900000002}
+  - {fileID: 301938621}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1100315942
@@ -2343,7 +2556,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1160444454}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 68.1583, y: -17.3508, z: 0}
   m_LocalScale: {x: 3.209142, y: 0.69744873, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3239,8 +3452,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1667577059}
-  - component: {fileID: 1667577058}
   - component: {fileID: 1667577060}
+  - component: {fileID: 1667577058}
+  - component: {fileID: 1667577061}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3283,7 +3497,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 9
+  orthographic size: 8.3
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -3308,8 +3522,8 @@ Transform:
   m_GameObject: {fileID: 1667577056}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -38, y: -3, z: -10}
-  m_LocalScale: {x: 1, y: 2, z: 1}
+  m_LocalPosition: {x: 3.5, y: 2.82, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -3321,12 +3535,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1667577056}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b55583d6004c5a64e9fe8e597de637a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 0}
+  target: {fileID: 1074766200}
   smooth: 8
   minX: -480.2
   maxX: 479.8
@@ -3334,9 +3548,43 @@ MonoBehaviour:
   maxY: 144
   forceOrtho: 1
   orthoSize: 9
-  fitToBackground: 0
+  fitToBackground: 1
   screenAnchorX: 0.667
-  background: {fileID: 2108620149}
+  background: {fileID: 908504466}
+--- !u!114 &1667577061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667577056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ShowDebugText: 0
+  m_ShowCameraFrustum: 1
+  m_IgnoreTimeScale: 0
+  m_WorldUpOverride: {fileID: 0}
+  m_UpdateMethod: 1
+  m_BlendUpdateMethod: 1
+  m_DefaultBlend:
+    m_Style: 1
+    m_Time: 2
+    m_CustomCurve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  m_CustomBlends: {fileID: 0}
+  m_CameraCutEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_CameraActivatedEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1706044339
 GameObject:
   m_ObjectHideFlags: 0
@@ -3598,7 +3846,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1900000002
 Transform:
   m_ObjectHideFlags: 0
@@ -3607,12 +3855,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1900000001}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -47.4, y: -5.12, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1074766200}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1900000003
 MonoBehaviour:
@@ -3628,6 +3876,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 10
   softness: 2
+  heightScale: 1
+  hideAfterEventId: board_01
   darkness: 1
   sortingOrder: 120
 --- !u!1 &1909331218
@@ -3716,7 +3966,7 @@ Transform:
   m_GameObject: {fileID: 1920523278}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10, y: -2.77, z: 0}
+  m_LocalPosition: {x: -54, y: -8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3783,7 +4033,12 @@ MonoBehaviour:
   optionA: "\u7F13\u6162\u9760\u8FD1"
   optionB: "\u5C0F\u5FC3\u4F38\u624B"
   options: []
-  afterOptions: []
+  afterOptions:
+  - text: 
+    lines: []
+    nextLines: []
+    nextTitle: 
+    nextOptions: []
   replyA:
   - "\u4E00\u56E2\u9ED1\u5F71\u6084\u6084\u5730\u547C\u5438\u7740"
   replyB:
@@ -3795,6 +4050,7 @@ MonoBehaviour:
   - "\u4F60\uFF1A\u770B\u6765\u5C31\u662F\u8FD9\u91CC\u4E86"
   - "\u4F60\uFF1A\u4E0D\u77E5\u9053\u600E\u4E48\u8FC7\u53BB"
   - "\u4F60\uFF1A\u4E5F\u8BB8\u662F\u65F6\u5019\u7528\u8FD9\u4EBA\u5076\u4E86"
+  - "\u6587\uFF1A\u9009\u62E9\u54EA\u4E2A\u4EBA\u5076"
   requiredItemId: item_relic_1
   wrongItemText: 
   offerTitle: "\u9009\u62E9\u54EA\u4E2A\u4EBA\u5076"
@@ -3807,6 +4063,15 @@ MonoBehaviour:
   autoStart: 0
   giveBeforeDialogue: 0
   skipOffer: 0
+  playReturnLines: 1
+  returnSpeaker: "\u65C1\u767D"
+  returnLines:
+  - "\u83B7\u5F97\u201C\u602F\u61E6\u4E4B\u5076\u201D\uFF0C\u201C\u52C7\u6C14\u7684\u788E\u7247\u201D"
+  returnChoiceTitle: 
+  returnChoices: []
+  returnChoiceLines: []
+  returnChoiceScenes: []
+  returnDoneFlag: 
   giveItemId: 
   giveItemName: 
   giveCount: 1
@@ -3830,7 +4095,7 @@ MonoBehaviour:
   targetScene: Board_01
   boardEventId: board_01
   doneFlag: event_altar_done
-  detectRadius: 2
+  detectRadius: 3
   bodyColor: {r: 0.15686275, g: 0.17254902, b: 0.20784315, a: 1}
   glowColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.3}
   size: {x: 0, y: 0}
@@ -3892,21 +4157,41 @@ MonoBehaviour:
   lines:
   - "\u4F60\u201C\u4F3C\u4E4E\u6709\u4EBA\u5728\u6C42\u6551\uFF1F"
   choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
-  optionA: "\u4E0A\u524D\u67E5\u770B"
+  optionA: 
   optionB: 
   options:
-  - text: "\u628A\u624B\u653E\u4E0A\u53BB"
-    lines: []
+  - text: 
+    lines:
+    - "\u4E0A\u524D\u67E5\u770B"
+    nextLines:
+    - "\u6C34\u6D41\u58F0\u5FFD\u7136\u6025\u4E86\u8D77\u6765"
+    - "\u9152\u676F\u4E2D\u7684\u9152\u51E0\u4E4E\u8981\u6EA2\u51FA\u6765"
+    - "\u4F60\uFF1A\u90A3\u662F\u4EC0\u4E48"
+    - "\u676F\u4E2D\u6709\u53EA\u624B\u60F3\u8981\u63A2\u51FA\u6765"
+    - "\u5B83\uFF1A\u5411\u6211\u656C\u9152\uFF0C\u544A\u8BC9\u4F60\u4E00\u4E2A\u79D8\u5BC6"
+    nextTitle: 
+    nextOptions:
+    - text: "\u656C\u9152"
+      lines:
+      - "\u656C\u9152"
+      nextLines: []
+      nextTitle: 
+      nextOptions:
+      - text: 
+        lines:
+        - "\u9009\u62E9\u5938\u5F20\u7684\u4EBA\u5076"
+        nextLines:
+        - "\u5938\u5F20\u7684\u4EBA\u5076\u88AB\u4F60\u4E22\u4E86\u51FA\u53BB"
+        nextTitle: 
+        nextOptions: []
   afterOptions:
   - text: "\u656C\u9152"
     lines:
-    - "\uFF08\u6211\u628A\u4EBA\u5076\u8F7B\u8F7B\u653E\u4E0A\u51F9\u69FD\uFF0C\u77F3\u53F0\u51B7\u4E86\u4E00\u5EA6\u3002\uFF09"
-  replyA:
-  - "\u6C34\u6D41\u58F0\u5FFD\u7136\u6025\u4E86\u8D77\u6765"
-  - "\u9152\u676F\u4E2D\u7684\u9152\u51E0\u4E4E\u8981\u6EA2\u51FA\u6765"
-  - "\u4F60\uFF1A\u90A3\u662F\u4EC0\u4E48"
-  - "\u676F\u4E2D\u6709\u53EA\u624B\u60F3\u8981\u63A2\u51FA\u6765"
-  - "\u5B83\uFF1A\u5411\u6211\u656C\u9152\uFF0C\u544A\u8BC9\u4F60\u4E00\u4E2A\u79D8\u5BC6"
+    - 
+    nextLines: []
+    nextTitle: 
+    nextOptions: []
+  replyA: []
   replyB: []
   afterLines: []
   requiredItemId: item_relic_2
@@ -3920,7 +4205,15 @@ MonoBehaviour:
   silentWhileLocked: 1
   autoStart: 0
   giveBeforeDialogue: 0
-  skipOffer: 0
+  skipOffer: 1
+  playReturnLines: 1
+  returnSpeaker: "\u65C1\u767D"
+  returnLines: []
+  returnChoiceTitle: 
+  returnChoices: []
+  returnChoiceLines: []
+  returnChoiceScenes: []
+  returnDoneFlag: 
   giveItemId: 
   giveItemName: 
   giveCount: 1
@@ -4009,14 +4302,33 @@ MonoBehaviour:
   optionA: "\u7528\u624B\u6252\u5F00"
   optionB: 
   options:
-  - text: "\u7528\u624B\u6252\u5F00"
-    lines: []
+  - text: 
+    lines:
+    - "\u7528\u624B\u6252\u5F00"
+    nextLines:
+    - "\u4F60\uFF1A\u7F20\u5F97\u5F88\u7D27"
+    - "\u4F60\uFF1A\u53EA\u80FD\u8BD5\u8BD5\u8FD9\u4E2A\u4E86"
+    nextTitle: 
+    nextOptions:
+    - text: 
+      lines:
+      - "\u70B9\u71C3"
+      nextLines: []
+      nextTitle: 
+      nextOptions:
+      - text: 
+        lines:
+        - "\u6295\u5165\u4E0D\u5C51\u7684\u4EBA\u5076"
+        nextLines: []
+        nextTitle: 
+        nextOptions: []
   afterOptions:
   - text: "\u70B9\u71C3"
     lines: []
-  replyA:
-  - "\u4F60\uFF1A\u7F20\u5F97\u5F88\u7D27"
-  - "\u4F60\uFF1A\u53EA\u80FD\u8BD5\u8BD5\u8FD9\u4E2A\u4E86"
+    nextLines: []
+    nextTitle: 
+    nextOptions: []
+  replyA: []
   replyB: []
   afterLines: []
   requiredItemId: item_relic_3
@@ -4031,13 +4343,25 @@ MonoBehaviour:
   autoStart: 0
   giveBeforeDialogue: 0
   skipOffer: 0
+  playReturnLines: 1
+  returnSpeaker: "\u65C1\u767D"
+  returnLines:
+  - "\u5265\u4E0B\u5B8C\u597D\u7684\u201C\u4E30\u88D5\u4E4B\u89D2\u201D"
+  returnChoiceTitle: 
+  returnChoices:
+  - "\u5439\u54CD\u5B83"
+  returnChoiceLines:
+  - "\u8BA9\u5B83\u6765\u627E\u6211\u5427"
+  - "\u597D"
+  returnChoiceScenes: []
+  returnDoneFlag: 
   giveItemId: 
   giveItemName: 
   giveCount: 1
   giveItemId2: 
   giveItemName2: 
   giveCount2: 1
-  returnSceneAfter: 
+  returnSceneAfter: Shelter_L0
   allowReenterAfterClear: 0
   collectOnly: 0
   collectItemId: item_06
@@ -4219,7 +4543,7 @@ Transform:
   m_GameObject: {fileID: 2108620148}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.2, y: 1, z: 0}
+  m_LocalPosition: {x: -56.7, y: 5.8, z: 0}
   m_LocalScale: {x: 24, y: 13, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4260,17 +4584,14 @@ SceneRoots:
   - {fileID: 1706044341}
   - {fileID: 696757234}
   - {fileID: 348044308}
-  - {fileID: 1074766200}
   - {fileID: 1153352048}
   - {fileID: 1518194281}
-  - {fileID: 1900000002}
   - {fileID: 2000000002}
   - {fileID: 2000000102}
   - {fileID: 2000000202}
   - {fileID: 1920523280}
   - {fileID: 1208813955}
   - {fileID: 1160444456}
-  - {fileID: 877594271}
   - {fileID: 908504467}
   - {fileID: 1570892615}
   - {fileID: 1568423228}
@@ -4278,3 +4599,5 @@ SceneRoots:
   - {fileID: 184409930}
   - {fileID: 540606044}
   - {fileID: 191568996}
+  - {fileID: 672314543}
+  - {fileID: 1074766200}

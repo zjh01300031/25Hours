@@ -80,7 +80,17 @@ public class SpawnPoint : MonoBehaviour
         var sp = player.GetComponent<ShelterPlayer>();
         if (sp != null) sp.spawnPoint = transform.position;   // 掉下去重生也用它
 
-        var landing = SnapToGround(transform.position, 0.72f);
+        Vector3 basePos = transform.position;
+        // 从棋盘回来：直接站回那座祭台前面，而不是出生点
+        if (PlayerPrefs.GetString("ret.scene", "") == gameObject.scene.name)
+        {
+            basePos = new Vector3(PlayerPrefs.GetFloat("ret.x", transform.position.x),
+                                  PlayerPrefs.GetFloat("ret.y", transform.position.y), 0f);
+            PlayerPrefs.DeleteKey("ret.scene");
+            PlayerPrefs.Save();
+            Debug.Log($"[出生点] 使用返回点 ({basePos.x:0.00},{basePos.y:0.00}) 于 {gameObject.scene.name}");
+        }
+        var landing = SnapToGround(basePos, 0.72f);
         var rb = player.GetComponent<Rigidbody2D>();
         if (rb != null) { rb.velocity = Vector2.zero; rb.position = landing; }
         player.position = landing;
