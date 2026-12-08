@@ -60,8 +60,17 @@ public static class Area2Bootstrap
     // 第 0 层：通往区域二的门（需完成事件二）
     static void EnsureDoor()
     {
-        foreach (var d in Object.FindObjectsOfType<RoomDoor>())
-            if (d.name == "入口_区域二") return;
+        // 场景里已经有一扇「入口_区域二」（可能是 EventDoor），把它搬到一层右侧可达的位置
+        var exist = GameObject.Find("入口_区域二");
+        if (exist != null)
+        {
+            if (Vector2.Distance(exist.transform.position, new Vector2(6.55f, -1.20f)) > 0.3f)
+            {
+                exist.transform.position = new Vector3(6.55f, -1.20f, 0f);
+                Debug.Log("[区域二] 把已有的门搬到一层右侧 (6.55,-1.20)");
+            }
+            return;
+        }
 
         var go = new GameObject("入口_区域二");
         go.transform.position = new Vector3(8.2f, 1.7f, 0f);

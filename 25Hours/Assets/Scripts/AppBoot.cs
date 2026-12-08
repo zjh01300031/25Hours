@@ -64,6 +64,7 @@ public class AppBoot : MonoBehaviour
         diag.AddComponent<SceneDiag>();
 
         if (TutorialShot.Requested) new GameObject("TutShot").AddComponent<TutorialShot>();
+        if (InteractAudit.Requested) new GameObject("InteractAudit").AddComponent<InteractAudit>();
         if (ShotRunner.Requested) ShotRunner.Spawn();
         QualitySettings.vSyncCount = 1;
         Application.targetFrameRate = -1;
@@ -81,6 +82,7 @@ public class AppBoot : MonoBehaviour
         else AttachEventDarkness();
 
         SanitizeGhostColliders();
+        EnsureInteractables();
 
         if (Array.IndexOf(Environment.GetCommandLineArgs(), "-dlgtest") >= 0)
             StartCoroutine(DlgTest());
@@ -390,6 +392,44 @@ public class AppBoot : MonoBehaviour
         System.IO.Directory.CreateDirectory("D:/Unity2D/Build/shots");
         ScreenCapture.CaptureScreenshot(path);
         Debug.Log("[对话测试] 截图 " + path);
+    }
+
+
+    /// <summary>兜底：玩家没有交互器就补一个；可交互物没有碰撞体就补一个触发圈。</summary>
+    static void EnsureInteractables()
+    {
+        var player = FindObjectOfType<ShelterPlayer>();
+        if (player != null)
+        {
+            var inter = player.GetComponent<ShelterInteractor>();
+            if (inter == null)
+            {
+                inter = player.gameObject.AddComponent<ShelterInteractor>();
+                Debug.Log("[兜底] 给玩家补上了 ShelterInteractor");
+            }
+
+            int layer = LayerMask.NameToLayer("Interactable");
+            if (layer >= 0 && (inter.interactableMask.value == 0))
+            {
+                inter.interactableMask = 1 << layer;
+                Debug.Log("[兜底] 交互器层掩码是 0，已设为 Interactable(" + layer + ")");
+            }
+            if (inter.radius < 2.2f)
+            {
+                inter.radius = 2.2f;
+                Debug.Log("[兜底] 交互半径 " + inter.radius + " 太近，已调到 2.2");
+            }
+        }
+        else Debug.LogWarning("[兜底] 这个场景没有 ShelterPlayer，可交互物没人响应");
+
+        foreach (var it in FindObjectsOfType<InteractableBase>(true))
+        {
+            if (it.GetComponentInChildren<Collider2D>() != null) continue;
+            var col = it.gameObject.AddComponent<CircleCollider2D>();
+            col.isTrigger = true;
+            col.radius = 0.9f;
+            Debug.Log("[兜底] 给 " + it.gameObject.name + " 补了碰撞体");
+        }
     }
 
 }
