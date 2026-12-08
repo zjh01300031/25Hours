@@ -600,7 +600,7 @@ public class PuzzleController : EventRoomBase
         {
             int index = i;
             var card = RuntimeUI.Panel(canvas.transform, "技能卡_" + i, new Vector2(cardW, cardH),
-                new Vector2(cardStartX + i * (cardW + cardGap), -336f), BoardSkin.PanelBg);
+                new Vector2(cardStartX + i * (cardW + cardGap), -430f), BoardSkin.PanelBg);
             var cardImg = card.GetComponent<Image>();
             cardImg.sprite = BoardSkin.Rounded();
             cardImg.type = Image.Type.Sliced;

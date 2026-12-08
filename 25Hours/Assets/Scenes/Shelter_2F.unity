@@ -1293,7 +1293,7 @@ Transform:
   m_GameObject: {fileID: 951344473}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.23, y: -4.72, z: 0}
+  m_LocalPosition: {x: -5.1, y: 0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1525,7 +1525,7 @@ GameObject:
   - component: {fileID: 1307667845}
   - component: {fileID: 1307667844}
   m_Layer: 9
-  m_Name: "\u796D\u53F0_\u533A\u57DF\u4E8C_Board_08"
+  m_Name: "\u4E0D\u5E73\u7684\u5929\u79E4"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1543,20 +1543,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: "\u4E0D\u516C\u7684\u5929\u79E4"
+  displayName: "\u4E0D\u5E73\u7684\u5929\u79E4"
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
-  showApproachLine: 0
-  approachLine: "\u77F3\u53F0\u4E0A\u6709\u4E00\u4E2A\u6D45\u6D45\u7684\u51F9\u69FD\u3002"
+  showApproachLine: 1
+  approachLine: "\u4E0D\u5E73\u7684\u5929\u79E4"
   floatFontSize: 40
   floatTextHeight: 1.25
   floatTextWidth: 6
   floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
-  speaker: "\u65C1\u767D"
+  speaker: 
   lines:
-  - "\u77F3\u53F0\u662F\u6696\u7684\uFF0C\u50CF\u521A\u6709\u4EBA\u628A\u624B\u653E\u5728\u4E0A\u9762\u3002"
-  - "\u51F9\u69FD\u7684\u5F62\u72B6\u5F88\u5947\u602A\uFF0C\u4E0D\u50CF\u94A5\u5319\u5B54\u3002"
-  choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
+  - "\u4F60\uFF1A\u53EA\u8981\u653E\u4E0A\u53BB\u5C31\u597D\u4E86\u5427\uFF1F"
+  - "\u653E\u5165\u8511\u89C6\u7684\u4EBA\u5076"
+  choiceTitle: 
   optionA: "\u628A\u624B\u653E\u4E0A\u53BB"
   optionB: "\u5148\u770B\u770B\u522B\u5904"
   options: []
@@ -1569,11 +1569,11 @@ MonoBehaviour:
   afterLines:
   - "\u51F9\u69FD\u91CC\u51FA\u73B0\u4E00\u9053\u5149\uFF0C\u4F3C\u4E4E\u5728\u7B49\u4EC0\u4E48\u4E1C\u897F\u3002"
   requiredItemId: item_relic_1
-  wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
+  wrongItemText: 
   offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
-  offerText: "\u4E1C\u897F\u6C89\u4E0B\u53BB\u4E86\u3002\u77F3\u53F0\u4EAE\u4E86\u4E00\u77AC\u3002"
+  offerText: "\u653E\u5165\u8511\u89C6\u7684\u4EBA\u5076"
   requireClearedEventId: 
   lockedLine: "\u77F3\u53F0\u8FD8\u662F\u51C9\u7684\u3002\u8FD9\u91CC\u8FD8\u5DEE\u4E00\u70B9\u4EC0\u4E48\u3002"
   silentWhileLocked: 1
@@ -1602,12 +1602,12 @@ MonoBehaviour:
   collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
   collectRequireEventId: 
   showBody: 1
-  brokenTitle: "\u7834\u788E\u7684\u86F9"
+  brokenTitle: "\u8C03\u5E73\u7684\u5929\u79E4"
   doneLine: "\u51F9\u69FD\u91CC\u5DF2\u7ECF\u653E\u8FDB\u4E1C\u897F\u4E86\u3002"
-  reenterLine: "\u788E\u58F3\u8F7B\u8F7B\u78B0\u4E86\u4E00\u4E0B\uFF0C\u8DEF\u53C8\u4EAE\u8D77\u6765\u4E86\u3002"
+  reenterLine: 
   brokenLines:
-  - "\u86F9\u58F3\u88C2\u5F00\u4E86\uFF0C\u91CC\u9762\u662F\u7A7A\u7684\u3002"
-  - "\u53EA\u5269\u4E00\u70B9\u6E29\u70ED\u7684\u58F3\uFF0C\u8FD8\u8D34\u5728\u624B\u5FC3\u91CC\u3002"
+  - "\u7F6A\u5B7D\u600E\u7ECF\u5F97\u8D77\u771F\u7406\u7684\u79F0\u91CD"
+  - "\u6CA1\u4EC0\u4E48\u516C\u4E0D\u516C\u5E73\u7684"
   targetScene: Board_08
   boardEventId: board_08
   doneFlag: event2_altar_board_08
@@ -1660,7 +1660,7 @@ Transform:
   m_GameObject: {fileID: 1307667843}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.03, y: 0.91, z: 0}
+  m_LocalPosition: {x: -1.6, y: -5.34, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2369,7 +2369,7 @@ GameObject:
   - component: {fileID: 1867354401}
   - component: {fileID: 1867354400}
   m_Layer: 9
-  m_Name: "\u796D\u53F0_\u533A\u57DF\u4E8C_Board_09"
+  m_Name: "\u95E8\u9501"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2387,7 +2387,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: "\u68CB\u76D8 9 \u7684\u5165\u53E3"
+  displayName: "\u95E8\u9501"
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
   showApproachLine: 0
@@ -2396,9 +2396,9 @@ MonoBehaviour:
   floatTextHeight: 1.25
   floatTextWidth: 6
   floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
-  speaker: "\u65C1\u767D"
+  speaker: 
   lines:
-  - "\u77F3\u53F0\u662F\u6696\u7684\uFF0C\u50CF\u521A\u6709\u4EBA\u628A\u624B\u653E\u5728\u4E0A\u9762\u3002"
+  - "\u4F60\uFF1A\u8C01\u4F1A\u628A\u9501\u653E\u5728"
   - "\u51F9\u69FD\u7684\u5F62\u72B6\u5F88\u5947\u602A\uFF0C\u4E0D\u50CF\u94A5\u5319\u5B54\u3002"
   choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
   optionA: "\u628A\u624B\u653E\u4E0A\u53BB"
@@ -2504,7 +2504,7 @@ Transform:
   m_GameObject: {fileID: 1867354399}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.92, y: 0.11, z: 0}
+  m_LocalPosition: {x: -12.24, y: 1.15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
