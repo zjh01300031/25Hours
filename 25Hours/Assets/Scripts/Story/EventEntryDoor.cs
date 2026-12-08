@@ -6,6 +6,8 @@ public class EventEntryDoor : InteractableBase
 {
     public string targetScene = "Event_02";
     public string requiredEventId = "event_01";
+    [Tooltip("另外，这块棋盘通关也算解锁（事件一最后一块是 board_03）")]
+    public string unlockIfBoardCleared = "board_03";
 
     [Header("锁着时")]
     public string lockedSpeaker = "旁白";
@@ -15,15 +17,29 @@ public class EventEntryDoor : InteractableBase
     public string openSpeaker = "旁白";
     public string[] openLines = new string[0];
 
-    bool Unlocked => string.IsNullOrEmpty(requiredEventId)
-                     || GameProgress.Ensure().IsEventCleared(requiredEventId);
+    bool Unlocked
+    {
+        get
+        {
+            var gp = GameProgress.Ensure();
+            if (string.IsNullOrEmpty(requiredEventId)) return true;
+            if (gp.IsEventCleared(requiredEventId)) return true;
+            if (!string.IsNullOrEmpty(unlockIfBoardCleared) && gp.IsEventCleared(unlockIfBoardCleared)) return true;
+            return false;
+        }
+    }
 
     public override string PromptText => (Unlocked ? "进入 " : "查看 ") + displayName;
 
-    public override void Interact(ShelterPlayer player) { StartCoroutine(Run(player)); }
+    public override void Interact(ShelterPlayer player)
+    {
+        Debug.Log("[入口] 交互触发 unlocked=" + Unlocked + " key=" + Time.frameCount);
+        StartCoroutine(Run(player));
+    }
 
     IEnumerator Run(ShelterPlayer player)
     {
+        Debug.Log("[入口] Run 开始 lines=" + (lockedLines == null ? 0 : lockedLines.Length) + "/" + (openLines == null ? 0 : openLines.Length));
         bool unlocked = Unlocked;
         var lines = unlocked ? openLines : lockedLines;
         var speaker = unlocked ? openSpeaker : lockedSpeaker;

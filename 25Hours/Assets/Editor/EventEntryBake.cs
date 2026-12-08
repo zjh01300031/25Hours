@@ -32,6 +32,7 @@ public static class EventEntryBake
         d.displayName = "事件二的门";
         d.targetScene = "Event_02";
         d.requiredEventId = "event_01";
+        d.unlockIfBoardCleared = "board_03";
         d.lockedSpeaker = "旁白";
         d.lockedLines = new string[]
         {
