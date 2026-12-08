@@ -4,6 +4,7 @@ using UnityEngine;
 /// <summary>第 0 层的事件入口：完成前置事件后才能进；锁着/解锁各有对话。</summary>
 public class EventEntryDoor : InteractableBase
 {
+    public float detectRadius = 2.2f;
     public string targetScene = "Event_02";
     public string requiredEventId = "event_01";
     [Tooltip("另外，这块棋盘通关也算解锁（事件一最后一块是 board_03）")]
@@ -100,5 +101,30 @@ public class EventEntryDoor : InteractableBase
 
         Debug.Log("[入口] 进入 " + targetScene);
         SceneFade.FadeTo(targetScene, 0.5f, 0.6f, 0.8f);
+    }
+
+    // ── 没有 ShelterInteractor 的场景（事件关/俯视关）自己处理靠近+空格 ──
+    bool selfServed;
+    void Update()
+    {
+        if (!selfServed)
+        {
+            if (FindObjectOfType<ShelterInteractor>() != null) return;   // 有正牌交互器就交给它
+            selfServed = true;
+            Debug.Log("[入口] 场景里没有 ShelterInteractor，自己处理交互：" + name);
+        }
+        if (Time.timeScale <= 0f || InputGate.Blocked) return;
+
+        Transform who = null;
+        var td = FindObjectOfType<TopDownPlayer>();
+        if (td != null) who = td.transform;
+        if (who == null) { var sp = FindObjectOfType<ShelterPlayer>(); if (sp != null) who = sp.transform; }
+        if (who == null) return;
+
+        bool near = Vector2.Distance(who.position, transform.position) <= detectRadius;
+        if (!near) return;
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))
+            if (KeyGuard.SpaceFree && KeyGuard.TakeSpace())
+                Interact(who.GetComponent<ShelterPlayer>());
     }
 }
