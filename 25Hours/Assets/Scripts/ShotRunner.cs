@@ -135,7 +135,20 @@ public class ShotRunner : MonoBehaviour
                     }
                 }
 
-                string bp = Arg("-boardpreview");
+                string et = Arg("-exittest");
+            if (!string.IsNullOrEmpty(et))
+            {
+                var exit = UnityEngine.Object.FindObjectOfType<ExitNpc>();
+                var sp = UnityEngine.Object.FindObjectOfType<ShelterPlayer>();
+                if (exit != null)
+                {
+                    exit.SendMessage("Run", sp, SendMessageOptions.DontRequireReceiver);
+                    Debug.Log("[归处测试] 已调用 Run，speaker=" + exit.speaker + " lines=" + (exit.lines == null ? -1 : exit.lines.Length));
+                }
+                else Debug.LogWarning("[归处测试] 场景里没有 ExitNpc");
+            }
+
+            string bp = Arg("-boardpreview");
             if (!string.IsNullOrEmpty(bp))
             {
                 var pc = UnityEngine.Object.FindObjectOfType<PuzzleController>();
