@@ -502,6 +502,7 @@ public static class Level0Builder
     public static void RebuildAndPreview()
     {
         BuildAll();
+        Area2Bake.Bake();
         CapturePreviews();
     }
 
