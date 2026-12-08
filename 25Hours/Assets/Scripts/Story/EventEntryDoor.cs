@@ -5,14 +5,14 @@ using UnityEngine;
 public class EventEntryDoor : InteractableBase
 {
     public float detectRadius = 2.2f;
-    public string targetScene = "Event_02";
-    public string requiredEventId = "event_01";
+    public string targetScene = "Shelter_2F";
+    public string requiredEventId = "";   // 空 = 不要求事件
     [Tooltip("另外，这块棋盘通关也算解锁（事件一最后一块是 board_03）")]
-    public string unlockIfBoardCleared = "board_03";
+    public string unlockIfBoardCleared = "";   // 空 = 不要求棋盘
 
     [Header("背包检查")]
     [Tooltip("进门前必须持有的物品 id（任意一件缺失就进不去）")]
-    public string[] requireItems = new string[] { "item_relic_1", "item_relic_2", "item_relic_3" };
+    public string[] requireItems = new string[0];
     [Tooltip("缺东西时的提示")]
     public string missingLine = "门没有反应 —— 好像还缺了什么。";
 
@@ -23,6 +23,12 @@ public class EventEntryDoor : InteractableBase
     [Header("解锁后")]
     public string openSpeaker = "旁白";
     public string[] openLines = new string[0];
+
+    void Start()
+    {
+        Debug.Log("[门] " + name + " -> " + targetScene + " unlocked=" + Unlocked +
+                  " reqEvent='" + requiredEventId + "' boardGate='" + unlockIfBoardCleared + "'");
+    }
 
     public bool ItemsOk
     {
