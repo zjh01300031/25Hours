@@ -1119,6 +1119,9 @@ MonoBehaviour:
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
   targetScene: Shelter_2F
+  requiredEventId: 
+  unlockIfBoardCleared: 
+  requireItems: []
   spawnObjectName: "\u5230\u8FBE\u70B9_\u4E8C\u5C42"
   requiresEventId: event_02
   lockedLine: "\u95E8\u91CC\u6CA1\u6709\u58F0\u97F3\u3002\u7B49\u8FD9\u91CC\u7684\u4E8B\u4E86\u7ED3\uFF0C\u5B83\u4E5F\u8BB8\u4F1A\u5F00\u3002"
