@@ -131,7 +131,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 26213212}
+  - component: {fileID: 26213214}
   - component: {fileID: 26213211}
+  - component: {fileID: 26213213}
   m_Layer: 0
   m_Name: T001
   m_TagString: Untagged
@@ -206,6 +208,49 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &26213213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26213210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba2091402e2ec4d4387b2dc91e5c0ac6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u7269\u4EF6"
+  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
+  bodySize: {x: 0, y: 0}
+  speaker: 
+  approachText: "\u7A7A\u683C  \u67E5\u770B"
+  lines: []
+  options: []
+  goToSceneAfter: 0
+  sceneAfter: 
+  requireFlag: 
+  requireBoardCleared: 
+  hideWhenLocked: 0
+  radius: 2
+  oneShot: 0
+--- !u!114 &26213214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26213210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a5a439359e43764fb28f1d438cb79fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u4E1C\u897F"
+  verb: "\u67E5\u770B"
+  highlight: {fileID: 0}
+  storyId: 
+  missingToast: "\uFF08\u8FD9\u6BB5\u8FD8\u6CA1\u5199\u6587\u6848\uFF09"
 --- !u!1 &98902012
 GameObject:
   m_ObjectHideFlags: 0
@@ -1012,8 +1057,9 @@ GameObject:
   m_Component:
   - component: {fileID: 434594961}
   - component: {fileID: 434594960}
+  - component: {fileID: 434594962}
   m_Layer: 0
-  m_Name: T007
+  m_Name: "\u4E30\u88D5\u4E4B\u89D2"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1086,6 +1132,34 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &434594962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434594959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba2091402e2ec4d4387b2dc91e5c0ac6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u4E30\u88D5\u4E4B\u89D2"
+  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
+  bodySize: {x: 0.9, y: 1.4}
+  speaker: 
+  approachText: "\u5439\u54CD\u4E30\u88D5\u4E4B\u89D2"
+  lines:
+  - "\u8BA9\u5B83\u6765\u627E\u6211\u5427"
+  - "\u597D"
+  options: []
+  goToSceneAfter: 1
+  sceneAfter: Shelter_L0
+  requireFlag: 
+  requireBoardCleared: board_03
+  hideWhenLocked: 0
+  radius: 2
+  oneShot: 0
 --- !u!1 &506616776
 GameObject:
   m_ObjectHideFlags: 0
@@ -1492,71 +1566,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 238979441}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &678320718
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 678320720}
-  - component: {fileID: 678320719}
-  m_Layer: 0
-  m_Name: "\u7269\u4EF6_\u706F\u53F0"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &678320719
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 678320718}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba2091402e2ec4d4387b2dc91e5c0ac6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  displayName: "\u706F\u53F0"
-  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
-  bodySize: {x: 0.9, y: 1.4}
-  speaker: 
-  approachText: "\u7A7A\u683C  \u67E5\u770B"
-  lines:
-  - "\u706F\u53F0\u4E0A\u7684\u6CB9\u5DF2\u7ECF\u70E7\u5E72\u4E86\u3002"
-  - "\u706F\u82AF\u8FD8\u662F\u70ED\u7684\u3002"
-  options:
-  - title: "\u628A\u624B\u6309\u4E0A\u53BB"
-    lines:
-    - "\u6307\u5C16\u4F20\u6765\u4E00\u70B9\u6E29\u5EA6\u3002"
-    goToScene: 0
-    targetScene: 
-  - title: "\u5148\u56DE\u7B2C 0 \u5C42"
-    lines:
-    - "\u4F60\u9000\u540E\u4E24\u6B65\u3002"
-    goToScene: 1
-    targetScene: Shelter_L0
-  radius: 2
-  oneShot: 0
---- !u!4 &678320720
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 678320718}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.2, y: -2.35, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &696757232
@@ -2581,70 +2590,6 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -36.6469, y: -14.5612, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1119737707
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1119737709}
-  - component: {fileID: 1119737708}
-  m_Layer: 0
-  m_Name: "\u7269\u4EF6_\u65E7\u6728\u7BB1"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1119737708
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1119737707}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba2091402e2ec4d4387b2dc91e5c0ac6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  displayName: "\u65E7\u6728\u7BB1"
-  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
-  bodySize: {x: 0.9, y: 1.4}
-  speaker: 
-  approachText: "\u7A7A\u683C  \u67E5\u770B"
-  lines:
-  - "\u6728\u7BB1\u4E0A\u843D\u7740\u539A\u539A\u4E00\u5C42\u7070\u3002"
-  options:
-  - title: "\u6253\u5F00\u770B\u770B"
-    lines:
-    - "\u91CC\u9762\u53EA\u6709\u51E0\u5757\u788E\u5E03\u3002"
-    goToScene: 0
-    targetScene: 
-  - title: "\u53BB\u533A\u57DF\u4E8C"
-    lines:
-    - "\u4F60\u51B3\u5B9A\u6362\u4E2A\u5730\u65B9\u3002"
-    goToScene: 1
-    targetScene: Shelter_2F
-  radius: 2
-  oneShot: 0
---- !u!4 &1119737709
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1119737707}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.4, y: -2.35, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4053,8 +3998,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1834830516}
   - component: {fileID: 1834830515}
+  - component: {fileID: 1834830517}
   m_Layer: 0
-  m_Name: T004 (1) 1
+  m_Name: "\u7834\u788E\u7684\u9152\u676F"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4127,6 +4073,34 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1834830517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1834830514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba2091402e2ec4d4387b2dc91e5c0ac6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u7834\u788E\u7684\u9152\u676F"
+  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
+  bodySize: {x: 0, y: 0}
+  speaker: 
+  approachText: "\u7834\u788E\u7684\u9152\u676F"
+  lines:
+  - "\u4F60\uFF1A\u79D8\u5BC6\u5462"
+  - "\u4F60\uFF1A\u676F\u4E2D\u4EC0\u4E48\u90FD\u6CA1\u6709\uFF0C\u770B\u6765\u79D8\u5BC6\u5C31\u662F\u624B\u4E2D\u7684\u788E\u7247"
+  options: []
+  goToSceneAfter: 0
+  sceneAfter: 
+  requireFlag: 
+  requireBoardCleared: board_02
+  hideWhenLocked: 0
+  radius: 2
+  oneShot: 0
 --- !u!1 &1878212139
 GameObject:
   m_ObjectHideFlags: 0
@@ -4433,7 +4407,7 @@ MonoBehaviour:
   - "\u4F60\uFF1A\u4E5F\u8BB8\u662F\u65F6\u5019\u7528\u8FD9\u4EBA\u5076\u4E86"
   - "\u6587\uFF1A\u9009\u62E9\u54EA\u4E2A\u4EBA\u5076"
   requiredItemId: item_relic_1
-  wrongItemText: 
+  wrongItemText: "\u6295\u9519\u4E86"
   offerTitle: "\u9009\u62E9\u54EA\u4E2A\u4EBA\u5076"
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
@@ -4443,8 +4417,8 @@ MonoBehaviour:
   silentWhileLocked: 1
   autoStart: 0
   giveBeforeDialogue: 0
-  skipOffer: 1
-  playReturnLines: 1
+  skipOffer: 0
+  playReturnLines: 0
   returnSpeaker: "\u65C1\u767D"
   returnLines:
   - "\u83B7\u5F97\u201C\u602F\u61E6\u4E4B\u5076\u201D\uFF0C\u201C\u52C7\u6C14\u7684\u788E\u7247\u201D"
@@ -4559,10 +4533,8 @@ MonoBehaviour:
       - "\u9009\u62E9\u4E00\u4E2A\u4EBA\u5076\u6295\u5165\u676F\u4E2D"
       nextTitle: 
       nextOptions:
-      - lines:
-        - "\u9009\u62E9\u5938\u5F20\u7684\u4EBA\u5076"
-        nextLines:
-        - "\u5938\u5F20\u7684\u4EBA\u5076\u88AB\u4F60\u4E22\u4E86\u51FA\u53BB"
+      - lines: []
+        nextLines: []
         nextTitle: 
         nextOptions: []
   afterOptions:
@@ -4575,7 +4547,7 @@ MonoBehaviour:
   replyB: []
   afterLines: []
   requiredItemId: item_relic_2
-  wrongItemText: 
+  wrongItemText: "\u6295\u9519\u4E86"
   offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
@@ -4585,8 +4557,8 @@ MonoBehaviour:
   silentWhileLocked: 1
   autoStart: 0
   giveBeforeDialogue: 0
-  skipOffer: 1
-  playReturnLines: 1
+  skipOffer: 0
+  playReturnLines: 0
   returnSpeaker: "\u65C1\u767D"
   returnLines: []
   returnChoiceTitle: 
@@ -4721,7 +4693,7 @@ MonoBehaviour:
   autoStart: 0
   giveBeforeDialogue: 0
   skipOffer: 0
-  playReturnLines: 1
+  playReturnLines: 0
   returnSpeaker: "\u65C1\u767D"
   returnLines:
   - "\u5265\u4E0B\u5B8C\u597D\u7684\u201C\u4E30\u88D5\u4E4B\u89D2\u201D"
@@ -4760,69 +4732,6 @@ MonoBehaviour:
   size: {x: 0, y: 0}
   autoGuessRequiredItem: 1
   hideAfterBoardCleared: 1
---- !u!1 &2031399419
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2031399421}
-  - component: {fileID: 2031399420}
-  m_Layer: 0
-  m_Name: "\u7269\u4EF6_\u5899\u4E0A\u523B\u75D5"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2031399420
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2031399419}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba2091402e2ec4d4387b2dc91e5c0ac6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  displayName: "\u5899\u4E0A\u523B\u75D5"
-  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
-  bodySize: {x: 0.9, y: 1.4}
-  speaker: 
-  approachText: "\u7A7A\u683C  \u67E5\u770B"
-  lines:
-  - "\u5899\u4E0A\u523B\u7740\u6570\u4E0D\u6E05\u7684\u6A2A\u7EBF\u3002"
-  options:
-  - title: "\u6570\u4E00\u6570"
-    lines:
-    - "\u6570\u5230\u4E09\u5341\u5C31\u4E71\u4E86\u3002"
-    goToScene: 0
-    targetScene: 
-  - title: "\u79BB\u5F00"
-    lines: []
-    goToScene: 1
-    targetScene: Shelter_L0
-  radius: 2
-  oneShot: 0
---- !u!4 &2031399421
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2031399419}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.6, y: -2.35, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2065580311
 GameObject:
   m_ObjectHideFlags: 0
@@ -5043,6 +4952,3 @@ SceneRoots:
   - {fileID: 26213212}
   - {fileID: 1834830516}
   - {fileID: 434594961}
-  - {fileID: 678320720}
-  - {fileID: 1119737709}
-  - {fileID: 2031399421}
