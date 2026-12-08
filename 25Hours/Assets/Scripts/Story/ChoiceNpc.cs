@@ -87,8 +87,8 @@ public class ChoiceNpc : InteractableBase
         if (!gameObject.activeSelf) return;
 
         var gp = GameProgress.Ensure();
-        bool flagDone = gp.HasFlag(hideAfterFlag)
-                        || gp.HasFlag("tut01_done") || gp.HasFlag("tut02_done") || gp.HasFlag("tut03_done");
+        // 只认"全部教学都做完"这一个标记（默认 tut02_done），不能因为做完教学一就消失
+        bool flagDone = gp.HasFlag(string.IsNullOrEmpty(hideAfterFlag) ? "tut02_done" : hideAfterFlag);
         bool hasDoll = gp.ItemCount("item_relic_1") > 0
                        || gp.ItemCount("item_relic_2") > 0
                        || gp.ItemCount("item_relic_3") > 0;
