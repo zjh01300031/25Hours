@@ -3425,6 +3425,11 @@ MonoBehaviour:
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
   targetScene: Event_02
+  requireItems:
+  - item_relic_1
+  - item_relic_2
+  - item_relic_3
+  missingLine: "\u95E8\u6CA1\u6709\u53CD\u5E94 \u2014\u2014 \u597D\u50CF\u8FD8\u7F3A\u4E86\u4EC0\u4E48\u3002"
   requiredEventId: event_01
   unlockIfBoardCleared: board_03
   lockedSpeaker: "\u65C1\u767D"
@@ -4235,6 +4240,11 @@ MonoBehaviour:
   reenterLine: 
   brokenLines: []
   targetScene: Event_02
+  requireItems:
+  - item_relic_1
+  - item_relic_2
+  - item_relic_3
+  missingLine: "\u95E8\u6CA1\u6709\u53CD\u5E94 \u2014\u2014 \u597D\u50CF\u8FD8\u7F3A\u4E86\u4EC0\u4E48\u3002"
   boardEventId: 
   doneFlag: event2_door_done
   detectRadius: 2

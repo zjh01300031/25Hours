@@ -9,6 +9,12 @@ public class EventEntryDoor : InteractableBase
     [Tooltip("另外，这块棋盘通关也算解锁（事件一最后一块是 board_03）")]
     public string unlockIfBoardCleared = "board_03";
 
+    [Header("背包检查")]
+    [Tooltip("进门前必须持有的物品 id（任意一件缺失就进不去）")]
+    public string[] requireItems = new string[] { "item_relic_1", "item_relic_2", "item_relic_3" };
+    [Tooltip("缺东西时的提示")]
+    public string missingLine = "门没有反应 —— 好像还缺了什么。";
+
     [Header("锁着时")]
     public string lockedSpeaker = "旁白";
     public string[] lockedLines = new string[0];
@@ -16,6 +22,18 @@ public class EventEntryDoor : InteractableBase
     [Header("解锁后")]
     public string openSpeaker = "旁白";
     public string[] openLines = new string[0];
+
+    public bool ItemsOk
+    {
+        get
+        {
+            if (requireItems == null || requireItems.Length == 0) return true;
+            var gp = GameProgress.Ensure();
+            foreach (var id in requireItems)
+                if (!string.IsNullOrEmpty(id) && gp.ItemCount(id) <= 0) return false;
+            return true;
+        }
+    }
 
     bool Unlocked
     {
@@ -29,7 +47,14 @@ public class EventEntryDoor : InteractableBase
         }
     }
 
-    public override string PromptText => (Unlocked ? "进入 " : "查看 ") + displayName;
+    public override string PromptText
+    {
+        get
+        {
+            if (!Unlocked) return "查看 " + displayName;
+            return ItemsOk ? "进入 " + displayName : "查看 " + displayName;
+        }
+    }
 
     public override void Interact(ShelterPlayer player)
     {
@@ -40,6 +65,13 @@ public class EventEntryDoor : InteractableBase
     IEnumerator Run(ShelterPlayer player)
     {
         Debug.Log("[入口] Run 开始 lines=" + (lockedLines == null ? 0 : lockedLines.Length) + "/" + (openLines == null ? 0 : openLines.Length));
+        if (Unlocked && !ItemsOk)
+        {
+            Debug.Log("[入口] 背包不满足，禁止进入");
+            CenterHint.Show(string.IsNullOrEmpty(missingLine) ? "好像还缺了什么。" : missingLine, 2f);
+            yield break;
+        }
+
         bool unlocked = Unlocked;
         var lines = unlocked ? openLines : lockedLines;
         var speaker = unlocked ? openSpeaker : lockedSpeaker;
