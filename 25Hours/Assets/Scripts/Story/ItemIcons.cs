@@ -58,6 +58,22 @@ public static class ItemIcons
             }
         }
 
+        if (s == null)
+        {
+            // 连占位图都没有：现场生成一张灰底白框，至少能看见"这里有个格子"
+            var tex = new Texture2D(32, 32, TextureFormat.RGBA32, false);
+            var c = new Color(0.42f, 0.45f, 0.52f, 1f);
+            for (int y = 0; y < 32; y++)
+                for (int x = 0; x < 32; x++)
+                {
+                    bool edge = x < 3 || y < 3 || x > 28 || y > 28;
+                    tex.SetPixel(x, y, edge ? new Color(0.75f, 0.78f, 0.85f) : c);
+                }
+            tex.Apply();
+            s = Sprite.Create(tex, new Rect(0, 0, 32, 32), new Vector2(0.5f, 0.5f), 32f, 0, SpriteMeshType.FullRect);
+            Debug.LogWarning("[背包] " + itemId + " 没有图标，也没有占位图，临时生成方块");
+        }
+
         cache[itemId] = s;
         return s;
     }

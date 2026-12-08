@@ -509,7 +509,7 @@ MonoBehaviour:
   - "\u955C\u4E2D\u4EBA\u4F3C\u4E4E\u5BF9\u4F60\u4F38\u51FA\u4E86\u624B"
   - "\u4F60\u5DF2\u7ECF\u627E\u5230\u6240\u6709\u4EBA\u5076"
   - "\u53EF\u4EE5\u79BB\u5F00\u4E86\n"
-  fadeTo: Shelter_L0
+  fadeTo: Shelter_2F
   doneFlag: event02_left
   color: {r: 0.75, g: 0.95, b: 1, a: 0.95}
   size: {x: 0, y: 0}
