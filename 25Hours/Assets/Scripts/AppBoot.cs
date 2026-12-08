@@ -268,6 +268,11 @@ public class AppBoot : MonoBehaviour
 
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.F10)) DumpCollectables();
+    }
+
+    void UpdateOld()
+    {
         // 任何场景里 Esc 都能呼出暂停菜单
         if (Input.GetKeyDown(KeyCode.Escape) && !PauseMenu.IsOpen)
         {
@@ -326,4 +331,18 @@ public class AppBoot : MonoBehaviour
         f.fitToBackground = false;
         Debug.Log("[相机] 事件关已挂上跟随相机：" + sc);
     }
+
+    // F10：把收集点/拾取物的状态打进日志，方便定位"收集不全"
+    void DumpCollectables()
+    {
+        Debug.Log("===== 收集诊断 =====");
+        foreach (var pk in FindObjectsOfType<SimplePickup>())
+            Debug.Log("[收集诊断] 拾取物 " + pk.name + " id=" + pk.itemId +
+                      " active=" + pk.gameObject.activeSelf + " pos=" + pk.transform.position);
+        foreach (var al in FindObjectsOfType<EventAltar>())
+            if (al.collectOnly)
+                Debug.Log("[收集诊断] 收集点 " + al.name + " id=" + al.collectItemId +
+                          " pos=" + al.transform.position + " active=" + al.gameObject.activeSelf);
+    }
+
 }
