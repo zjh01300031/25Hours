@@ -410,9 +410,10 @@ public class EventAltar : InteractableBase
                          Input.GetKeyDown(KeyCode.Return) ||
                          Input.GetKeyDown(KeyCode.KeypadEnter) ||
                          Input.GetKeyDown(KeyCode.E);
-            if (near && space && KeyGuard.SpaceFree && KeyGuard.TakeSpace())
+            if (near && space)
             {
-                Debug.Log("[收集点] 抢到空格 " + name + " busy=" + busy + " sRunning=" + sRunning);
+                KeyGuard.TakeSpace();   // 标记本帧空格已用，不阻止自己
+                Debug.Log("[收集点] 收到按键 " + name + " busy=" + busy + " sRunning=" + sRunning);
                 if (!busy && !sRunning) Collect();
             }
             return;

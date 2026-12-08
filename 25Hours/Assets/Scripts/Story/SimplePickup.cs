@@ -113,9 +113,16 @@ public class SimplePickup : MonoBehaviour
         }
     }
 
+    public void DebugPickup()
+    {
+        Debug.Log("[拾取] DebugPickup 调用 " + name + " 距离=" + Vector2.Distance(transform.position, FindWho() != null ? FindWho().position : transform.position));
+        StartCoroutine(Pickup());
+    }
+
     IEnumerator Pickup()
     {
-        if (busyOwner != null && busyOwner != this) yield break;
+        // 不再用 static busyOwner 拦：场景切换时协程被中断会把 static 卡死，导致之后永远捡不起来
+        if (running) yield break;
         busyOwner = this;
         running = true;
         if (canvas != null) canvas.gameObject.SetActive(false);

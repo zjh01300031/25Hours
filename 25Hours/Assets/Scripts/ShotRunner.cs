@@ -175,6 +175,13 @@ public class ShotRunner : MonoBehaviour
                 }
             }
 
+            if (!string.IsNullOrEmpty(Arg("-pickupdbg")))
+            {
+                var picks = UnityEngine.Object.FindObjectsOfType<SimplePickup>();
+                Debug.Log("[拾取测试] 场景内收集物 " + picks.Length + " 个");
+                foreach (var pk in picks) pk.DebugPickup();
+            }
+
             string bp = Arg("-boardpreview");
             if (!string.IsNullOrEmpty(bp))
             {
