@@ -71,6 +71,9 @@ public class ChoiceNpc : InteractableBase
     public string[] rewardItemNames = new string[0];
     public string rewardToast = "拿到了三个人偶";
 
+    [Tooltip("完成这个标记后就消失（教学都做完默认 tut02_done；留空=永不消失）")]
+    public string hideAfterFlag = "tut02_done";
+
     public override void Interact(ShelterPlayer player)
     {
         if (!string.IsNullOrEmpty(requireEventId)
