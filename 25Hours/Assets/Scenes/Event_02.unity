@@ -417,66 +417,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &267992186
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 267992188}
-  - component: {fileID: 267992189}
-  m_Layer: 0
-  m_Name: "\u5F52\u5904_\u4E8B\u4EF62"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &267992188
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 267992186}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.67, y: -1.72, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &267992189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 267992186}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c3c20758598df0f4697f54be01a360ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  displayName: "\u5B8C\u6574\u7684\u955C\u5B50"
-  verb: "\u79BB\u5F00"
-  highlight: {fileID: 0}
-  detectRadius: 1
-  targetScene: Shelter_L0
-  requiredEventId: 
-  unlockIfBoardCleared: 
-  requireItems: []
-  missingLine: "\u95E8\u6CA1\u6709\u53CD\u5E94 \u2014\u2014 \u597D\u50CF\u8FD8\u7F3A\u4E86\u4EC0\u4E48\u3002"
-  lockedSpeaker: "\u65C1\u767D"
-  lockedLines: []
-  openSpeaker: "\u65C1\u767D"
-  openLines:
-  - "\u955C\u4E2D\u4EBA\u4F3C\u4E4E\u5BF9\u4F60\u4F38\u51FA\u4E86\u624B"
-  - "\u4F60\u5DF2\u7ECF\u627E\u5230\u6240\u6709\u4EBA\u5076"
-  - "\u53EF\u4EE5\u79BB\u5F00\u4E86\n"
+
 --- !u!1 &272301446
 GameObject:
   m_ObjectHideFlags: 0
@@ -3285,7 +3226,7 @@ GameObject:
   - component: {fileID: 2400000013}
   - component: {fileID: 2400000014}
   m_Layer: 9
-  m_Name: "\u796D\u53F0_\u77F3\u5806"
+  m_Name: "\u7A7A\u8361\u7684\u57FA\u5EA7"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3318,7 +3259,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: "\u796D\u53F0_\u77F3\u5806"
+  displayName: "\u7A7A\u8361\u7684\u57FA\u5EA7"
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
   showApproachLine: 0
@@ -3460,8 +3401,8 @@ MonoBehaviour:
   displayName: "\u878D\u5316\u8721\u70DB"
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
-  showApproachLine: 0
-  approachLine: "\u5FAE\u5F31\u7684\u706F\u5149\u968F\u7740\u98A4\u52A8\u7684\u6C14\u606F\u5FFD\u660E\u5FFD\u6697"
+  showApproachLine: 1
+  approachLine: "\u878D\u5316\u8721\u70DB"
   floatFontSize: 40
   floatTextHeight: 1
   floatTextWidth: 6
@@ -3597,8 +3538,8 @@ MonoBehaviour:
   displayName: "\u788E\u955C\u5B50"
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
-  showApproachLine: 0
-  approachLine: "\u5FAE\u5F31\u7684\u706F\u5149\u968F\u7740\u98A4\u52A8\u7684\u6C14\u606F\u5FFD\u660E\u5FFD\u6697"
+  showApproachLine: 1
+  approachLine: "\u788E\u955C\u5B50"
   floatFontSize: 40
   floatTextHeight: 1
   floatTextWidth: 6
