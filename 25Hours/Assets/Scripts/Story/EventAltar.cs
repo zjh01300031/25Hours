@@ -656,8 +656,22 @@ bool offered = false;
         {
             OpenChoiceFor(returnChoices, string.IsNullOrEmpty(returnChoiceTitle) ? "你要说什么？" : returnChoiceTitle);
             while (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) yield return null;
-            if (returnChoiceLines != null && returnChoiceLines.Length > 0 && cursor < returnChoiceLines.Length)
-                yield return SayLines(new string[] { returnChoiceLines[cursor] });
+            int pick = cursor;
+            if (returnChoiceLines != null && returnChoiceLines.Length > 0 && pick < returnChoiceLines.Length)
+                yield return SayLines(new string[] { returnChoiceLines[pick] });
+
+            // 选项后跳场景（例如「回到第 0 层」）
+            if (returnChoiceScenes != null && pick < returnChoiceScenes.Length && !string.IsNullOrEmpty(returnChoiceScenes[pick]))
+            {
+                string target = returnChoiceScenes[pick];
+                gp.SetFlag(f);
+                InputGate.Blocked = false;
+                if (p != null) p.InputEnabled = true;
+                if (top != null) top.inputEnabled = true;
+                Debug.Log($"[祭台] 回来选项 {pick} -> 切场景 {target}");
+                SceneFade.FadeTo(target, 0.4f, 0.4f, 0.6f);
+                yield break;
+            }
         }
 
         gp.SetFlag(f);
