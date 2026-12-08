@@ -181,6 +181,7 @@ public class PuzzleController : EventRoomBase
     Image actionBarFill, litBarFill;
     readonly List<Text> skillRowTexts = new List<Text>();
     Text hintText;
+    Text statusLine;
     Text legendText;
     Text winText;
     int[] initialCharges;
@@ -588,68 +589,42 @@ public class PuzzleController : EventRoomBase
         avatarImage.preserveAspect = true;
         avatarImage.raycastTarget = false;
 
-        // ── 右侧栏（留白更大、层级更轻） ──
-        float px = 342f, pw = 340f;
-        actionValueText = MakeStatPanel(canvas.transform, "行动", "剩余行动", new Vector2(px, 300f), pw, 76f, out actionBarFill);
-        litValueText    = MakeStatPanel(canvas.transform, "点亮", "点亮",     new Vector2(px, 214f), pw, 76f, out litBarFill);
-        wasteText       = MakeStatPanel(canvas.transform, "无效覆盖", "无效覆盖", new Vector2(px, 128f), pw, 76f, out _);
+        // ── 简洁版：一行状态 + 底部技能条（参考美术图，尽量少字） ──
+        statusLine = RuntimeUI.Label(canvas.transform, "状态", "", 22, TextAnchor.MiddleCenter,
+            BoardSkin.InkDim, font, new Vector2(900f, 26f), new Vector2(0f, 268f));
 
-        // 技能面板（行高放宽，文字与图标分开排）
-        float rowH = 48f, rowGap = 8f;
-        float skillH = 52f + skills.Length * (rowH + rowGap);
-        var skillPanel = RuntimeUI.Panel(canvas.transform, "技能面板", new Vector2(pw, skillH),
-            new Vector2(px, 40f - skillH * 0.5f), BoardSkin.PanelBg);
-        skillPanel.GetComponent<Image>().sprite = BoardSkin.Rounded();
-        skillPanel.GetComponent<Image>().type = Image.Type.Sliced;
-        RuntimeUI.Label(skillPanel, "标题", "技能（数字键选择）", 16, TextAnchor.MiddleLeft,
-            BoardSkin.InkDim, font, new Vector2(pw - 48f, 20f), new Vector2(0f, skillH * 0.5f - 18f));
-
-        float rowW = pw - 32f;
+        float cardW = 132f, cardH = 92f, cardGap = 18f;
+        float totalW = skills.Length * cardW + (skills.Length - 1) * cardGap;
+        float cardStartX = -totalW * 0.5f + cardW * 0.5f;
         for (int i = 0; i < skills.Length; i++)
         {
             int index = i;
-            float rowY = skillH * 0.5f - 62f - i * (rowH + rowGap);
-            var row = RuntimeUI.Panel(skillPanel, "技能行_" + i, new Vector2(rowW, rowH),
-                new Vector2(0f, rowY), new Color(0.13f, 0.13f, 0.17f, 1f));
-            var rowImg = row.GetComponent<Image>();
-            rowImg.sprite = BoardSkin.Rounded();
-            rowImg.type = Image.Type.Sliced;
-            rowImg.raycastTarget = true;
+            var card = RuntimeUI.Panel(canvas.transform, "技能卡_" + i, new Vector2(cardW, cardH),
+                new Vector2(cardStartX + i * (cardW + cardGap), -306f), BoardSkin.PanelBg);
+            var cardImg = card.GetComponent<Image>();
+            cardImg.sprite = BoardSkin.Rounded();
+            cardImg.type = Image.Type.Sliced;
+            cardImg.raycastTarget = true;
 
-            var btn = row.gameObject.AddComponent<Button>();
-            btn.targetGraphic = rowImg;
+            var btn = card.gameObject.AddComponent<Button>();
+            btn.targetGraphic = cardImg;
             btn.onClick.AddListener(() => SelectSkill(index));
             skillButtons.Add(btn);
 
-            // 四列固定：键号 | 图标 | 名字 | ×次数
-            RuntimeUI.Label(row, "键", (i + 1).ToString(), 16, TextAnchor.MiddleCenter,
-                BoardSkin.InkDim, font, new Vector2(22f, 22f), new Vector2(-rowW * 0.5f + 20f, 0f));
+            BuildSkillIcon(card, skills[i].shape, new Vector2(0f, 18f));
 
-            BuildSkillIcon(row, skills[i].shape, new Vector2(-rowW * 0.5f + 56f, 0f));
-
-            var nameText = RuntimeUI.Label(row, "名", skills[i].name, 19, TextAnchor.MiddleLeft,
-                BoardSkin.Ink, font, new Vector2(150f, 26f), new Vector2(-rowW * 0.5f + 160f, 0f));
+            var nameText = RuntimeUI.Label(card, "名", skills[i].name, 17, TextAnchor.MiddleCenter,
+                BoardSkin.Ink, font, new Vector2(cardW - 8f, 22f), new Vector2(0f, -14f));
             nameText.horizontalOverflow = HorizontalWrapMode.Overflow;
             skillRowTexts.Add(nameText);
 
-            var charge = RuntimeUI.Label(row, "次", "×" + skills[i].charges, 18, TextAnchor.MiddleRight,
-                BoardSkin.Accent, font, new Vector2(46f, 22f), new Vector2(rowW * 0.5f - 30f, 0f));
+            var charge = RuntimeUI.Label(card, "次", "×" + skills[i].charges, 16, TextAnchor.MiddleRight,
+                BoardSkin.Accent, font, new Vector2(44f, 20f), new Vector2(cardW * 0.5f - 26f, -cardH * 0.5f + 16f));
             skillChargeTexts.Add(charge);
         }
 
-        // 目标面板
-        var goalPanel = RuntimeUI.Panel(canvas.transform, "目标面板", new Vector2(pw, 92f),
-            new Vector2(px, -244f), BoardSkin.PanelBg);
-        goalPanel.GetComponent<Image>().sprite = BoardSkin.Rounded();
-        goalPanel.GetComponent<Image>().type = Image.Type.Sliced;
-        var goal = RuntimeUI.Label(goalPanel, "目标", BuildGoalText(), 18, TextAnchor.UpperLeft,
-            BoardSkin.InkDim, font, new Vector2(pw - 30f, 76f), Vector2.zero);
-        goal.horizontalOverflow = HorizontalWrapMode.Wrap;
-        goal.verticalOverflow = VerticalWrapMode.Truncate;
-
-        hintText = RuntimeUI.Label(canvas.transform, "提示",
-            "WASD 移动（同向连走只算 1 次行动） · 1-" + skills.Length + " 选技能 · ←→↑↓ 翻转 · 空格 释放 · Z 撤销 · R 重置",
-            18, TextAnchor.MiddleCenter, BoardSkin.InkDim, font, new Vector2(1160f, 22f), new Vector2(0f, -344f));
+        hintText = RuntimeUI.Label(canvas.transform, "提示", "", 18, TextAnchor.MiddleCenter,
+            BoardSkin.InkDim, font, new Vector2(1160f, 22f), new Vector2(0f, -368f));
 
         winText = RuntimeUI.Label(canvas.transform, "通关", "", 46, TextAnchor.MiddleCenter,
             BoardSkin.Accent, font, new Vector2(1200f, 70f), Vector2.zero);
@@ -1332,6 +1307,11 @@ public class PuzzleController : EventRoomBase
             if (actionBarFill != null)
                 actionBarFill.fillAmount = moveLimit > 0 ? Mathf.Clamp01((float)leftMoves / moveLimit) : 1f;
             if (litValueText != null) litValueText.text = lit + " / " + playable;
+        if (statusLine != null)
+        {
+            string seg = leftMoves >= 0 ? ("还能走 " + leftMoves + " 段") : "不限步数";
+            statusLine.text = "点亮 " + lit + "/" + playable + "　·　" + seg;
+        }
             if (litBarFill != null)
                 litBarFill.fillAmount = playable > 0 ? Mathf.Clamp01((float)lit / playable) : 0f;
             if (wasteText != null)
