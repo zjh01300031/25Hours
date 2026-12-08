@@ -43,7 +43,18 @@ public class EventEntryDoor : InteractableBase
             var gp = GameProgress.Ensure();
             if (string.IsNullOrEmpty(requiredEventId)) return true;
             if (gp.IsEventCleared(requiredEventId)) return true;
-            if (!string.IsNullOrEmpty(unlockIfBoardCleared) && gp.IsEventCleared(unlockIfBoardCleared)) return true;
+            if (!string.IsNullOrEmpty(unlockIfBoardCleared))
+            {
+                // 支持逗号分隔：全部通关才算解锁（例如 board_04,board_05,board_06,board_07 = 事件二打完）
+                bool all = true;
+                foreach (var part in unlockIfBoardCleared.Split(','))
+                {
+                    var id = part.Trim();
+                    if (id.Length == 0) continue;
+                    if (!gp.IsEventCleared(id)) { all = false; break; }
+                }
+                if (all) return true;
+            }
             return false;
         }
     }
