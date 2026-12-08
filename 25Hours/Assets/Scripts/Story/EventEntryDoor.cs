@@ -26,7 +26,11 @@ public class EventEntryDoor : InteractableBase
 
     void Start()
     {
-        Debug.Log("[门] " + name + " @ " + transform.position + " -> " + targetScene + " unlocked=" + Unlocked +
+        // 让玩家检测圈（ShelterInteractor 用 LayerMask 找碰撞体）能看见这扇门
+        int layer = LayerMask.NameToLayer("Interactable");
+        if (layer >= 0 && gameObject.layer != layer) gameObject.layer = layer;
+
+        Debug.Log("[门] " + name + " @ " + transform.position + " -> " + targetScene + " layer=" + LayerMask.LayerToName(gameObject.layer) + " unlocked=" + Unlocked +
                   " reqEvent='" + requiredEventId + "' boardGate='" + unlockIfBoardCleared + "'");
     }
 
