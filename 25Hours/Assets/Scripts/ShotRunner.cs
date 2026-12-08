@@ -188,6 +188,13 @@ public class ShotRunner : MonoBehaviour
                 }
             }
 
+            string sf = Arg("-setflag");
+            if (!string.IsNullOrEmpty(sf))
+            {
+                GameProgress.Ensure().SetFlag(sf);
+                Debug.Log("[测试] 已设置标记 " + sf);
+            }
+
             if (!string.IsNullOrEmpty(Arg("-bagdetail")))
                 {
                     inv.SendMessage("ShowDetail", "item_doll_1", SendMessageOptions.DontRequireReceiver);

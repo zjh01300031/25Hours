@@ -74,6 +74,31 @@ public class ChoiceNpc : InteractableBase
     [Tooltip("完成这个标记后就消失（教学都做完默认 tut02_done；留空=永不消失）")]
     public string hideAfterFlag = "tut02_done";
 
+    void Start()
+    {
+        CheckHide();
+        InvokeRepeating("CheckHide", 0.5f, 0.5f);   // 不用 Update，避免和已有的 Update 冲突
+    }
+
+
+    void CheckHide()
+    {
+        if (string.IsNullOrEmpty(hideAfterFlag)) return;
+        if (!gameObject.activeSelf) return;
+
+        var gp = GameProgress.Ensure();
+        bool flagDone = gp.HasFlag(hideAfterFlag)
+                        || gp.HasFlag("tut01_done") || gp.HasFlag("tut02_done") || gp.HasFlag("tut03_done");
+        bool hasDoll = gp.ItemCount("item_relic_1") > 0 || gp.ItemCount("item_doll_1") > 0 || gp.ItemCount("item_doll_2") > 0;
+
+        if (flagDone || hasDoll)
+        {
+            Debug.Log("[NPC] 教学已完成（flag=" + flagDone + " doll=" + hasDoll + "），NPC 退场");
+            gameObject.SetActive(false);
+        }
+    }
+
+
     public override void Interact(ShelterPlayer player)
     {
         if (!string.IsNullOrEmpty(requireEventId)
