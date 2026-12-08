@@ -819,7 +819,7 @@ bool offered = false;
 
         if (opt.nextOptions != null && opt.nextOptions.Length > 0)
         {
-            choiceTitleOverride = string.IsNullOrEmpty(opt.nextTitle) ? "然后呢？" : opt.nextTitle;
+            choiceTitleOverride = string.IsNullOrEmpty(opt.nextTitle) ? "" : opt.nextTitle;
             OpenChoice(opt.nextOptions, opt.nextOptions.Length);
             while (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) yield return null;
             int pick = Mathf.Clamp(cursor, 0, opt.nextOptions.Length - 1);
@@ -836,7 +836,10 @@ bool offered = false;
         sPanelOwner = this;
         AnyPanelOpen = true;
         if (choiceCanvas == null) BuildChoice(count);
-        choiceTitleText.text = string.IsNullOrEmpty(choiceTitleOverride) ? choiceTitle : choiceTitleOverride;
+        string wantTitle = string.IsNullOrEmpty(choiceTitleOverride) ? choiceTitle : choiceTitleOverride;
+        bool hasTitle = !string.IsNullOrEmpty(wantTitle);
+        choiceTitleText.text = hasTitle ? wantTitle : "";
+        choiceTitleText.gameObject.SetActive(hasTitle);
         choiceTitleOverride = null;
         for (int i = 0; i < optionRows.Count; i++)
         {

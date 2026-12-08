@@ -4062,7 +4062,7 @@ MonoBehaviour:
   silentWhileLocked: 1
   autoStart: 0
   giveBeforeDialogue: 0
-  skipOffer: 0
+  skipOffer: 1
   playReturnLines: 1
   returnSpeaker: "\u65C1\u767D"
   returnLines:
@@ -4153,7 +4153,7 @@ MonoBehaviour:
   floatTextHeight: 1.25
   floatTextWidth: 6
   floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
-  speaker: "\u65C1\u767D"
+  speaker: 
   lines:
   - "\u4F60\u201C\u4F3C\u4E4E\u6709\u4EBA\u5728\u6C42\u6551\uFF1F"
   choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
@@ -4171,7 +4171,7 @@ MonoBehaviour:
     - "\u5B83\uFF1A\u5411\u6211\u656C\u9152\uFF0C\u544A\u8BC9\u4F60\u4E00\u4E2A\u79D8\u5BC6"
     nextTitle: 
     nextOptions:
-    - text: "\u656C\u9152"
+    - text: 
       lines:
       - "\u656C\u9152"
       nextLines: []
