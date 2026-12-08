@@ -1534,6 +1534,67 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &678320718
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 678320720}
+  - component: {fileID: 678320719}
+  m_Layer: 0
+  m_Name: "\u7269\u4EF6_\u94C1\u67DC"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &678320719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678320718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ebb2a0396a0c87478b3359edece6fd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u94C1\u67DC"
+  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
+  bodySize: {x: 0.9, y: 1.4}
+  speaker: 
+  approachText: "\u7A7A\u683C  \u67E5\u770B"
+  lines:
+  - "\u67DC\u95E8\u6B6A\u7740\uFF0C\u5408\u4E0D\u4E0A\u4E86\u3002"
+  options:
+  - title: "\u62C9\u5F00"
+    lines:
+    - "\u91CC\u9762\u6302\u7740\u4E00\u4EF6\u592A\u5927\u7684\u8863\u670D\u3002"
+    targetScene: 
+  - title: "\u53BB\u533A\u57DF\u4E8C"
+    lines: []
+    targetScene: Shelter_2F
+  radius: 2
+  oneShot: 0
+--- !u!4 &678320720
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678320718}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.2, y: -2.35, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &704314610
 GameObject:
   m_ObjectHideFlags: 0
@@ -1858,6 +1919,67 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &950808119
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 950808121}
+  - component: {fileID: 950808120}
+  m_Layer: 0
+  m_Name: "\u7269\u4EF6_\u6C34\u69FD"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &950808120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950808119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ebb2a0396a0c87478b3359edece6fd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u6C34\u69FD"
+  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
+  bodySize: {x: 0.9, y: 1.4}
+  speaker: 
+  approachText: "\u7A7A\u683C  \u67E5\u770B"
+  lines:
+  - "\u6C34\u69FD\u91CC\u7684\u6C34\u662F\u6B7B\u7684\u3002"
+  options:
+  - title: "\u63AC\u4E00\u6367"
+    lines:
+    - "\u6C34\u4ECE\u6307\u7F1D\u91CC\u6F0F\u5149\u4E86\u3002"
+    targetScene: 
+  - title: "\u56DE\u7B2C 0 \u5C42"
+    lines: []
+    targetScene: Shelter_L0
+  radius: 2
+  oneShot: 0
+--- !u!4 &950808121
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950808119}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5, y: -2.35, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &996430727
 GameObject:
   m_ObjectHideFlags: 0
@@ -1998,6 +2120,67 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1119737707
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1119737709}
+  - component: {fileID: 1119737708}
+  m_Layer: 0
+  m_Name: "\u7269\u4EF6_\u957F\u6905"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1119737708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119737707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ebb2a0396a0c87478b3359edece6fd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u957F\u6905"
+  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
+  bodySize: {x: 0.9, y: 1.4}
+  speaker: 
+  approachText: "\u7A7A\u683C  \u67E5\u770B"
+  lines:
+  - "\u957F\u6905\u4E0A\u7559\u7740\u4E00\u9053\u5750\u8FC7\u7684\u51F9\u75D5\u3002"
+  options:
+  - title: "\u5750\u4E0B"
+    lines:
+    - "\u6728\u677F\u54CD\u4E86\u4E00\u58F0\u3002"
+    targetScene: 
+  - title: "\u7B97\u4E86"
+    lines: []
+    targetScene: 
+  radius: 2
+  oneShot: 0
+--- !u!4 &1119737709
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119737707}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3, y: -2.35, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3632,6 +3815,67 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2031399419
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2031399421}
+  - component: {fileID: 2031399420}
+  m_Layer: 0
+  m_Name: "\u7269\u4EF6_\u6392\u6C34\u53E3"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2031399420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2031399419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ebb2a0396a0c87478b3359edece6fd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u6392\u6C34\u53E3"
+  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
+  bodySize: {x: 0.9, y: 1.4}
+  speaker: 
+  approachText: "\u7A7A\u683C  \u67E5\u770B"
+  lines:
+  - "\u6392\u6C34\u53E3\u91CC\u4F20\u51FA\u98CE\u58F0\u3002"
+  options:
+  - title: "\u5F80\u91CC\u770B"
+    lines:
+    - "\u4EC0\u4E48\u90FD\u770B\u4E0D\u6E05\u3002"
+    targetScene: 
+  - title: "\u56DE\u7B2C 0 \u5C42"
+    lines: []
+    targetScene: Shelter_L0
+  radius: 2
+  oneShot: 0
+--- !u!4 &2031399421
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2031399419}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.2, y: -2.35, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2036963601
 GameObject:
   m_ObjectHideFlags: 0
@@ -3864,8 +4108,7 @@ MonoBehaviour:
   optionA: 
   optionB: 
   options:
-  - text: "\u9EBB\u6728\u7684\u4EBA\u5076"
-    lines:
+  - lines:
     - "\u9EBB\u6728\u7684\u4EBA\u5076"
     nextLines:
     - "\u5B83\uFF1A\u7B97\u4F60\u8D62\u4E86"
@@ -3921,6 +4164,7 @@ MonoBehaviour:
   glowColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.3}
   size: {x: 0, y: 0}
   autoGuessRequiredItem: 1
+  hideAfterBoardCleared: 0
 --- !u!58 &2400000004
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -4018,22 +4262,19 @@ MonoBehaviour:
   optionA: 
   optionB: 
   options:
-  - text: 
-    lines:
+  - lines:
     - "\u7ED5\u5230\u80CC\u9762"
     nextLines:
     - "\u8FD9\u91CC\u6709\u4E2A\u5C0F\u53E3"
     - "\u7EB9\u6837\u4E0E\u4EBA\u5076\u543B\u5408"
     nextTitle: 
     nextOptions:
-    - text: 
-      lines:
+    - lines:
       - "\u6295\u5165\u8737\u7F29\u7684\u4EBA\u5076"
       nextLines: []
       nextTitle: 
       nextOptions: []
-  - text: 
-    lines:
+  - lines:
     - "\u76F4\u63A5\u8E29\u4E0A\u53BB"
     nextLines:
     - "\u5E95\u5EA7\u6643\u52A8\uFF0C\u51FA\u73B0\u4E00\u9996\u88C2\u9699"
@@ -4041,23 +4282,20 @@ MonoBehaviour:
     - "\u5931\u53BB\u8737\u7F29\u7684\u4EBA\u5076"
     nextTitle: 
     nextOptions: []
-  - text: 
-    lines:
+  - lines:
     - "\u4EC0\u4E48\u90FD\u4E0D\u505A"
     nextLines:
     - "\u65C1\u767D\uFF1A\u4E0D\u8981\u5BF9\u6211\u89C6\u800C\u4E0D\u89C1"
     - "\u65C1\u767D\uFF1A\u8BF7\u628A\u4F60\u624B\u4E2D\u7684\u4E1C\u897F\u7ED9\u6211"
     nextTitle: 
     nextOptions:
-    - text: 
-      lines:
+    - lines:
       - "\u6295\u5165\u8737\u7F29\u7684\u4EBA\u5076"
       nextLines: []
       nextTitle: 
       nextOptions: []
   afterOptions:
-  - text: 
-    lines: []
+  - lines: []
     nextLines: []
     nextTitle: 
     nextOptions: []
@@ -4110,6 +4348,7 @@ MonoBehaviour:
   glowColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.3}
   size: {x: 0, y: 0}
   autoGuessRequiredItem: 1
+  hideAfterBoardCleared: 0
 --- !u!58 &2400000014
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -4205,8 +4444,7 @@ MonoBehaviour:
   optionA: 
   optionB: 
   options:
-  - text: 
-    lines:
+  - lines:
     - "\u89C2\u5BDF"
     nextLines:
     - "\u77F3\u8721\u5473\u4FB5\u5165\u4F60\u7684\u9F3B\u54BD"
@@ -4216,15 +4454,13 @@ MonoBehaviour:
     - "\u8981\u5316\u6389\u624D\u80FD\u51FA\u6765\u5427"
     nextTitle: 
     nextOptions:
-    - text: 
-      lines:
+    - lines:
       - "\u6295\u5165\u626D\u66F2\u7684\u4EBA\u5076"
       nextLines: []
       nextTitle: 
       nextOptions: []
   afterOptions:
-  - text: "\u6295\u5165\u626D\u66F2\u7684\u4EBA\u5076"
-    lines: []
+  - lines: []
     nextLines: []
     nextTitle: 
     nextOptions: []
@@ -4277,6 +4513,7 @@ MonoBehaviour:
   glowColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.3}
   size: {x: 0, y: 0}
   autoGuessRequiredItem: 1
+  hideAfterBoardCleared: 0
 --- !u!58 &2400000024
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -4378,8 +4615,7 @@ MonoBehaviour:
   optionA: 
   optionB: 
   options:
-  - text: 
-    lines:
+  - lines:
     - "\u6295\u5165\u8BC8\u7B11\u7684\u4EBA\u5076"
     nextLines: []
     nextTitle: 
@@ -4439,6 +4675,7 @@ MonoBehaviour:
   glowColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.3}
   size: {x: 0, y: 0}
   autoGuessRequiredItem: 0
+  hideAfterBoardCleared: 0
 --- !u!58 &2400000034
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -4524,3 +4761,7 @@ SceneRoots:
   - {fileID: 24863492}
   - {fileID: 1224955634}
   - {fileID: 917342808}
+  - {fileID: 950808121}
+  - {fileID: 678320720}
+  - {fileID: 1119737709}
+  - {fileID: 2031399421}
