@@ -34,9 +34,38 @@ public class ShelterDialogue : MonoBehaviour
         if (panel != null) panel.SetActive(false);
     }
 
+
+    /// <summary>场景里没摆对话框（或引用丢了）时，运行时自己搭一个，保证一定有字。</summary>
+    void EnsureUI()
+    {
+        if (panel != null && speakerText != null && bodyText != null) return;
+
+        var canvas = RuntimeUI.CreateCanvas("对话框(自动)", 200);
+        panel = canvas.gameObject;
+
+        Font font = Resources.Load<Font>("Fonts/SimHei");
+        if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+
+        RuntimeUI.Panel(canvas.transform, "底", new Vector2(1080f, 190f), new Vector2(0f, -330f),
+            new Color(0.06f, 0.07f, 0.09f, 0.92f));
+
+        speakerText = RuntimeUI.Label(canvas.transform, "说话人", "", 30, TextAnchor.MiddleLeft,
+            new Color(0.95f, 0.92f, 0.80f), font, new Vector2(1000f, 40f), new Vector2(0f, -258f));
+
+        bodyText = RuntimeUI.Label(canvas.transform, "正文", "", 28, TextAnchor.UpperLeft,
+            new Color(0.94f, 0.94f, 0.92f), font, new Vector2(1000f, 96f), new Vector2(0f, -320f));
+
+        hintText = RuntimeUI.Label(canvas.transform, "提示", "", 20, TextAnchor.MiddleRight,
+            new Color(0.58f, 0.60f, 0.62f), font, new Vector2(1000f, 26f), new Vector2(0f, -400f));
+
+        panel.SetActive(false);
+        Debug.Log("[对话] 场景里没有对话框，已自动搭建");
+    }
+
     public void Show(string speaker, string[] newLines)
     {
         if (newLines == null || newLines.Length == 0) return;
+        EnsureUI();
 
         lines = newLines;
         defaultSpeaker = speaker;
