@@ -15,6 +15,8 @@ public class EventAltar : InteractableBase
     [Header("靠近时的浮空字")]
     [Tooltip("靠近时要不要浮出这行字（关掉就只剩底部提示条）")] public bool showApproachLine = true;
     [TextArea(1, 3)] public string approachLine = "石台上有一个浅浅的凹槽。";
+    string choiceTitleOverride;
+
     public int floatFontSize = 40;
     public float floatTextHeight = 1.25f;
     public float floatTextWidth = 6f;
@@ -90,6 +92,17 @@ public class EventAltar : InteractableBase
     [Header("不投物、直接结算（收尾用）")]
     [Tooltip("勾上后不走投物面板：说完台词直接给东西 / 回场景")]
     public bool skipOffer = false;
+
+    [Header("从棋盘回来时（可勾选）")]
+    [Tooltip("勾上：棋盘通关后回到本场景，会自动播一段对白/选项")]
+    public bool playReturnLines = false;
+    public string returnSpeaker = "旁白";
+    [TextArea(1, 3)] public string[] returnLines = new string[0];
+    [Tooltip("留空 = 不弹选项，只念台词")]
+    public string returnChoiceTitle = "";
+    public string[] returnChoices = new string[0];
+    [TextArea(1, 3)] public string[] returnChoiceLines = new string[0];
+    public string returnDoneFlag = "";
     public string giveItemId = "";
     public string giveItemName = "";
     public int giveCount = 1;
@@ -200,6 +213,7 @@ public class EventAltar : InteractableBase
 
     void Start()
     {
+        StartCoroutine(ReturnIntro());
         StartOld();                       // 原来的初始化（done / 自动推断要投的人偶）
         if (autoStart) StartCoroutine(AutoRoutine());
     }
@@ -619,6 +633,39 @@ bool offered = false;
         }
     }
 
+    IEnumerator ReturnIntro()
+    {
+        if (!playReturnLines) yield break;
+        yield return new WaitForSeconds(0.6f);
+        var gp = GameProgress.Ensure();
+        if (!done || !gp.IsEventCleared(boardEventId)) yield break;
+        string f = string.IsNullOrEmpty(returnDoneFlag) ? ("return_done_" + boardEventId) : returnDoneFlag;
+        if (gp.HasFlag(f)) yield break;
+
+        while (ShelterDialogue.IsOpen || InputGate.Blocked) yield return null;
+
+        InputGate.Blocked = true;
+        var p = FindObjectOfType<ShelterPlayer>();
+        if (p != null) p.InputEnabled = false;
+        var top = FindObjectOfType<TopDownPlayer>();
+        if (top != null) top.inputEnabled = false;
+
+        yield return SayLines(returnLines);
+
+        if (returnChoices != null && returnChoices.Length > 0)
+        {
+            OpenChoiceFor(returnChoices, string.IsNullOrEmpty(returnChoiceTitle) ? "你要说什么？" : returnChoiceTitle);
+            while (choiceCanvas != null && choiceCanvas.gameObject.activeSelf) yield return null;
+            if (returnChoiceLines != null && returnChoiceLines.Length > 0 && cursor < returnChoiceLines.Length)
+                yield return SayLines(new string[] { returnChoiceLines[cursor] });
+        }
+
+        gp.SetFlag(f);
+        InputGate.Blocked = false;
+        if (p != null) p.InputEnabled = true;
+        if (top != null) top.inputEnabled = true;
+    }
+
     IEnumerator RunBroken()
     {
         busy = true;
@@ -710,6 +757,15 @@ bool offered = false;
         return idx == 0 ? replyA : replyB;
     }
 
+    // 用纯文本选项复用同一套选择面板
+    void OpenChoiceFor(string[] texts, string title)
+    {
+        var arr = new AltarOption[texts.Length];
+        for (int i = 0; i < texts.Length; i++) arr[i] = new AltarOption { text = texts[i], lines = new string[0] };
+        choiceTitleOverride = title;
+        OpenChoice(arr, Mathf.Min(texts.Length, optionRows.Count > 0 ? optionRows.Count : texts.Length));
+    }
+
     void OpenChoice(AltarOption[] arr, int count)
     {
         if (collectOnly) return;
@@ -717,7 +773,8 @@ bool offered = false;
         sPanelOwner = this;
         AnyPanelOpen = true;
         if (choiceCanvas == null) BuildChoice(count);
-        choiceTitleText.text = choiceTitle;
+        choiceTitleText.text = string.IsNullOrEmpty(choiceTitleOverride) ? choiceTitle : choiceTitleOverride;
+        choiceTitleOverride = null;
         for (int i = 0; i < optionRows.Count; i++)
         {
             bool on = i < count;
