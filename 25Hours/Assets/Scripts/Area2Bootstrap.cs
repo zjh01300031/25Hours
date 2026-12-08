@@ -15,7 +15,7 @@ public static class Area2Bootstrap
 
     public static void Ensure(string sceneName)
     {
-        if (sceneName == "Shelter_2F") EnsureGiftNpc();
+        if (sceneName == "Shelter_2F") { EnsureGiftNpc(); EnsurePortalPads(); }
         else if (sceneName == "Shelter_L0") EnsureDoor();
     }
 
@@ -96,5 +96,35 @@ public static class Area2Bootstrap
         door.requiresEventId = "event_02";
         door.lockedLine = "门里没有声音。等这里的事了结，它也许会开。";
         Debug.Log("[区域二] 生成 入口_区域二");
+    }
+
+    // 区域二：两块互通的传送方块（场景里没有就补上）
+    static void EnsurePortalPads()
+    {
+        if (Object.FindObjectOfType<PortalPad>() != null) return;
+        var a = MakePad("传送点_A", new Vector3(-4.2f, 1.15f, 0f));
+        var b = MakePad("传送点_B", new Vector3(5.2f, 1.15f, 0f));
+        a.pair = b; b.pair = a;
+        a.spawnOffset = new Vector3(0.9f, 0f, 0f);
+        b.spawnOffset = new Vector3(-0.9f, 0f, 0f);
+        Debug.Log("[传送] 补上了传送点_A / 传送点_B");
+    }
+
+    static PortalPad MakePad(string name, Vector3 pos)
+    {
+        var go = new GameObject(name);
+        go.transform.position = pos;
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sortingOrder = 3;
+        var tex = new Texture2D(8, 8);
+        var cols = new Color[64];
+        for (int i = 0; i < cols.Length; i++) cols[i] = new Color(0.55f, 0.80f, 0.95f, 0.85f);
+        tex.SetPixels(cols); tex.Apply();
+        sr.sprite = Sprite.Create(tex, new Rect(0, 0, 8, 8), new Vector2(0.5f, 0.5f), 8f, 0, SpriteMeshType.FullRect);
+        sr.transform.localScale = new Vector3(0.7f, 1.2f, 1f);
+        var col = go.AddComponent<CircleCollider2D>();
+        col.isTrigger = true;
+        col.radius = 0.5f;
+        return go.AddComponent<PortalPad>();
     }
 }

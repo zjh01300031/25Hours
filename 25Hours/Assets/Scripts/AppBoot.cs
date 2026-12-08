@@ -65,6 +65,7 @@ public class AppBoot : MonoBehaviour
 
         if (TutorialShot.Requested) new GameObject("TutShot").AddComponent<TutorialShot>();
         if (InteractAudit.Requested) new GameObject("InteractAudit").AddComponent<InteractAudit>();
+        StartCoroutine(BootArea2());
         if (ShotRunner.Requested) ShotRunner.Spawn();
         QualitySettings.vSyncCount = 1;
         Application.targetFrameRate = -1;
@@ -438,6 +439,17 @@ public class AppBoot : MonoBehaviour
             col.radius = 0.9f;
             Debug.Log("[兜底] 给 " + it.gameObject.name + " 补了碰撞体");
         }
+    }
+
+
+    System.Collections.IEnumerator BootArea2()
+    {
+        // 直接以某个场景启动时，sceneLoaded 可能早于 Area2Bootstrap 注册，这里补一次
+        yield return null;
+        yield return null;
+        var sc = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+        Area2Bootstrap.Ensure(sc.name);
+        Debug.Log("[区域二] 启动补检：" + sc.name);
     }
 
 }
