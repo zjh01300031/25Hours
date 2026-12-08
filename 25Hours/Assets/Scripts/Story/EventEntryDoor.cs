@@ -58,6 +58,8 @@ public class EventEntryDoor : InteractableBase
         }
     }
 
+    public bool IsUnlockedForDebug() { return Unlocked; }
+
     public override string PromptText
     {
         get

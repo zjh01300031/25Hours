@@ -269,6 +269,7 @@ public class AppBoot : MonoBehaviour
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.F10)) DumpCollectables();
+        if (Input.GetKeyDown(KeyCode.F11)) DumpFlags();
     }
 
     void UpdateOld()
@@ -345,4 +346,16 @@ public class AppBoot : MonoBehaviour
                           " pos=" + al.transform.position + " active=" + al.gameObject.activeSelf);
     }
 
+
+    // F11：把所有"已完成事件/标记"打进日志，判断门的门槛到底缺哪一条
+    void DumpFlags()
+    {
+        var gp = GameProgress.Ensure();
+        var ids = new[] { "event_01","event_02","board_01","board_02","board_03","board_04","board_05","board_06","board_07","board_08","board_09","board_10" };
+        var sb = new System.Text.StringBuilder("[进度诊断] ");
+        foreach (var id in ids) sb.Append(id + "=" + gp.IsEventCleared(id) + " ");
+        Debug.Log(sb.ToString());
+        foreach (var d in FindObjectsOfType<EventEntryDoor>())
+            Debug.Log("[进度诊断] 门 " + d.name + " -> " + d.targetScene + " unlocked=" + d.IsUnlockedForDebug());
+    }
 }
