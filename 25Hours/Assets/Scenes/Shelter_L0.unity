@@ -1120,7 +1120,7 @@ MonoBehaviour:
   highlight: {fileID: 0}
   targetScene: Shelter_2F
   requiredEventId: 
-  unlockIfBoardCleared: 
+  unlockIfBoardCleared: board_05
   requireItems: []
   spawnObjectName: "\u5230\u8FBE\u70B9_\u4E8C\u5C42"
   requiresEventId: event_02
