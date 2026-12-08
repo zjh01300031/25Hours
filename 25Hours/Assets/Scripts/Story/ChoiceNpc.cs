@@ -89,7 +89,9 @@ public class ChoiceNpc : InteractableBase
         var gp = GameProgress.Ensure();
         bool flagDone = gp.HasFlag(hideAfterFlag)
                         || gp.HasFlag("tut01_done") || gp.HasFlag("tut02_done") || gp.HasFlag("tut03_done");
-        bool hasDoll = gp.ItemCount("item_relic_1") > 0 || gp.ItemCount("item_doll_1") > 0 || gp.ItemCount("item_doll_2") > 0;
+        bool hasDoll = gp.ItemCount("item_relic_1") > 0
+                       || gp.ItemCount("item_relic_2") > 0
+                       || gp.ItemCount("item_relic_3") > 0;
 
         if (flagDone || hasDoll)
         {
