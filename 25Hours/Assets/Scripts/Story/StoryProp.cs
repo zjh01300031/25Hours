@@ -12,10 +12,10 @@ public class StoryProp : MonoBehaviour
     {
         [TextArea(1, 2)] public string title = "";      // 按钮上的字
         [TextArea(1, 3)] public string[] lines = new string[0];   // 点了之后说的话
-        [Tooltip("勾上：这一步结束后自动切到 Target Scene（对话念完再切）")] public bool goToScene = false;
-        [Tooltip("切到哪个场景（goToScene 勾上才用）")] public string targetScene = "";
-        [Tooltip("需要这个标记才可选（留空 = 无限制）")] public string requireFlag = "";
-        [Tooltip("需要这块棋盘通关才可选（留空 = 无限制）")] public string requireBoardCleared = "";
+        [HideInInspector] public bool goToScene = false;
+        [HideInInspector] public string targetScene = "";
+        [HideInInspector] public string requireFlag = "";
+        [HideInInspector] public string requireBoardCleared = "";
         [Tooltip("条件不满足时直接不显示（默认：显示但置灰不可点）")] public bool hideWhenLocked = false;
     }
 
@@ -74,8 +74,15 @@ public class StoryProp : MonoBehaviour
         promptCanvas.gameObject.SetActive(false);
     }
 
+    void Start()
+    {
+        if (!Available() && hideWhenLocked) gameObject.SetActive(false);
+    }
+
     void Update()
     {
+        if (!Available()) return;
+
         if (busy || used) { if (promptCanvas != null && promptCanvas.gameObject.activeSelf) promptCanvas.gameObject.SetActive(false); return; }
 
         var player = FindObjectOfType<ShelterPlayer>();
@@ -115,23 +122,19 @@ public class StoryProp : MonoBehaviour
             int pick = Mathf.Clamp(cursor, 0, options.Length - 1);
             CloseChoice();
             yield return Say(options[pick].lines);
-
-            if (options[pick].goToScene && !string.IsNullOrEmpty(options[pick].targetScene))
-            {
-                CloseSay();
-                busy = false;
-                if (player != null) player.InputEnabled = true;
-                yield return new WaitForSeconds(0.15f);
-                SceneFade.FadeTo(options[pick].targetScene, 0.5f, 0.4f, 0.6f);
-                if (oneShot) used = true;
-                yield break;
-            }
         }
 
         CloseSay();
         busy = false;
         if (player != null) player.InputEnabled = true;
         if (oneShot) used = true;
+
+        // 物件级：说完整段就自动走（有没有选项都行）
+        if (goToSceneAfter && !string.IsNullOrEmpty(sceneAfter))
+        {
+            yield return new WaitForSeconds(0.15f);
+            SceneFade.FadeTo(sceneAfter, 0.5f, 0.4f, 0.6f);
+        }
     }
 
     IEnumerator Say(string[] arr)
@@ -157,9 +160,14 @@ public class StoryProp : MonoBehaviour
     bool OptionAvailable(Option o)
     {
         if (o == null) return false;
+        return true;   // 选项级条件已挪到物件级
+    }
+
+    public bool Available()
+    {
         var gp = GameProgress.Ensure();
-        if (!string.IsNullOrEmpty(o.requireFlag) && !gp.HasFlag(o.requireFlag)) return false;
-        if (!string.IsNullOrEmpty(o.requireBoardCleared) && !gp.IsEventCleared(o.requireBoardCleared)) return false;
+        if (!string.IsNullOrEmpty(requireFlag) && !gp.HasFlag(requireFlag)) return false;
+        if (!string.IsNullOrEmpty(requireBoardCleared) && !gp.IsEventCleared(requireBoardCleared)) return false;
         return true;
     }
 
