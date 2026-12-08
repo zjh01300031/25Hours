@@ -359,7 +359,7 @@ public class PuzzleController : EventRoomBase
         float cw = usableW / (width + 0.09f * Mathf.Max(0, width - 1));
         float ch = usableH / (height + 0.09f * Mathf.Max(0, height - 1));
 
-        cellSize = Mathf.Clamp(Mathf.Floor(Mathf.Min(cw, ch)), 34f, tut ? 150f : 120f);
+        cellSize = Mathf.Clamp(Mathf.Floor(Mathf.Min(cw, ch)), 34f, tut ? 150f : 100f);
         gap = Mathf.Max(3f, Mathf.Round(cellSize * 0.09f));
 
         if (adoptCell > 1f) cellSize = adoptCell;
@@ -593,14 +593,14 @@ public class PuzzleController : EventRoomBase
         statusLine = RuntimeUI.Label(canvas.transform, "状态", "", 22, TextAnchor.MiddleCenter,
             BoardSkin.InkDim, font, new Vector2(900f, 26f), new Vector2(0f, 268f));
 
-        float cardW = 132f, cardH = 92f, cardGap = 18f;
+        float cardW = 104f, cardH = 72f, cardGap = 46f;
         float totalW = skills.Length * cardW + (skills.Length - 1) * cardGap;
         float cardStartX = -totalW * 0.5f + cardW * 0.5f;
         for (int i = 0; i < skills.Length; i++)
         {
             int index = i;
             var card = RuntimeUI.Panel(canvas.transform, "技能卡_" + i, new Vector2(cardW, cardH),
-                new Vector2(cardStartX + i * (cardW + cardGap), -306f), BoardSkin.PanelBg);
+                new Vector2(cardStartX + i * (cardW + cardGap), -336f), BoardSkin.PanelBg);
             var cardImg = card.GetComponent<Image>();
             cardImg.sprite = BoardSkin.Rounded();
             cardImg.type = Image.Type.Sliced;
@@ -611,15 +611,10 @@ public class PuzzleController : EventRoomBase
             btn.onClick.AddListener(() => SelectSkill(index));
             skillButtons.Add(btn);
 
-            BuildSkillIcon(card, skills[i].shape, new Vector2(0f, 18f));
+            BuildSkillIcon(card, skills[i].shape, new Vector2(0f, 8f));
 
-            var nameText = RuntimeUI.Label(card, "名", skills[i].name, 17, TextAnchor.MiddleCenter,
-                BoardSkin.Ink, font, new Vector2(cardW - 8f, 22f), new Vector2(0f, -14f));
-            nameText.horizontalOverflow = HorizontalWrapMode.Overflow;
-            skillRowTexts.Add(nameText);
-
-            var charge = RuntimeUI.Label(card, "次", "×" + skills[i].charges, 16, TextAnchor.MiddleRight,
-                BoardSkin.Accent, font, new Vector2(44f, 20f), new Vector2(cardW * 0.5f - 26f, -cardH * 0.5f + 16f));
+            var charge = RuntimeUI.Label(card, "次", "×" + skills[i].charges, 18, TextAnchor.MiddleRight,
+                BoardSkin.Accent, font, new Vector2(52f, 22f), new Vector2(cardW * 0.5f - 30f, -cardH * 0.5f + 15f));
             skillChargeTexts.Add(charge);
         }
 
