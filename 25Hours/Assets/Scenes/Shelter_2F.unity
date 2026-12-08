@@ -1221,7 +1221,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a7c3c97f3474e88bf35ed251dbaebfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: "\u68CB\u76D8 8 \u7684\u5165\u53E3"
+  displayName: "\u4E0D\u516C\u7684\u5929\u79E4"
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
   showApproachLine: 0
