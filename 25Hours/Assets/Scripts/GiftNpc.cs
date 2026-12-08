@@ -6,11 +6,7 @@ public class GiftNpc : InteractableBase
 {
     [Header("台词")]
     public string speaker = "白衣少女";
-    [TextArea(1, 3)] public string[] lines = new[]
-    {
-        "……你走到这里了。",
-        "这个给你。别弄丢。",
-    };
+    [TextArea(1, 3)] public string[] lines = new string[0];
 
     [Header("给的东西")]
     public string giftItemId = "item_gift_2f";

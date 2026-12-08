@@ -29,7 +29,7 @@ public static class Area2Bake
         var go = new GameObject("归处_事件2");
         go.transform.position = new Vector3(8.4f, -1.45f, 0f);
         var npc = go.AddComponent<ExitNpc>();
-        npc.lines = new[] { "走廊尽头的光退了。", "该回去了。" };
+        npc.lines = new string[0];   // 台词由你在 Inspector 里填
         npc.fadeTo = "Shelter_L0";
         npc.requiredEventId = "";
         npc.spaceTrigger = true;

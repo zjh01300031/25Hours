@@ -11,6 +11,10 @@ public class SimplePickup : MonoBehaviour
     public string promptLine = "空格  捡起";
     public float radius = 1.6f;
 
+    [Header("台词（留空就不弹对话）")]
+    [TextArea(1, 2)] public string pickupLine = "";
+    [TextArea(1, 2)] public string gainLine = "";
+
     [Header("外观（可选）")]
     public Sprite sprite;
     public Vector2 spriteSize = new Vector2(0.8f, 0.8f);
@@ -118,13 +122,11 @@ public class SimplePickup : MonoBehaviour
         gp.Save();
         if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
 
-        var lines = new[]
-        {
-            "（你把它捡了起来。）",
-            "获得：" + itemName + "  ×1",
-        };
-        if (ShelterDialogue.Instance != null) ShelterDialogue.Instance.Show("旁白", lines);
-        else CenterHint.Show("获得：" + itemName, 2.2f);
+        var list = new System.Collections.Generic.List<string>();
+        if (!string.IsNullOrEmpty(pickupLine)) list.Add(pickupLine);
+        if (!string.IsNullOrEmpty(gainLine)) list.Add(gainLine);
+        if (list.Count > 0 && ShelterDialogue.Instance != null)
+            ShelterDialogue.Instance.Show("旁白", list.ToArray());
         Debug.Log("[拾取] " + name + " -> " + itemId + "（" + itemName + "）");
 
         // 等对话读完关掉，再让物件消失
