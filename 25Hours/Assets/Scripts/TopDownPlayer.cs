@@ -29,6 +29,24 @@ public class TopDownPlayer : MonoBehaviour
 
     void Start()
     {
+        GuardFigureOffset();
+    }
+
+    // 护子图：编辑器/换图时被拧到远处就会"人没了"，这里拉回来
+    void GuardFigureOffset()
+    {
+        var fig = transform.Find("图");
+        if (fig == null) return;
+        var lp = fig.localPosition;
+        if (Mathf.Abs(lp.x) > 3f || Mathf.Abs(lp.y) > 3f)
+        {
+            fig.localPosition = new Vector3(0f, -0.62f, 0f);
+            Debug.LogWarning("[护子图] 图偏移异常(" + lp.ToString("0.00") + ")，已拉回 (0,-0.62)");
+        }
+    }
+
+    void UnusedStart()
+    {
         // 换房间过来的：站到到达点旁边
         Vector3 portalPos;
         if (RoomSpawn.Consume(out portalPos))
