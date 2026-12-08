@@ -31,6 +31,14 @@ public class StoryProp : MonoBehaviour
     public Option[] options = new Option[0];
 
     [Header("触发")]
+    [Header("交互结果（物件级，不用进选项里填）")]
+    [Tooltip("这段对话结束后自动切到下面这个场景")] public bool goToSceneAfter = false;
+    [Tooltip("切到哪个场景（勾了上面才用）")] public string sceneAfter = "";
+    [Tooltip("需要这个标记才能交互（留空 = 无限制）")] public string requireFlag = "";
+    [Tooltip("需要这块棋盘通关才能交互（留空 = 无限制）")] public string requireBoardCleared = "";
+    [Tooltip("条件不满足时整个物件不显示")] public bool hideWhenLocked = false;
+
+    [Header("触发")]
     public float radius = 2.0f;
     public bool oneShot = false;
 
