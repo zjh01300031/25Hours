@@ -1063,7 +1063,7 @@ MonoBehaviour:
   radius: 1.6
   pickupLine: 
   gainLine: 
-  sprite: {fileID: 21300000, guid: 17985223891dad94c8797d0b0b5ae5bf, type: 3}
+  sprite: {fileID: 0}
   spriteSize: {x: 0.8, y: 0.8}
   spriteHeightOffset: 0.45
   sortingOrder: 20
@@ -2878,7 +2878,7 @@ MonoBehaviour:
   radius: 1.6
   pickupLine: 
   gainLine: 
-  sprite: {fileID: 21300000, guid: 2bf736f5046bd2347bf35e2da66fe8e7, type: 3}
+  sprite: {fileID: 0}
   spriteSize: {x: 0.8, y: 0.8}
   spriteHeightOffset: 0.45
   sortingOrder: 20
@@ -4040,14 +4040,15 @@ MonoBehaviour:
   displayName: "\u9B54\u65B9"
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
-  showApproachLine: 0
-  approachLine: 
+  showApproachLine: 1
+  approachLine: "\u9B54\u65B9"
   floatFontSize: 40
   floatTextHeight: 1.25
   floatTextWidth: 6
   floatTextColor: {r: 0.98, g: 0.9, b: 0.7, a: 1}
-  speaker: "\u4E3B\u89D2"
-  lines: []
+  speaker: 
+  lines:
+  - "\u955C\u4E2D\u88AB\u5272\u88C2\u7684\u4F60\uFF0C\u7528\u90A3\u53CC\u7A7A\u6D1E\u7684\u773C\u775B\u8BF4\u201C\u4EAB\u53D7\u6D3B\u7740\u7684\u6ECB\u5473\u201D"
   choiceTitle: 
   optionA: 
   optionB: 
@@ -4061,7 +4062,7 @@ MonoBehaviour:
   offerTitle: "\u6295\u5165\u4E00\u4EF6\u7269\u54C1"
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u9B54\u65B9\u4E2D\u6CA1\u6709\u5012\u5F71\uFF0C\u60F3\u60F3\u662F\u4E0D\u662F\u5C11\u4E86\u4E9B\u4EC0\u4E48"
-  offerText: "\u955C\u4E2D\u88AB\u5272\u88C2\u7684\u4F60\uFF0C\u7528\u90A3\u53CC\u7A7A\u6D1E\u7684\u773C\u775B\u8BF4\u201C\u4EAB\u53D7\u6D3B\u7740\u7684\u6ECB\u5473\u201D"
+  offerText: 
   requireClearedEventId: event_01
   lockedLine: 
   silentWhileLocked: 1
