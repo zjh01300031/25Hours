@@ -11,6 +11,9 @@ public class GiftNpc : InteractableBase
     [Header("给的东西")]
     public string giftItemId = "item_gift_2f";
     public string giftName = "区域二的赠礼";
+    [Tooltip("要一次给多件就把 id 填在这里（非空时忽略上面两个单件字段）")]
+    public string[] giftItemIds = new string[0];
+    public string[] giftItemNames = new string[0];
     public string doneFlag = "gift_2f_taken";
 
     [Header("行为")]
@@ -55,7 +58,21 @@ public class GiftNpc : InteractableBase
         }
 
         var gp = GameProgress.Ensure();
-        gp.AddItem(giftItemId, 1, giftName);
+        if (giftItemIds != null && giftItemIds.Length > 0)
+        {
+            for (int i = 0; i < giftItemIds.Length; i++)
+            {
+                if (string.IsNullOrEmpty(giftItemIds[i])) continue;
+                string nm = (giftItemNames != null && i < giftItemNames.Length) ? giftItemNames[i] : giftItemIds[i];
+                gp.AddItem(giftItemIds[i], 1, nm);
+                Debug.Log("[区域二 NPC] 给出 " + giftItemIds[i] + "（" + nm + "）");
+            }
+        }
+        else
+        {
+            gp.AddItem(giftItemId, 1, giftName);
+            Debug.Log("[区域二 NPC] 给出 " + giftItemId + "（" + giftName + "）");
+        }
         gp.SetFlag(doneFlag);
         gp.Save();
         if (InventoryUI.Instance != null) InventoryUI.Instance.Refresh();
