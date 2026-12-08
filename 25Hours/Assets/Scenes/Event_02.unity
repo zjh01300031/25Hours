@@ -505,12 +505,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   requiredEventId: 
   speaker: "\u65C1\u767D"
-  lines: []
+  lines:
+  - "\u955C\u4E2D\u4EBA\u4F3C\u4E4E\u5BF9\u4F60\u4F38\u51FA\u4E86\u624B"
+  - "\u65C1\u767D\uFF1A\u4F60\u5DF2\u7ECF\u627E\u5230\u6240\u6709\u4EBA\u5076"
+  - "\u53EF\u4EE5\u79BB\u5F00\u4E86\n"
   fadeTo: Shelter_L0
   doneFlag: event02_left
   color: {r: 0.75, g: 0.95, b: 1, a: 0.95}
-  size: {x: 1.3, y: 3.2}
-  autoRadius: 2.2
+  size: {x: 0, y: 0}
+  autoRadius: 1
   spaceTrigger: 1
   promptLine: "\u7A7A\u683C\u3000\u79BB\u5F00"
 --- !u!4 &267992188
@@ -522,7 +525,7 @@ Transform:
   m_GameObject: {fileID: 267992186}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.4, y: -1.45, z: 0}
+  m_LocalPosition: {x: 10, y: -1.45, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3522,8 +3525,6 @@ MonoBehaviour:
   optionB: 
   options:
   - text: "\u7ED5\u5230\u80CC\u9762"
-    lines: []
-    lines: []
     lines: []
   afterOptions: []
   replyA: []
