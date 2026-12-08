@@ -15,8 +15,7 @@ public static class Area2Bootstrap
 
     public static void Ensure(string sceneName)
     {
-        if (sceneName == "Event_02") EnsureExit();
-        else if (sceneName == "Shelter_2F") EnsureGiftNpc();
+        if (sceneName == "Shelter_2F") EnsureGiftNpc();
         else if (sceneName == "Shelter_L0") EnsureDoor();
     }
 
@@ -25,25 +24,6 @@ public static class Area2Bootstrap
         var s = Resources.Load<Sprite>(path);
         if (s == null) Debug.LogWarning("[区域二] 找不到图 Resources/" + path);
         return s;
-    }
-
-    // 事件二：走廊尽头的「归处」
-    static void EnsureExit()
-    {
-        if (Object.FindObjectOfType<ExitNpc>() != null) return;
-        var go = new GameObject("归处_事件2");
-        go.transform.position = new Vector3(8.4f, -1.45f, 0f);
-        var npc = go.AddComponent<ExitNpc>();
-        npc.lines = new[] { "走廊尽头的光退了。", "该回去了。" };
-        npc.fadeTo = "Shelter_L0";
-        npc.requiredEventId = "";
-        npc.spaceTrigger = true;
-        npc.autoRadius = 2.2f;
-        npc.promptLine = "空格　离开";
-        npc.size = new Vector2(1.3f, 3.2f);
-        npc.color = new Color(0.75f, 0.95f, 1f, 0.95f);
-        npc.doneFlag = "event02_left";
-        Debug.Log("[区域二] 生成 归处_事件2");
     }
 
     // 区域二：送礼 NPC
