@@ -3904,9 +3904,9 @@ MonoBehaviour:
   returnSceneAfter: 
   allowReenterAfterClear: 0
   collectOnly: 0
-  collectItemId: item_06
-  collectItemName: "\u6563\u843D\u7684\u788E\u7247"
-  collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectItemId: 
+  collectItemName: 
+  collectLine: 
   collectRequireEventId: 
   showBody: 1
   brokenTitle: "\u88AB\u70B9\u4EAE\u7684\u56FE\u817E"
@@ -4093,9 +4093,9 @@ MonoBehaviour:
   returnSceneAfter: 
   allowReenterAfterClear: 0
   collectOnly: 0
-  collectItemId: item_06
-  collectItemName: "\u6563\u843D\u7684\u788E\u7247"
-  collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectItemId: 
+  collectItemName: 
+  collectLine: 
   collectRequireEventId: 
   showBody: 1
   brokenTitle: "\u57FA\u5EA7"
@@ -4260,9 +4260,9 @@ MonoBehaviour:
   returnSceneAfter: 
   allowReenterAfterClear: 0
   collectOnly: 0
-  collectItemId: item_06
-  collectItemName: "\u6563\u843D\u7684\u788E\u7247"
-  collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectItemId: 
+  collectItemName: 
+  collectLine: 
   collectRequireEventId: 
   showBody: 1
   brokenTitle: "\u8702\u5DE2"
@@ -4422,9 +4422,9 @@ MonoBehaviour:
   returnSceneAfter: 
   allowReenterAfterClear: 0
   collectOnly: 0
-  collectItemId: item_06
-  collectItemName: "\u6563\u843D\u7684\u788E\u7247"
-  collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectItemId: 
+  collectItemName: 
+  collectLine: 
   collectRequireEventId: 
   showBody: 1
   brokenTitle: 

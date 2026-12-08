@@ -4030,8 +4030,8 @@ MonoBehaviour:
   - "\u4F60\uFF1A\u6709\u4EC0\u4E48\u4E0D\u5F97\u4E86\u7684\u4E1C\u897F\u5728\u524D\u9762\uFF0C\u73B0\u5728\u597D\u50CF\u8FC7\u4E0D\u53BB\n\uFF08\u6307\u5C16\u6709\u4E9B\u53D1\u75D2\uFF09"
   - "\u65C1\u767D\uFF1A\u8981\u518D\u9760\u8FD1\u4E9B\u5417"
   choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
-  optionA: "\u7F13\u6162\u9760\u8FD1"
-  optionB: "\u5C0F\u5FC3\u4F38\u624B"
+  optionA: 
+  optionB: 
   options: []
   afterOptions:
   - text: 
@@ -4081,9 +4081,9 @@ MonoBehaviour:
   returnSceneAfter: 
   allowReenterAfterClear: 0
   collectOnly: 0
-  collectItemId: item_06
-  collectItemName: "\u6563\u843D\u7684\u788E\u7247"
-  collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectItemId: 
+  collectItemName: 
+  collectLine: 
   collectRequireEventId: 
   showBody: 1
   brokenTitle: "\u7834\u788E\u7684\u86F9"
@@ -4223,9 +4223,9 @@ MonoBehaviour:
   returnSceneAfter: 
   allowReenterAfterClear: 0
   collectOnly: 0
-  collectItemId: item_06
-  collectItemName: "\u6563\u843D\u7684\u788E\u7247"
-  collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectItemId: 
+  collectItemName: 
+  collectLine: 
   collectRequireEventId: 
   showBody: 1
   brokenTitle: "\u7834\u788E\u7684\u9152\u676F"
@@ -4299,7 +4299,7 @@ MonoBehaviour:
   lines:
   - "\u85E4\u8513\u4E4B\u4E0B\u6709\u4EC0\u4E48\u4E1C\u897F"
   choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
-  optionA: "\u7528\u624B\u6252\u5F00"
+  optionA: 
   optionB: 
   options:
   - text: 
@@ -4364,9 +4364,9 @@ MonoBehaviour:
   returnSceneAfter: Shelter_L0
   allowReenterAfterClear: 0
   collectOnly: 0
-  collectItemId: item_06
-  collectItemName: "\u6563\u843D\u7684\u788E\u7247"
-  collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectItemId: 
+  collectItemName: 
+  collectLine: 
   collectRequireEventId: 
   showBody: 1
   brokenTitle: 

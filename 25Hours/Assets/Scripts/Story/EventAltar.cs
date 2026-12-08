@@ -42,8 +42,8 @@ public class EventAltar : InteractableBase
 
     [Header("二选一")]
     public string choiceTitle = "";
-    public string optionA = "";
-    public string optionB = "";
+    [HideInInspector] public string optionA = "";
+    [HideInInspector] public string optionB = "";
     [Header("选项（想几个写几个；都不填 = 不做选择）")]
     public AltarOption[] options = new AltarOption[0];
     [Header("收束对话之后的选项（也为空则直接投物）")]
@@ -53,8 +53,8 @@ public class EventAltar : InteractableBase
     /// <summary>选项/投物面板是否正开着（玩家交互层要看它，别抢空格）</summary>
     public static bool AnyPanelOpen { get; private set; }
     bool choiceIsLegacy;
-    [TextArea(1, 3)] public string[] replyA = new string[0];
-    [TextArea(1, 3)] public string[] replyB = new string[0];
+    [TextArea(1, 3)] [HideInInspector] public string[] replyA = new string[0];
+    [TextArea(1, 3)] [HideInInspector] public string[] replyB = new string[0];
 
     [Header("选完之后的收束对话")]
     [TextArea(1, 3)] public string[] afterLines = new string[0];
@@ -113,9 +113,9 @@ public class EventAltar : InteractableBase
     [Header("纯收集点（不投物、不切场景）")]
     [Tooltip("勾上：靠近出字，按空格拿走一件东西，石台消失")]
     public bool collectOnly;
-    public string collectItemId = "item_06";
-    public string collectItemName = "";
-    [TextArea(1, 2)] public string collectLine = "";
+    [HideInInspector] public string collectItemId = "item_06";
+    [HideInInspector] public string collectItemName = "";
+    [HideInInspector] public string collectLine = "";
     [Tooltip("收集点专用前置：填 event_01 就是「过完事件1才能拿」；留空 = 一开始就能拿")]
     public string collectRequireEventId = "";
 

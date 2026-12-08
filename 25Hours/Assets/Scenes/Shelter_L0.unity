@@ -3519,9 +3519,9 @@ MonoBehaviour:
   returnSceneAfter: 
   allowReenterAfterClear: 0
   collectOnly: 0
-  collectItemId: item_06
-  collectItemName: "\u6563\u843D\u7684\u788E\u7247"
-  collectLine: "\u5730\u4E0A\u6709\u4E00\u5C0F\u7247\u4E1C\u897F\u3002"
+  collectItemId: 
+  collectItemName: 
+  collectLine: 
   collectRequireEventId: 
   showBody: 0
   brokenTitle: "\u68F1\u955C\u9B54\u65B9"
