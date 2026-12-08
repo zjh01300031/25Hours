@@ -84,6 +84,14 @@ public class AppBoot : MonoBehaviour
         SanitizeGhostColliders();
         EnsureInteractables();
 
+        // 第0层：魔方被误存成未激活，运行时打开
+        var mo = GameObject.Find("魔方");
+        if (mo != null && !mo.activeSelf)
+        {
+            mo.SetActive(true);
+            Debug.Log("[兜底] 魔方之前是未激活状态，已打开");
+        }
+
         if (Array.IndexOf(Environment.GetCommandLineArgs(), "-dlgtest") >= 0)
             StartCoroutine(DlgTest());
 
