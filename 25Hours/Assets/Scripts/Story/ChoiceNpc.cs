@@ -73,6 +73,8 @@ public class ChoiceNpc : InteractableBase
 
     [Tooltip("完成这个标记后就消失（教学都做完默认 tut02_done；留空=永不消失）")]
     public string hideAfterFlag = "tut02_done";
+    [Tooltip("给完三个人偶后写入的标记；有它就不再来")]
+    public string giftDoneFlag = "npc_gifted";
 
     void Start()
     {
@@ -86,14 +88,14 @@ public class ChoiceNpc : InteractableBase
         if (!gameObject.activeSelf) return;
 
         var gp = GameProgress.Ensure();
-
-        // 事件一、事件二都通关之后她才退场；之后无论回哪个场景都不再出现
         bool ev1 = gp.IsEventCleared("event_01");
         bool ev2 = gp.IsEventCleared("event_02");
+        bool gifted = gp.HasFlag(giftDoneFlag);
 
-        if (ev1 && ev2)
+        // 事件一通关后她就走了；给完东西也走；事件二通关同样算
+        if (ev1 || ev2 || gifted)
         {
-            Debug.Log("[NPC] 事件一/事件二都已完成，NPC 退场");
+            Debug.Log("[NPC] 已完成（ev1=" + ev1 + " ev2=" + ev2 + " gifted=" + gifted + "），NPC 退场");
             gameObject.SetActive(false);
         }
     }
@@ -210,6 +212,7 @@ public class ChoiceNpc : InteractableBase
                     ? rewardItemNames[i] : ("人偶 " + (i + 1));
                 progress.AddItem(rewardItemIds[i], 1, dn);
             }
+            GameProgress.Ensure().SetFlag(giftDoneFlag);   // 给完东西 → 她就不再出现
             progress.SetFlag("npc_reward_given");
             if (ShelterHUD.Instance != null) ShelterHUD.Instance.Toast(rewardToast);
             else Debug.Log("[NPC] " + rewardToast);
