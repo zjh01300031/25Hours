@@ -666,6 +666,8 @@ MonoBehaviour:
   - "\u5938\u5F20\u7684\u4EBA\u5076"
   - "\u4E0D\u5C51\u7684\u4EBA\u5076"
   rewardToast: "\u62FF\u5230\u4E86\u4E09\u4E2A\u4EBA\u5076"
+  hideAfterFlag: tut02_done
+  giftDoneFlag: npc_gifted
 --- !u!1 &173886760
 GameObject:
   m_ObjectHideFlags: 0
@@ -1219,8 +1221,8 @@ Transform:
   m_GameObject: {fileID: 407096043}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0975, y: 5.1273, z: 0}
-  m_LocalScale: {x: 0.85000974, y: 0.93789965, z: 1}
+  m_LocalPosition: {x: -0.23, y: 5.1759, z: 0}
+  m_LocalScale: {x: 0.8930203, y: 0.9554384, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -3425,21 +3427,21 @@ MonoBehaviour:
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
   targetScene: Event_02
-  requireItems:
-  - item_relic_1
-  - item_relic_2
-  - item_relic_3
-  missingLine: "\u95E8\u6CA1\u6709\u53CD\u5E94 \u2014\u2014 \u597D\u50CF\u8FD8\u7F3A\u4E86\u4EC0\u4E48\u3002"
   requiredEventId: event_01
   unlockIfBoardCleared: board_03
+  requireItems:
+  - item_doll_4
+  - item_doll_5
+  - item_collect_c
+  - item_collect_d
+  missingLine: "\u95E8\u6CA1\u6709\u53CD\u5E94 \u2014\u2014 \u597D\u50CF\u8FD8\u7F3A\u4E86\u4EC0\u4E48\u3002"
   lockedSpeaker: "\u65C1\u767D"
   lockedLines:
   - "\u95E8\u7F1D\u91CC\u6CA1\u6709\u5149\u3002"
   - "\u5148\u628A\u8FD9\u91CC\u7684\u4E8B\u4E86\u7ED3\uFF0C\u5B83\u4E5F\u8BB8\u5C31\u4F1A\u5F00\u4E86\u3002"
   openSpeaker: "\u65C1\u767D"
   openLines:
-  - "\u95E8\u5F00\u4E86\u3002"
-  - "\u91CC\u9762\u662F\u53E6\u4E00\u6BB5\u8DEF\u3002"
+  - "\u955C\u4E2D\u88AB\u5272\u88C2\u7684\u4F60\uFF0C\u90A3\u53CC\u7A7A\u6D1E\u7684\u773C\u775B\u8BF4\u201D\u4EAB\u53D7\u6D3B\u7740\u7684\u6ECB\u5473\u201C"
 --- !u!58 &1666231023
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -4240,11 +4242,6 @@ MonoBehaviour:
   reenterLine: 
   brokenLines: []
   targetScene: Event_02
-  requireItems:
-  - item_relic_1
-  - item_relic_2
-  - item_relic_3
-  missingLine: "\u95E8\u6CA1\u6709\u53CD\u5E94 \u2014\u2014 \u597D\u50CF\u8FD8\u7F3A\u4E86\u4EC0\u4E48\u3002"
   boardEventId: 
   doneFlag: event2_door_done
   detectRadius: 2

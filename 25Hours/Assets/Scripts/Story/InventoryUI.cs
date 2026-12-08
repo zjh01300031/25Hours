@@ -249,7 +249,7 @@ public class InventoryUI : MonoBehaviour
         RuntimeUI.Label(panel, "标题", "背包", 32, TextAnchor.MiddleLeft,
             new Color(0.96f, 0.82f, 0.45f), font, new Vector2(680f, 46f), new Vector2(0f, 224f));
 
-        rows = RuntimeUI.Rows(panel, font, 26, 46f, 680f, 104f);
+        rows = RuntimeUI.Rows(panel, font, 26, 35f, 680f, 120f);
 
         // 每行左边留一个图标位（没有图片就空着，不影响布局）
         for (int i = 0; i < rows.Count; i++)
@@ -322,7 +322,7 @@ public class InventoryUI : MonoBehaviour
         var empty = panel.Find("空提示");
         if (empty != null) empty.gameObject.SetActive(ids.Count == 0);
 
-        int visible = Mathf.Min(rows.Count, 7);   // 面板内最多显示 7 行（再往下会压到底部提示）
+        int visible = Mathf.Min(rows.Count, 10);  // 面板内最多显示 10 行（其余靠滚动）
         if (index < scroll) scroll = index;
         if (index >= scroll + visible) scroll = index - visible + 1;
         if (scroll > Mathf.Max(0, ids.Count - visible)) scroll = Mathf.Max(0, ids.Count - visible);
