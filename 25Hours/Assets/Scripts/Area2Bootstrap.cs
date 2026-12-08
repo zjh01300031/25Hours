@@ -139,11 +139,7 @@ public static class Area2Bootstrap
             return;
         }
 
-        var pa = a.GetComponent<PortalPad>();
-        if (pa == null) pa = a.AddComponent<PortalPad>();
-        var pb = b.GetComponent<PortalPad>();
-        if (pb == null) pb = b.AddComponent<PortalPad>();
-
+        // 先保证有碰撞体（PortalPad 有 RequireComponent，顺序反了会加不上）
         foreach (var go in new[] { a, b })
         {
             var col = go.GetComponent<Collider2D>();
@@ -155,6 +151,11 @@ public static class Area2Bootstrap
             }
             else col.isTrigger = true;
         }
+
+        var pa = a.GetComponent<PortalPad>();
+        if (pa == null) pa = a.AddComponent<PortalPad>();
+        var pb = b.GetComponent<PortalPad>();
+        if (pb == null) pb = b.AddComponent<PortalPad>();
 
         pa.pair = pb; pb.pair = pa;
         pa.spawnOffset = new Vector3(1.0f, 0f, 0f);
