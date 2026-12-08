@@ -11,7 +11,7 @@ public class SimplePickup : MonoBehaviour
     public string promptLine = "空格  捡起";
     public float radius = 1.6f;
     [Tooltip("走进范围就自动捡（不依赖按键）")]
-    public bool autoPickWhenNear = true;
+    public bool autoPickWhenNear = false;   // 默认只认按键
     float nearSince = -1f;
 
     [Header("台词（留空就不弹对话）")]
