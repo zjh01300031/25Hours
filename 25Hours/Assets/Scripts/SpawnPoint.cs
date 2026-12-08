@@ -81,6 +81,17 @@ public class SpawnPoint : MonoBehaviour
         if (sp != null) sp.spawnPoint = transform.position;   // 掉下去重生也用它
 
         Vector3 basePos = transform.position;
+        // 从棋盘回来：优先用 BoardSession 里记的那座祭台位置
+        if (BoardSession.ConsumeReturn(out var boardBack))
+        {
+            var landedBoard = SnapToGround(boardBack, 0.72f);
+            var pl0 = FindObjectOfType<ShelterPlayer>();
+            var tp0 = FindObjectOfType<TopDownPlayer>();
+            if (tp0 != null) { tp0.transform.position = landedBoard; }
+            else if (pl0 != null) { pl0.transform.position = landedBoard; }
+            Debug.Log($"[出生点] 用棋盘返回点 {landedBoard}（场景 {gameObject.scene.name}）");
+            return;
+        }
         // 从棋盘回来：直接站回那座祭台前面，而不是出生点
         if (PlayerPrefs.GetString("ret.scene", "") == gameObject.scene.name)
         {

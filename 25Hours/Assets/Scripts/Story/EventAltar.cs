@@ -876,6 +876,7 @@ bool offered = false;
     {
         // 记住"从棋盘回来时站在哪"：祭台前方一点，避免和祭台重叠
         var here = transform.position + Vector3.right * 0.9f;
+        BoardSession.SetReturn(here);   // 走 BoardSession，TopDownPlayer/出生点 都认它
         PlayerPrefs.SetString("ret.scene", gameObject.scene.name);
         PlayerPrefs.SetFloat("ret.x", here.x);
         PlayerPrefs.SetFloat("ret.y", here.y);
