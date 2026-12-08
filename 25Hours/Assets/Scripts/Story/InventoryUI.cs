@@ -105,11 +105,13 @@ public class InventoryUI : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
         {
             index = (index - 1 + ids.Count) % ids.Count;
+            KeepVisible();
             Refresh();
         }
         else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
         {
             index = (index + 1) % ids.Count;
+            KeepVisible();
             Refresh();
         }
         else if (Input.GetKeyDown(KeyCode.Space))
@@ -125,6 +127,7 @@ public class InventoryUI : MonoBehaviour
     }
 
     GameObject hudRoot;
+    int scroll;   // 列表滚动偏移（显示窗口的起点）
 
     void Open()
     {
@@ -307,38 +310,59 @@ public class InventoryUI : MonoBehaviour
         if (index >= ids.Count) index = 0;
     }
 
+    void KeepVisible()
+    {
+        int visible = rows == null ? 12 : rows.Count;
+        if (index < scroll) scroll = index;
+        if (index >= scroll + visible) scroll = index - visible + 1;
+    }
+
     public void Refresh()
     {
         var empty = panel.Find("空提示");
         if (empty != null) empty.gameObject.SetActive(ids.Count == 0);
 
-        for (int i = 0; i < rows.Count; i++)
+        int visible = Mathf.Min(rows.Count, 7);   // 面板内最多显示 7 行（再往下会压到底部提示）
+        if (index < scroll) scroll = index;
+        if (index >= scroll + visible) scroll = index - visible + 1;
+        if (scroll > Mathf.Max(0, ids.Count - visible)) scroll = Mathf.Max(0, ids.Count - visible);
+        if (scroll < 0) scroll = 0;
+
+        for (int i = 0; i < visible; i++)
         {
-            if (i >= ids.Count)
+            int j = scroll + i;                 // 这一行对应的数据下标
+            if (j >= ids.Count)
             {
                 rows[i].gameObject.SetActive(false);
                 continue;
             }
 
             rows[i].gameObject.SetActive(true);
-            bool on = i == index;
-            string count = counts[i] > 1 ? "  ×" + counts[i] : "";
-            rows[i].text = (on ? "▶    " : "　    ") + names[i] + count;
+            bool on = j == index;
+            string count = counts[j] > 1 ? "  ×" + counts[j] : "";
+            rows[i].text = (on ? "▶    " : "　    ") + names[j] + count;
 
             if (i < rowIcons.Count)
             {
-                var icon = ItemIcons.Load(ids[i]);
+                var icon = ItemIcons.Load(ids[j]);
                 rowIcons[i].sprite = icon;
                 rowIcons[i].enabled = icon != null;
-                if (icon == null) Debug.Log("[背包] 这一行没有图：" + ids[i]);
+                if (icon == null) Debug.Log("[背包] 这一行没有图：" + ids[j]);
                 rowIcons[i].color = on ? Color.white : new Color(1f, 1f, 1f, 0.65f);
             }
             rows[i].color = on ? new Color(1f, 0.9f, 0.55f) : new Color(0.78f, 0.8f, 0.85f);
         }
 
+        // 超出的行（模板里固定 12 行）一律隐藏
+        for (int i = visible; i < rows.Count; i++)
+        {
+            rows[i].gameObject.SetActive(false);
+            if (i < rowIcons.Count) rowIcons[i].enabled = false;
+        }
+
         if (footer != null && ids.Count > 0)
         {
-            footer.text = "「" + names[index] + "」　W / S 选择　空格 使用　Q 关闭";
+            footer.text = "「" + names[index] + "」（" + (index + 1) + "/" + ids.Count + "）　W / S 选择　空格 使用　Q 关闭";
         }
     }
 

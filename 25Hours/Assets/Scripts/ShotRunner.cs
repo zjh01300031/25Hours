@@ -116,6 +116,8 @@ public class ShotRunner : MonoBehaviour
         if (!string.IsNullOrEmpty(Arg("-bag")))
         {
             var gp = GameProgress.Ensure();
+            if (!string.IsNullOrEmpty(Arg("-bagmany")))
+                for (int k = 0; k < 20; k++) gp.AddItem("item_bulk_" + k, 1, "test item " + k);
             gp.AddItem("item_doll_1", 1, "\u4EBA\u5076 1");
             gp.AddItem("item_doll_2", 1, "\u4EBA\u5076 2");
             gp.AddItem("item_doll_3", 1, "\u4EBA\u5076 3");
@@ -159,6 +161,18 @@ public class ShotRunner : MonoBehaviour
                     Debug.Log("[归处测试] 已调用 Run，speaker=" + exit.speaker + " lines=" + (exit.lines == null ? -1 : exit.lines.Length));
                 }
                 else Debug.LogWarning("[归处测试] 场景里没有 ExitNpc");
+            }
+
+            if (!string.IsNullOrEmpty(Arg("-bagscroll")))
+            {
+                var inv3 = UnityEngine.Object.FindObjectOfType<InventoryUI>();
+                if (inv3 != null)
+                {
+                    int delta = 15;
+                    int.TryParse(Arg("-bagscroll"), out delta);
+                    inv3.SendMessage("MoveSelection", delta, SendMessageOptions.DontRequireReceiver);
+                    Debug.Log("[背包滚动测试] MoveSelection " + delta);
+                }
             }
 
             string bp = Arg("-boardpreview");
