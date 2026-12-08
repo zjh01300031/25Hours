@@ -522,6 +522,16 @@ public class EventAltar : InteractableBase
         yield return SayLines(afterLines);
         yield return null;
 
+        if (skipOffer)
+        {
+            // 不投物，直接进棋盘
+            if (!string.IsNullOrEmpty(doneFlag)) GameProgress.Ensure().SetFlag(doneFlag);
+            done = true;
+            Debug.Log($"[祭台] skipOffer -> 直接进入 {targetScene}");
+            if (!string.IsNullOrEmpty(targetScene)) SceneFade.FadeTo(targetScene, 0.4f, 0.4f, 0.6f);
+            yield break;
+        }
+
         // ---- 收束对话之后的第二段选项（afterOptions 为空则直接投物）----
         if (afterOptions != null && afterOptions.Length > 0)
         {
