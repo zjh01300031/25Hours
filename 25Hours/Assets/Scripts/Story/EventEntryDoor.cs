@@ -122,9 +122,55 @@ public class EventEntryDoor : InteractableBase
         if (who == null) return;
 
         bool near = Vector2.Distance(who.position, transform.position) <= detectRadius;
+        EnsureSelfPrompt();
+        if (selfCanvas != null)
+        {
+            selfCanvas.gameObject.SetActive(near);
+            if (near && selfText != null) selfText.text = PromptText;
+        }
         if (!near) return;
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))
             if (KeyGuard.SpaceFree && KeyGuard.TakeSpace())
                 Interact(who.GetComponent<ShelterPlayer>());
+    }
+
+    // ── 事件关没有 HUD，自己画一条底部提示 ──
+    Canvas selfCanvas;
+    UnityEngine.UI.Text selfText;
+
+    void EnsureSelfPrompt()
+    {
+        if (selfCanvas != null) return;
+        var go = new GameObject("归处提示");
+        go.transform.SetParent(transform, false);
+        selfCanvas = go.AddComponent<Canvas>();
+        selfCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        selfCanvas.sortingOrder = 300;
+        go.AddComponent<UnityEngine.UI.CanvasScaler>();
+
+        var bar = new GameObject("底条", typeof(UnityEngine.UI.Image));
+        bar.transform.SetParent(go.transform, false);
+        var img = bar.GetComponent<UnityEngine.UI.Image>();
+        img.color = new Color(0.05f, 0.06f, 0.09f, 0.9f);
+        var brt = img.rectTransform;
+        brt.anchorMin = brt.anchorMax = new Vector2(0.5f, 0f);
+        brt.pivot = new Vector2(0.5f, 0f);
+        brt.sizeDelta = new Vector2(720f, 58f);
+        brt.anchoredPosition = new Vector2(0f, 96f);
+
+        var t = new GameObject("字", typeof(UnityEngine.UI.Text));
+        t.transform.SetParent(bar.transform, false);
+        selfText = t.GetComponent<UnityEngine.UI.Text>();
+        var f = Resources.Load<Font>("Fonts/SimHei");
+        selfText.font = f != null ? f : Font.CreateDynamicFontFromOSFont("Microsoft YaHei", 26);
+        selfText.fontSize = 26;
+        selfText.alignment = TextAnchor.MiddleCenter;
+        selfText.color = new Color(0.98f, 0.9f, 0.72f, 1f);
+        selfText.raycastTarget = false;
+        var rt = selfText.rectTransform;
+        rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+        rt.offsetMin = rt.offsetMax = Vector2.zero;
+
+        go.SetActive(false);
     }
 }
