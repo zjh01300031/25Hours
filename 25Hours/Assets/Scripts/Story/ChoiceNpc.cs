@@ -83,19 +83,17 @@ public class ChoiceNpc : InteractableBase
 
     void CheckHide()
     {
-        if (string.IsNullOrEmpty(hideAfterFlag)) return;
         if (!gameObject.activeSelf) return;
 
         var gp = GameProgress.Ensure();
-        // 只认"全部教学都做完"这一个标记（默认 tut02_done），不能因为做完教学一就消失
-        bool flagDone = gp.HasFlag(string.IsNullOrEmpty(hideAfterFlag) ? "tut02_done" : hideAfterFlag);
-        bool hasDoll = gp.ItemCount("item_relic_1") > 0
-                       || gp.ItemCount("item_relic_2") > 0
-                       || gp.ItemCount("item_relic_3") > 0;
 
-        if (flagDone || hasDoll)
+        // 事件一、事件二都通关之后她才退场；之后无论回哪个场景都不再出现
+        bool ev1 = gp.IsEventCleared("event_01");
+        bool ev2 = gp.IsEventCleared("event_02");
+
+        if (ev1 && ev2)
         {
-            Debug.Log("[NPC] 教学已完成（flag=" + flagDone + " doll=" + hasDoll + "），NPC 退场");
+            Debug.Log("[NPC] 事件一/事件二都已完成，NPC 退场");
             gameObject.SetActive(false);
         }
     }

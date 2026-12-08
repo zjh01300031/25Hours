@@ -188,6 +188,16 @@ public class ShotRunner : MonoBehaviour
                 }
             }
 
+            string ce = Arg("-clearevent");
+            if (!string.IsNullOrEmpty(ce))
+            {
+                foreach (var id in ce.Split(','))
+                {
+                    GameProgress.Ensure().MarkEventCleared(id.Trim());
+                    Debug.Log("[测试] 已清关 " + id.Trim());
+                }
+            }
+
             string sf = Arg("-setflag");
             if (!string.IsNullOrEmpty(sf))
             {
