@@ -63,6 +63,14 @@ public class InventoryUI : MonoBehaviour
     static bool[] reviewSeen;
     static System.Action reviewDone;
     static Text footer;
+    static readonly System.Collections.Generic.List<RectTransform> cells = new System.Collections.Generic.List<RectTransform>();
+    static readonly System.Collections.Generic.List<Image> cellBgs = new System.Collections.Generic.List<Image>();
+    static readonly System.Collections.Generic.List<Image> cellIcons = new System.Collections.Generic.List<Image>();
+    static readonly System.Collections.Generic.List<Image> cellFrames = new System.Collections.Generic.List<Image>();
+    static RectTransform gridRoot;
+    static RectTransform tipRoot;
+    static Text tipText;
+    static int hoverCell = -1;
     static int index;
     static ShelterPlayer player;
 
@@ -100,6 +108,7 @@ public class InventoryUI : MonoBehaviour
             return;
         }
 
+        HoverUpdate();
         if (ids.Count == 0) return;
 
         if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
@@ -129,10 +138,111 @@ public class InventoryUI : MonoBehaviour
     GameObject hudRoot;
     int scroll;   // 列表滚动偏移（显示窗口的起点）
 
+
+    // ---------------- 图标格子 + 悬停文字 ----------------
+    const int GridCols = 6;
+    const int GridRows = 2;
+    const float Cell = 96f;
+    const float Gap = 14f;
+
+    void BuildGrid()
+    {
+        if (gridRoot != null) return;
+        gridRoot = RuntimeUI.Panel(panel, "格子区", new Vector2(GridCols * (Cell + Gap), GridRows * (Cell + Gap)),
+            new Vector2(0f, 20f), new Color(0f, 0f, 0f, 0f));
+
+        for (int r = 0; r < GridRows; r++)
+        for (int c = 0; c < GridCols; c++)
+        {
+            float x = (c - (GridCols - 1) * 0.5f) * (Cell + Gap);
+            float y = -(r - (GridRows - 1) * 0.5f) * (Cell + Gap);
+
+            var cell = RuntimeUI.Panel(gridRoot, "格", new Vector2(Cell, Cell),
+                new Vector2(x, y), new Color(0.10f, 0.11f, 0.14f, 0.95f));
+            cellBgs.Add(cell.GetComponent<Image>());
+
+            var iconGo = new GameObject("图标", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            var iconRt = (RectTransform)iconGo.transform;
+            iconRt.SetParent(cell, false);
+            iconRt.sizeDelta = new Vector2(Cell - 12f, Cell - 12f);
+            iconRt.anchoredPosition = Vector2.zero;
+            var icon = iconGo.GetComponent<Image>();
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            cellIcons.Add(icon);
+
+            var frame = RuntimeUI.Panel(cell, "选中", new Vector2(Cell, Cell), Vector2.zero, new Color(1f, 0.85f, 0.35f, 0f));
+            frame.GetComponent<Image>().raycastTarget = false;
+            cellFrames.Add(frame.GetComponent<Image>());
+
+            cells.Add(cell);
+        }
+
+        // 悬浮提示（跟随鼠标）
+        tipRoot = RuntimeUI.Panel(panel.GetComponentInParent<Canvas>().transform, "悬浮提示", new Vector2(340f, 64f),
+            Vector2.zero, new Color(0.06f, 0.07f, 0.09f, 0.96f));
+        tipText = RuntimeUI.Label(tipRoot, "悬浮文字", "", 24, TextAnchor.MiddleCenter,
+            new Color(0.95f, 0.95f, 0.9f), font, new Vector2(320f, 56f), Vector2.zero);
+        tipRoot.gameObject.SetActive(false);
+        tipRoot.SetAsLastSibling();
+    }
+
+    void RefreshGrid()
+    {
+        if (cells.Count == 0) return;
+        for (int i = 0; i < cells.Count; i++)
+        {
+            bool has = i < ids.Count;
+            cells[i].gameObject.SetActive(has);
+            if (!has) continue;
+            var sp = Resources.Load<Sprite>("Items/" + ids[i]);
+            cellIcons[i].sprite = sp;
+            cellIcons[i].enabled = sp != null;
+            cellIcons[i].color = sp != null ? Color.white : new Color(0.5f, 0.5f, 0.55f, 0.5f);
+            bool sel = (i == index);
+            cellFrames[i].color = sel ? new Color(1f, 0.85f, 0.35f, 1f) : new Color(1f, 0.85f, 0.35f, 0f);
+            cellBgs[i].color = sel ? new Color(0.20f, 0.19f, 0.14f, 0.98f) : new Color(0.10f, 0.11f, 0.14f, 0.95f);
+        }
+    }
+
+    void HoverUpdate()
+    {
+        if (panel == null) return;
+        // 键盘改选中后同步格子
+        RefreshGrid();
+        if (!IsOpen) { if (tipRoot != null) tipRoot.gameObject.SetActive(false); return; }
+
+        var rc = panel.GetComponentInParent<Canvas>();
+        var cam = rc.renderMode == RenderMode.ScreenSpaceOverlay ? null : rc.worldCamera;
+        hoverCell = -1;
+        for (int i = 0; i < cells.Count; i++)
+        {
+            if (!cells[i].gameObject.activeSelf) continue;
+            if (RectTransformUtility.RectangleContainsScreenPoint(cells[i], Input.mousePosition, cam)) { hoverCell = i; break; }
+        }
+
+        if (tipRoot != null)
+        {
+            bool show = hoverCell >= 0 && hoverCell < ids.Count;
+            tipRoot.gameObject.SetActive(show);
+            if (show)
+            {
+                var nm = Names(hoverCell);
+                tipText.text = counts[hoverCell] > 1 ? nm + "  ×" + counts[hoverCell] : nm;
+                tipRoot.position = Input.mousePosition + new Vector3(20f, 26f, 0f);
+                if (index != hoverCell) { index = hoverCell; KeepVisible(); Refresh(); }
+            }
+        }
+    }
+
+    string Names(int i) { return (i >= 0 && i < names.Count) ? names[i] : ""; }
+
     void Open()
     {
         EnsureUI();
         Rebuild();
+        BuildGrid();
+        RefreshGrid();
         IsOpen = true;
         var hud = FindObjectOfType<ShelterHUD>();
         if (hud != null) { hudRoot = hud.gameObject; hudRoot.SetActive(false); }
