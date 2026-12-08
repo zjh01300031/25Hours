@@ -810,20 +810,7 @@ bool offered = false;
         }
         if (string.IsNullOrEmpty(id)) return false;
         string need = GuessRequiredItem();
-        bool rightOne = string.IsNullOrEmpty(need) || id == need || SameDoll(id, need);
-
-        // 严格按"名字"再认一次：id 前缀不同（item_doll_4 / item_relic_4 / item_collect_c）但名字相同就算对
-        if (!rightOne && !string.IsNullOrEmpty(need))
-        {
-            var gp0 = GameProgress.Ensure();
-            string nNeed = gp0.ItemName(need);
-            string nHave = gp0.ItemName(id);
-            if (!string.IsNullOrEmpty(nNeed) && nNeed == nHave)
-            {
-                rightOne = true;
-                Debug.Log("[祭台] 按名字匹配：" + id + "(" + nHave + ") = " + need + "(" + nNeed + ")");
-            }
-        }
+        bool rightOne = string.IsNullOrEmpty(need) || id == need;   // 严格按 Inspector 里填的 Required Item Id
 
         if (!rightOne)
         {
