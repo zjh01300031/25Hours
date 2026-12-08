@@ -2692,7 +2692,7 @@ Transform:
   m_GameObject: {fileID: 1703559980}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0847, y: -1.57, z: 0}
+  m_LocalPosition: {x: 0.06, y: -0.72, z: 0}
   m_LocalScale: {x: 1.81365, y: 1.7182499, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3375,8 +3375,8 @@ MonoBehaviour:
   displayName: "\u56FE\u817E"
   verb: "\u67E5\u770B"
   highlight: {fileID: 0}
-  showApproachLine: 0
-  approachLine: 
+  showApproachLine: 1
+  approachLine: "\u56FE\u817E"
   floatFontSize: 40
   floatTextHeight: 1
   floatTextWidth: 6

@@ -808,7 +808,15 @@ bool offered = false;
         }
         if (string.IsNullOrEmpty(id)) return false;
         string need = GuessRequiredItem();
-        bool rightOne = string.IsNullOrEmpty(need) || id == need || SameDoll(id, need);
+        bool IsDollLike(string x)
+        {
+            if (string.IsNullOrEmpty(x)) return false;
+            if (x.Contains("doll") || x.Contains("relic")) return true;
+            var nn = GameProgress.Ensure().ItemName(x);
+            return !string.IsNullOrEmpty(nn) && nn.Contains("之偶");
+        }
+        bool rightOne = string.IsNullOrEmpty(need) || id == need || SameDoll(id, need)
+                        || (IsDollLike(need) && IsDollLike(id));
 
         if (!rightOne)
         {
@@ -951,14 +959,28 @@ bool offered = false;
         if (choiceCanvas != null) { Destroy(choiceCanvas.gameObject); choiceCanvas = null; }
     }
 
+    int offerScroll;
+
     void RefreshOffer()
     {
+        int visible = Mathf.Min(offerRows.Count, 7);
+        if (cursor < offerScroll) offerScroll = cursor;
+        if (cursor >= offerScroll + visible) offerScroll = cursor - visible + 1;
+        if (offerScroll > Mathf.Max(0, pickNames.Count - visible)) offerScroll = Mathf.Max(0, pickNames.Count - visible);
+        if (offerScroll < 0) offerScroll = 0;
+
         for (int i = 0; i < offerRows.Count; i++)
         {
-            if (!offerRows[i].gameObject.activeSelf) continue;
-            bool on = i == cursor;
+            int j = offerScroll + i;
+            if (i >= visible || j >= pickNames.Count)
+            {
+                offerRows[i].gameObject.SetActive(false);
+                continue;
+            }
+            offerRows[i].gameObject.SetActive(true);
+            bool on = j == cursor;
             offerRows[i].color = on ? new Color(1f, 0.88f, 0.55f, 1f) : new Color(0.78f, 0.79f, 0.82f, 1f);
-            if (i < pickNames.Count) offerRows[i].text = (on ? "  ▶ " : "     ") + pickNames[i];
+            offerRows[i].text = (on ? "  ▶ " : "     ") + pickNames[j];
         }
     }
 
