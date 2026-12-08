@@ -733,7 +733,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "× 3"
+  m_Text: "\xD7 3"
 --- !u!222 &257728045
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2023,10 +2023,12 @@ MonoBehaviour:
   returnScene: Shelter_L0
   rewards: []
   avatarSprite: {fileID: 21300000, guid: 66ea56d65f3d1f140998a480c23ee002, type: 3}
+  avatarItemId: item_doll_1
   moveRepeat: 0.14
   font: {fileID: 12800000, guid: 367ad0adafc1591488c121c9838778e3, type: 3}
   ignoreMoveLimit: 0
   inputLocked: 0
+  hideStatusLine: 1
   cellSize: 112
   gap: 10
   litColor: {r: 0.92, g: 0.26, b: 0.24, a: 1}
@@ -2038,6 +2040,11 @@ MonoBehaviour:
   cellArts: []
   textColor: {r: 0.92, g: 0.92, b: 0.9, a: 1}
   accentColor: {r: 1, g: 0.78, b: 0.45, a: 1}
+  previewBeforeCast: 1
+  previewColor: {r: 1, g: 0.84, b: 0.42, a: 1}
+  previewOverlapColor: {r: 0.78, g: 0.6, b: 0.3, a: 1}
+  previewMirrorColor: {r: 0.56, g: 0.72, b: 1, a: 1}
+  previewBlend: 0.75
   guidedMode: 0
   startX: 0
   startY: 0
@@ -3097,6 +3104,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1079594890}
   m_CullTransparentMesh: 1
+--- !u!1 &1091524228
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1091524230}
+  - component: {fileID: 1091524229}
+  m_Layer: 0
+  m_Name: "\u6559\u5B66\u5B8C\u6210\u6807\u8BB0"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1091524229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1091524228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 940614ec4e0af4643b88a926ee02c110, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flag: tut02_done
+  returnScene: Shelter_L0
+  delay: 1.2
+  toast: "\u6559\u5B66\u5B8C\u6210"
+--- !u!4 &1091524230
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1091524228}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1100976903
 GameObject:
   m_ObjectHideFlags: 0
@@ -3794,7 +3849,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "剩余 6 步　·　点亮 0 / 15　·　0%"
+  m_Text: "\u5269\u4F59 6 \u6B65\u3000\xB7\u3000\u70B9\u4EAE 0 / 15\u3000\xB7\u30000%"
 --- !u!222 &1384402149
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -6148,3 +6203,4 @@ SceneRoots:
   - {fileID: 816612544}
   - {fileID: 1053397970}
   - {fileID: 1610218156}
+  - {fileID: 1091524230}
