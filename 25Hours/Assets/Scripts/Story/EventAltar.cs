@@ -754,6 +754,8 @@ bool offered = false;
         AnyPanelOpen = true;
         if (offerCanvas == null) BuildOffer();
         RebuildPickList();
+        Debug.Log("[祭台] " + gameObject.name + " 需要 " + GuessRequiredItem()
+                  + "（" + GameProgress.Ensure().ItemName(GuessRequiredItem()) + "），背包有 " + pickIds.Count + " 件");
 
         offerTitleText.text = offerTitle;
         offerHintText.text = offerHint;
@@ -808,15 +810,20 @@ bool offered = false;
         }
         if (string.IsNullOrEmpty(id)) return false;
         string need = GuessRequiredItem();
-        bool IsDollLike(string x)
+        bool rightOne = string.IsNullOrEmpty(need) || id == need || SameDoll(id, need);
+
+        // 严格按"名字"再认一次：id 前缀不同（item_doll_4 / item_relic_4 / item_collect_c）但名字相同就算对
+        if (!rightOne && !string.IsNullOrEmpty(need))
         {
-            if (string.IsNullOrEmpty(x)) return false;
-            if (x.Contains("doll") || x.Contains("relic")) return true;
-            var nn = GameProgress.Ensure().ItemName(x);
-            return !string.IsNullOrEmpty(nn) && nn.Contains("之偶");
+            var gp0 = GameProgress.Ensure();
+            string nNeed = gp0.ItemName(need);
+            string nHave = gp0.ItemName(id);
+            if (!string.IsNullOrEmpty(nNeed) && nNeed == nHave)
+            {
+                rightOne = true;
+                Debug.Log("[祭台] 按名字匹配：" + id + "(" + nHave + ") = " + need + "(" + nNeed + ")");
+            }
         }
-        bool rightOne = string.IsNullOrEmpty(need) || id == need || SameDoll(id, need)
-                        || (IsDollLike(need) && IsDollLike(id));
 
         if (!rightOne)
         {
