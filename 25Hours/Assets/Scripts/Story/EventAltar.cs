@@ -146,6 +146,7 @@ public class EventAltar : InteractableBase
     [Tooltip("没填 requiredItemId 时，按 targetScene 自动推断（Board_01→item_doll_1 …）")]
     public bool autoGuessRequiredItem = true;
     Transform visual;
+    bool brokenVisualApplied;
     SpriteRenderer body;
     SpriteRenderer glow;
     Canvas floatCanvas;
@@ -204,13 +205,20 @@ public class EventAltar : InteractableBase
     [Tooltip("这个祭台对应的棋盘通关后，回到本场景时它自己消失（不再出现在原地）")]
     public bool hideAfterBoardCleared = false;
 
+    [Tooltip("棋盘通关后换成这张图（留空则保留原来的白块）")]
+    public Sprite brokenSprite;
+    [Tooltip("通关后还能不能交互（推荐勾上，用于重进棋盘 / 看破碎描述）")]
+    public bool interactableAfterClear = true;
+
     void Start()
     {
         if (hideAfterBoardCleared && !string.IsNullOrEmpty(boardEventId)
             && GameProgress.Ensure().IsEventCleared(boardEventId))
         {
-            Debug.Log("[祭台] " + name + " 对应的 " + boardEventId + " 已通关，本物体隐藏");
-            gameObject.SetActive(false);
+            Debug.Log("[祭台] " + name + " 对应的 " + boardEventId + " 已通关，改为显示破碎态");
+            ApplyBrokenVisual();
+            StartCoroutine(ReturnIntro());
+            StartOld();
             return;
         }
 
@@ -389,12 +397,15 @@ public class EventAltar : InteractableBase
         if (cleared)
         {
             LockMove(false);               // 通关之后随便走
-            if (floatCanvas != null && floatCanvas.gameObject.activeSelf != (near && !busy))
-            {
-                floatCanvas.gameObject.SetActive(near && !busy);
-                if (floatText != null) floatText.text = brokenTitle;
-            }
-            if (near && !busy && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)) && KeyGuard.TakeSpace())
+            ApplyBrokenVisual();
+
+            if (floatText != null && !string.IsNullOrEmpty(brokenTitle)) floatText.text = brokenTitle;
+
+            bool canTouch = interactableAfterClear && near && !busy && !sRunning;
+            if (floatCanvas != null && floatCanvas.gameObject.activeSelf != canTouch)
+                floatCanvas.gameObject.SetActive(canTouch);
+
+            if (canTouch && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)) && KeyGuard.TakeSpace())
             {
                 if (allowReenterAfterClear) StartCoroutine(ReenterBoard());
                 else StartCoroutine(RunBroken());
@@ -460,7 +471,14 @@ public class EventAltar : InteractableBase
 
     void InteractBody(ShelterPlayer player)
     {
-        if (done || busy || sRunning) return;
+        if (busy || sRunning) return;
+        if (!string.IsNullOrEmpty(boardEventId) && GameProgress.Ensure().IsEventCleared(boardEventId))
+        {
+            if (interactableAfterClear && allowReenterAfterClear && !string.IsNullOrEmpty(targetScene))
+                StartCoroutine(ReenterBoard());
+            return;
+        }
+        if (done) return;
         if (collectOnly) { Collect(); return; }
         BeginRun(player);
     }
@@ -1157,6 +1175,22 @@ bool offered = false;
         body.color = bodyColor;
         body.sortingOrder = 5;
         b.transform.localScale = new Vector3(size.x, size.y, 1f);
+    }
+
+    /// <summary>把祭台换成"破碎态"贴图（幂等）。场景里 size 常被设成 0，这里顺手把缩放还原。</summary>
+    void ApplyBrokenVisual()
+    {
+        if (brokenVisualApplied) return;
+        brokenVisualApplied = true;
+        if (brokenSprite == null) return;
+        MakeVisual();
+        if (body == null) return;
+        body.sprite = brokenSprite;
+        body.color = Color.white;
+        body.transform.localScale = Vector3.one;
+        body.gameObject.SetActive(true);
+        if (visual != null) visual.localPosition = new Vector3(0f, size.y * 0.5f, 0f);
+        if (glow != null) glow.color = new Color(glowColor.r, glowColor.g, glowColor.b, glowColor.a * 0.5f);
     }
 
     void MakeFloatText()

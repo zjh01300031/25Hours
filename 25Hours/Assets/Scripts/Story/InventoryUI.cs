@@ -148,7 +148,10 @@ public class InventoryUI : MonoBehaviour
     void BuildGrid()
     {
         if (gridRoot != null) return;
-        gridRoot = RuntimeUI.Panel(panel, "格子区", new Vector2(GridCols * (Cell + Gap), GridRows * (Cell + Gap)),
+        cells.Clear(); cellBgs.Clear(); cellIcons.Clear(); cellFrames.Clear();
+        float gridW = (GridCols - 1) * (Cell + Gap) + Cell;
+        float gridH = (GridRows - 1) * (Cell + Gap) + Cell;
+        gridRoot = RuntimeUI.Panel(panel, "格子区", new Vector2(gridW, gridH),
             new Vector2(0f, 20f), new Color(0f, 0f, 0f, 0f));
 
         for (int r = 0; r < GridRows; r++)
@@ -161,19 +164,23 @@ public class InventoryUI : MonoBehaviour
                 new Vector2(x, y), new Color(0.10f, 0.11f, 0.14f, 0.95f));
             cellBgs.Add(cell.GetComponent<Image>());
 
+            // 选中框先建：这样渲染在图标下面，不会盖住图标
+            var frame = RuntimeUI.Panel(cell, "选中", new Vector2(Cell, Cell), Vector2.zero, new Color(1f, 0.85f, 0.35f, 0f));
+            frame.GetComponent<Image>().raycastTarget = false;
+            cellFrames.Add(frame.GetComponent<Image>());
+
             var iconGo = new GameObject("图标", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             var iconRt = (RectTransform)iconGo.transform;
             iconRt.SetParent(cell, false);
+            iconRt.anchorMin = new Vector2(0.5f, 0.5f);
+            iconRt.anchorMax = new Vector2(0.5f, 0.5f);
+            iconRt.pivot = new Vector2(0.5f, 0.5f);
             iconRt.sizeDelta = new Vector2(Cell - 12f, Cell - 12f);
             iconRt.anchoredPosition = Vector2.zero;
             var icon = iconGo.GetComponent<Image>();
             icon.preserveAspect = true;
             icon.raycastTarget = false;
             cellIcons.Add(icon);
-
-            var frame = RuntimeUI.Panel(cell, "选中", new Vector2(Cell, Cell), Vector2.zero, new Color(1f, 0.85f, 0.35f, 0f));
-            frame.GetComponent<Image>().raycastTarget = false;
-            cellFrames.Add(frame.GetComponent<Image>());
 
             cells.Add(cell);
         }
@@ -199,12 +206,12 @@ public class InventoryUI : MonoBehaviour
             bool has = i < ids.Count;
             cells[i].gameObject.SetActive(has);
             if (!has) continue;
-            var sp = Resources.Load<Sprite>("Items/" + ids[i]);
+            var sp = ItemIcons.Load(ids[i]);
             cellIcons[i].sprite = sp;
             cellIcons[i].enabled = sp != null;
             cellIcons[i].color = sp != null ? Color.white : new Color(0.5f, 0.5f, 0.55f, 0.5f);
             bool sel = (i == index);
-            cellFrames[i].color = sel ? new Color(1f, 0.85f, 0.35f, 1f) : new Color(1f, 0.85f, 0.35f, 0f);
+            cellFrames[i].color = sel ? new Color(1f, 0.85f, 0.35f, 0.35f) : new Color(1f, 0.85f, 0.35f, 0f);
             cellBgs[i].color = sel ? new Color(0.20f, 0.19f, 0.14f, 0.98f) : new Color(0.10f, 0.11f, 0.14f, 0.95f);
         }
     }

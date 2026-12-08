@@ -64,8 +64,12 @@ public class SpawnPoint : MonoBehaviour
         Vector2 back;
         if (GameProgress.ConsumeReturnPoint(gameObject.scene.name, out back))
         {
-            // 夹到有地面的范围内，避免站在背景图外面
-            back.x = Mathf.Clamp(back.x, clampMinX, clampMaxX);
+            // 只在"真的没地面"时才夹取：祭台旁的返回点本来就在场地内
+            if (back.x < clampMinX || back.x > clampMaxX)
+            {
+                var probe = SnapToGround(new Vector2(back.x, back.y), 0.72f);
+                if (Mathf.Abs(probe.y - back.y) > 1.2f) back.x = Mathf.Clamp(back.x, clampMinX, clampMaxX);
+            }
 
             back = SnapToGround(back, 0.72f);
             var rb0 = player.GetComponent<Rigidbody2D>();

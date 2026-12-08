@@ -14,6 +14,11 @@ public class AppBoot : MonoBehaviour
     int frames;
     float worst;
 
+    static bool HasDiag()
+    {
+        return System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-diag") >= 0;
+    }
+
     static bool sceneHook;
 
     void Awake()
@@ -59,9 +64,13 @@ public class AppBoot : MonoBehaviour
         // 把上一次运行写进 PlayerPrefs 的剧情标记清掉，避免「一进来就好像已经打完教学二」
         GameProgress.ClearPersistedFlags();
 
-        var diag = new GameObject("SceneDiag");
-        DontDestroyOnLoad(diag);
-        diag.AddComponent<SceneDiag>();
+        // 左上角诊断文字：只在带 -diag 启动时出现，正式版不显示
+        if (HasDiag())
+        {
+            var diag = new GameObject("SceneDiag");
+            DontDestroyOnLoad(diag);
+            diag.AddComponent<SceneDiag>();
+        }
 
         if (TutorialShot.Requested) new GameObject("TutShot").AddComponent<TutorialShot>();
         if (InteractAudit.Requested) new GameObject("InteractAudit").AddComponent<InteractAudit>();
@@ -97,7 +106,7 @@ public class AppBoot : MonoBehaviour
             StartCoroutine(DlgTest());
 
         // F1 调试面板：坐标 / 速度 / 踩地 / 输入状态
-        if (FindObjectOfType<DebugOverlay>() == null)
+        if (HasDiag() && FindObjectOfType<DebugOverlay>() == null)
             new GameObject("调试面板").AddComponent<DebugOverlay>();
 
         // 白盒验收：-shotprobe 时截一张游戏画面
@@ -284,8 +293,8 @@ public class AppBoot : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.F10)) DumpCollectables();
-        if (Input.GetKeyDown(KeyCode.F11)) DumpFlags();
+        if (HasDiag() && Input.GetKeyDown(KeyCode.F10)) DumpCollectables();
+        if (HasDiag() && Input.GetKeyDown(KeyCode.F11)) DumpFlags();
     }
 
     void UpdateOld()

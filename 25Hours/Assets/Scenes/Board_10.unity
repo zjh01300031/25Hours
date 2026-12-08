@@ -32139,7 +32139,7 @@ MonoBehaviour:
   mirrorLitColor: {r: 0.74, g: 0.58, b: 0.98, a: 1}
   textColor: {r: 0.92, g: 0.92, b: 0.9, a: 1}
   accentColor: {r: 1, g: 0.78, b: 0.45, a: 1}
-  allowDebugClear: 1
+  allowDebugClear: 0
 --- !u!4 &2068453769
 Transform:
   m_ObjectHideFlags: 0
