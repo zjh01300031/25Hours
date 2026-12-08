@@ -201,8 +201,19 @@ public class EventAltar : InteractableBase
         return "item_doll_" + digits.TrimStart('0');
     }
 
+    [Tooltip("这个祭台对应的棋盘通关后，回到本场景时它自己消失（不再出现在原地）")]
+    public bool hideAfterBoardCleared = false;
+
     void Start()
     {
+        if (hideAfterBoardCleared && !string.IsNullOrEmpty(boardEventId)
+            && GameProgress.Ensure().IsEventCleared(boardEventId))
+        {
+            Debug.Log("[祭台] " + name + " 对应的 " + boardEventId + " 已通关，本物体隐藏");
+            gameObject.SetActive(false);
+            return;
+        }
+
         StartCoroutine(ReturnIntro());
         StartOld();                       // 原来的初始化（done / 自动推断要投的人偶）
         if (autoStart) StartCoroutine(AutoRoutine());
