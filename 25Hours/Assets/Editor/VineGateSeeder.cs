@@ -38,13 +38,13 @@ public static class VineGateSeeder
         d.choiceTitle = "要怎么做？";
         d.options = new[]
         {
-            new EventAltar.AltarOption { text = "用手扒开", lines = new[] { "你：缠得很紧。", "你：只能试试这个了。" } },
-            new EventAltar.AltarOption { text = "先看着",   lines = new[] { "你：……还是得碰它。" } },
+            new EventAltar.AltarOption { lines = new[] { "用手扒开",  "你：缠得很紧。", "你：只能试试这个了。" } },
+            new EventAltar.AltarOption { lines = new[] { "先看着",  "你：……还是得碰它。" } },
         };
         d.afterOptions = new[]
         {
-            new EventAltar.AltarOption { text = "点燃藤蔓", lines = new[] { "火苗顺着藤蔓爬上去，门缝里透出光。" } },
-            new EventAltar.AltarOption { text = "退开两步", lines = new[] { "你退开两步，火还是自己烧起来了。" } },
+            new EventAltar.AltarOption { lines = new[] { "点燃藤蔓",  "火苗顺着藤蔓爬上去，门缝里透出光。" } },
+            new EventAltar.AltarOption { lines = new[] { "退开两步",  "你退开两步，火还是自己烧起来了。" } },
         };
         d.requiredItemId = "item_doll_3";
         d.offerTitle = "把哪个人偶放进火里？";
@@ -73,8 +73,8 @@ public static class VineGateSeeder
         e.choiceTitle = "要怎么做？";
         e.options = new[]
         {
-            new EventAltar.AltarOption { text = "让它来找我吧", lines = new[] { "你：好……", "你：你来接我。", "你：先进吧。" } },
-            new EventAltar.AltarOption { text = "吹响它",       lines = new[] { "号角只响了一声，走廊尽头亮起来。" } },
+            new EventAltar.AltarOption { lines = new[] { "让它来找我吧",  "你：好……", "你：你来接我。", "你：先进吧。" } },
+            new EventAltar.AltarOption { lines = new[] { "吹响它",  "号角只响了一声，走廊尽头亮起来。" } },
         };
         e.afterLines = new string[0];
         e.skipOffer = true;

@@ -29,7 +29,6 @@ public class EventAltar : InteractableBase
     [System.Serializable]
     public class AltarOption
     {
-        [TextArea(1, 2)] public string text = "";
         [TextArea(1, 3)] public string[] lines = new string[0];
 
         [Header("选项说完之后（可留空）")]
@@ -774,13 +773,20 @@ bool offered = false;
 
     string OptionText(AltarOption[] arr, int i)
     {
-        if (arr != null && arr.Length > 0) return arr[i].text;
+        if (arr != null && arr.Length > 0 && arr[i].lines != null && arr[i].lines.Length > 0) return arr[i].lines[0];
         return i == 0 ? optionA : optionB;
     }
 
     string[] PickLines(AltarOption[] arr, int count, int idx)
     {
-        if (arr != null && arr.Length > 0) return arr[Mathf.Clamp(idx, 0, arr.Length - 1)].lines;
+        if (arr != null && arr.Length > 0)
+        {
+            var ls = arr[Mathf.Clamp(idx, 0, arr.Length - 1)].lines;
+            if (ls == null || ls.Length <= 1) return new string[0];   // 第一行当选项文字用掉了
+            var rest = new string[ls.Length - 1];
+            System.Array.Copy(ls, 1, rest, 0, rest.Length);
+            return rest;
+        }
         if (count <= 0) return replyA;
         return idx == 0 ? replyA : replyB;
     }
@@ -789,7 +795,7 @@ bool offered = false;
     void OpenChoiceFor(string[] texts, string title)
     {
         var arr = new AltarOption[texts.Length];
-        for (int i = 0; i < texts.Length; i++) arr[i] = new AltarOption { text = texts[i], lines = new string[0] };
+        for (int i = 0; i < texts.Length; i++) arr[i] = new AltarOption { lines = new[] { texts[i] } };
         choiceTitleOverride = title;
         OpenChoice(arr, Mathf.Min(texts.Length, optionRows.Count > 0 ? optionRows.Count : texts.Length));
     }
@@ -797,7 +803,17 @@ bool offered = false;
     IEnumerator RunChain(AltarOption opt)
     {
         if (opt == null) yield break;
-        if (opt.lines != null && opt.lines.Length > 0) yield return SayLines(opt.lines);
+
+        // 第 0 行是按钮上的字，已经显示在选项上了，这里从第 1 行开始念
+        if (opt.lines != null && opt.lines.Length > 1)
+        {
+            var body = new string[opt.lines.Length - 1];
+            System.Array.Copy(opt.lines, 1, body, 0, body.Length);
+            yield return SayLines(body);
+        }
+
+        // 先念「选完这一项之后」的台词，再弹下一层选项
+        if (opt.nextLines != null && opt.nextLines.Length > 0) yield return SayLines(opt.nextLines);
 
         if (opt.nextOptions != null && opt.nextOptions.Length > 0)
         {
@@ -807,8 +823,6 @@ bool offered = false;
             int pick = Mathf.Clamp(cursor, 0, opt.nextOptions.Length - 1);
             yield return RunChain(opt.nextOptions[pick]);
         }
-
-        if (opt.nextLines != null && opt.nextLines.Length > 0) yield return SayLines(opt.nextLines);
     }
 
     void OpenChoice(AltarOption[] arr, int count)

@@ -4034,8 +4034,7 @@ MonoBehaviour:
   optionB: 
   options: []
   afterOptions:
-  - text: 
-    lines: []
+  - lines: []
     nextLines: []
     nextTitle: 
     nextOptions: []
@@ -4156,12 +4155,11 @@ MonoBehaviour:
   speaker: 
   lines:
   - "\u4F60\u201C\u4F3C\u4E4E\u6709\u4EBA\u5728\u6C42\u6551\uFF1F"
-  choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
+  choiceTitle: 
   optionA: 
   optionB: 
   options:
-  - text: 
-    lines:
+  - lines:
     - "\u4E0A\u524D\u67E5\u770B"
     nextLines:
     - "\u6C34\u6D41\u58F0\u5FFD\u7136\u6025\u4E86\u8D77\u6765"
@@ -4171,22 +4169,20 @@ MonoBehaviour:
     - "\u5B83\uFF1A\u5411\u6211\u656C\u9152\uFF0C\u544A\u8BC9\u4F60\u4E00\u4E2A\u79D8\u5BC6"
     nextTitle: 
     nextOptions:
-    - text: 
-      lines:
+    - lines:
       - "\u656C\u9152"
-      nextLines: []
+      nextLines:
+      - "\u9009\u62E9\u4E00\u4E2A\u4EBA\u5076\u6295\u5165\u676F\u4E2D"
       nextTitle: 
       nextOptions:
-      - text: 
-        lines:
+      - lines:
         - "\u9009\u62E9\u5938\u5F20\u7684\u4EBA\u5076"
         nextLines:
         - "\u5938\u5F20\u7684\u4EBA\u5076\u88AB\u4F60\u4E22\u4E86\u51FA\u53BB"
         nextTitle: 
         nextOptions: []
   afterOptions:
-  - text: "\u656C\u9152"
-    lines:
+  - lines:
     - 
     nextLines: []
     nextTitle: 
@@ -4302,29 +4298,25 @@ MonoBehaviour:
   optionA: 
   optionB: 
   options:
-  - text: 
-    lines:
+  - lines:
     - "\u7528\u624B\u6252\u5F00"
     nextLines:
     - "\u4F60\uFF1A\u7F20\u5F97\u5F88\u7D27"
     - "\u4F60\uFF1A\u53EA\u80FD\u8BD5\u8BD5\u8FD9\u4E2A\u4E86"
     nextTitle: 
     nextOptions:
-    - text: 
-      lines:
+    - lines:
       - "\u70B9\u71C3"
       nextLines: []
       nextTitle: 
       nextOptions:
-      - text: 
-        lines:
+      - lines:
         - "\u6295\u5165\u4E0D\u5C51\u7684\u4EBA\u5076"
         nextLines: []
         nextTitle: 
         nextOptions: []
   afterOptions:
-  - text: "\u70B9\u71C3"
-    lines: []
+  - lines: []
     nextLines: []
     nextTitle: 
     nextOptions: []
