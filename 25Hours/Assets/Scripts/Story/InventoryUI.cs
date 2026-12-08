@@ -185,6 +185,10 @@ public class InventoryUI : MonoBehaviour
             new Color(0.95f, 0.95f, 0.9f), font, new Vector2(320f, 56f), Vector2.zero);
         tipRoot.gameObject.SetActive(false);
         tipRoot.SetAsLastSibling();
+
+        // 用格子了，把旧的文字列表藏掉
+        for (int i = 0; i < rows.Count; i++) rows[i].gameObject.SetActive(false);
+        for (int i = 0; i < rowIcons.Count; i++) rowIcons[i].enabled = false;   // 用格子了
     }
 
     void RefreshGrid()
