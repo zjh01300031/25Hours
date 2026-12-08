@@ -179,7 +179,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 61ddf7fadbe07cc478bc213b4bb5f46e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -340,7 +340,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 8ee3504f9c39ba7428b76bde08b15839, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1776,6 +1776,118 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &895569809
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 895569812}
+  - component: {fileID: 895569811}
+  - component: {fileID: 895569810}
+  m_Layer: 0
+  m_Name: "\u8702\u5DE2"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &895569810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895569809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba2091402e2ec4d4387b2dc91e5c0ac6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u8702\u5DE2"
+  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
+  bodySize: {x: 0, y: 0}
+  speaker: 
+  approachText: "\u8702\u5DE2"
+  lines:
+  - "\u77F3\u8721\u7194\u5316\uFF0C\u8721\u6CB9\u5728\u4EBA\u5076\u7684\u884C\u52A8\u4E0B\u88AB\u94F8\u6210\u597D\u4F3C\u8702\u5DE2\u7684\u5F62\u72B6\uFF0C\u91CC\u9762\u7A7A\u65E0\u4E00\u7269\n"
+  options: []
+  goToSceneAfter: 0
+  sceneAfter: 
+  requireFlag: 
+  requireBoardCleared: board_06
+  hideWhenLocked: 1
+  radius: 2
+  oneShot: 0
+--- !u!212 &895569811
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895569809}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300000, guid: 33dcce1fe34d98642bf844217faec1fe, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 122.58102, y: 16.4}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!4 &895569812
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895569809}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.5370455, y: -2.074205, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &917342806
 GameObject:
   m_ObjectHideFlags: 0
@@ -1905,7 +2017,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 0549002dd332b3641bf2f8e21914e205, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -2001,6 +2113,118 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5, y: -2.35, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &951668292
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 951668295}
+  - component: {fileID: 951668294}
+  - component: {fileID: 951668293}
+  m_Layer: 0
+  m_Name: "\u57FA\u5EA7"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &951668293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951668292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba2091402e2ec4d4387b2dc91e5c0ac6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u57FA\u5EA7"
+  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
+  bodySize: {x: 0, y: 0}
+  speaker: 
+  approachText: "\u57FA\u5EA7"
+  lines:
+  - "\u96D5\u50CF\u5B8C\u597D\u5730\u7ACB\u7740"
+  options: []
+  goToSceneAfter: 0
+  sceneAfter: 
+  requireFlag: 
+  requireBoardCleared: board_05
+  hideWhenLocked: 1
+  radius: 2
+  oneShot: 0
+--- !u!212 &951668294
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951668292}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300000, guid: 7dfac9fbd547f044fb3d539d10a094e7, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 122.58102, y: 16.4}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!4 &951668295
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951668292}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.33747, y: -1.7240171, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2903,6 +3127,128 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1378182941
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1378182944}
+  - component: {fileID: 1378182943}
+  - component: {fileID: 1378182942}
+  m_Layer: 0
+  m_Name: "\u955C\u5B50"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1378182942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378182941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba2091402e2ec4d4387b2dc91e5c0ac6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u955C\u5B50"
+  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
+  bodySize: {x: 0, y: 0}
+  speaker: 
+  approachText: "\u955C\u5B50"
+  lines:
+  - "\u4F60\u4E0E\u5B8C\u6574\u7684\u955C\u5B50\u5BF9\u89C6"
+  - "\u955C\u4E2D\u4EBA\u4F3C\u4E4E\u5BF9\u4F60\u4F38\u51FA\u4E86\u624B"
+  options:
+  - title: "\u5411\u4ED6\u4F38\u51FA\u624B"
+    lines:
+    - "\u65C1\u767D\uFF1A\u4F60\u5DF2\u7ECF\u627E\u5230\u6240\u6709\u4EBA\u5076"
+    - "\u4F60\uFF1A\u53EF\u4EE5\u79BB\u5F00\u4E86"
+    goToScene: 0
+    targetScene: 
+    requireFlag: 
+    requireBoardCleared: 
+    hideWhenLocked: 0
+  goToSceneAfter: 1
+  sceneAfter: Shelter_L0
+  requireFlag: 
+  requireBoardCleared: board_07
+  hideWhenLocked: 1
+  radius: 2
+  oneShot: 0
+--- !u!212 &1378182943
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378182941}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300000, guid: a4341eeb762cbb841aab8abb63353326, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 122.58102, y: 16.4}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!4 &1378182944
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378182941}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.1996493, y: -1.932827, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1385822153
 GameObject:
   m_ObjectHideFlags: 0
@@ -3059,6 +3405,117 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -25.8881, y: -7.7854, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1515717701
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1515717704}
+  - component: {fileID: 1515717703}
+  - component: {fileID: 1515717702}
+  m_Layer: 0
+  m_Name: "\u88AB\u70B9\u4EAE\u7684\u56FE\u817E"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1515717702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1515717701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba2091402e2ec4d4387b2dc91e5c0ac6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: "\u88AB\u70B9\u4EAE\u7684\u56FE\u817E"
+  bodyColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
+  bodySize: {x: 0, y: 0}
+  speaker: 
+  approachText: "\u88AB\u70B9\u4EAE\u7684\u56FE\u817E"
+  lines: []
+  options: []
+  goToSceneAfter: 0
+  sceneAfter: 
+  requireFlag: 
+  requireBoardCleared: board_04
+  hideWhenLocked: 1
+  radius: 2
+  oneShot: 0
+--- !u!212 &1515717703
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1515717701}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300000, guid: 6b7cd81598a4ff44fb8dfc2f88850afb, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 122.58102, y: 16.4}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!4 &1515717704
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1515717701}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.5, y: -2.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3366,7 +3823,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 4edb7991163105d4ca1669aa30be7b96, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -3386,12 +3843,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1635334396}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.2, y: -2, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -40.100002, y: 3.3000002, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2400000032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1703559980
 GameObject:
@@ -4288,7 +4745,7 @@ MonoBehaviour:
   collectItemName: 
   collectLine: 
   collectRequireEventId: 
-  showBody: 1
+  showBody: 0
   brokenTitle: "\u88AB\u70B9\u4EAE\u7684\u56FE\u817E"
   doneLine: 
   reenterLine: 
@@ -4301,7 +4758,7 @@ MonoBehaviour:
   glowColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.3}
   size: {x: 0, y: 0}
   autoGuessRequiredItem: 1
-  hideAfterBoardCleared: 0
+  hideAfterBoardCleared: 1
 --- !u!58 &2400000004
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -4407,8 +4864,7 @@ MonoBehaviour:
     - "\u7EB9\u6837\u4E0E\u4EBA\u5076\u543B\u5408"
     nextTitle: 
     nextOptions:
-    - lines:
-      - "\u6295\u5165\u8737\u7F29\u7684\u4EBA\u5076"
+    - lines: []
       nextLines: []
       nextTitle: 
       nextOptions: []
@@ -4441,8 +4897,8 @@ MonoBehaviour:
   replyB: []
   afterLines: []
   requiredItemId: item_doll_5
-  wrongItemText: 
-  offerTitle: "\u9009\u62E9\u54EA\u4E2A\u4EBA\u5076"
+  wrongItemText: "\u4F60\u6295\u9519\u4E86"
+  offerTitle: "\u6295\u5165\u8737\u7F29\u7684\u4EBA\u5076"
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
   offerText: "\u8737\u7F29\u7684\u4EBA\u5076\u88AB\u4F60\u4E22\u4E86\u8FDB\u53BB"
@@ -4451,7 +4907,7 @@ MonoBehaviour:
   silentWhileLocked: 1
   autoStart: 0
   giveBeforeDialogue: 0
-  skipOffer: 1
+  skipOffer: 0
   playReturnLines: 0
   returnSpeaker: "\u65C1\u767D"
   returnLines: []
@@ -4486,7 +4942,7 @@ MonoBehaviour:
   glowColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.3}
   size: {x: 0, y: 0}
   autoGuessRequiredItem: 1
-  hideAfterBoardCleared: 0
+  hideAfterBoardCleared: 1
 --- !u!58 &2400000014
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -4593,8 +5049,7 @@ MonoBehaviour:
     - "\u8981\u5316\u6389\u624D\u80FD\u51FA\u6765\u5427"
     nextTitle: 
     nextOptions:
-    - lines:
-      - "\u6295\u5165\u626D\u66F2\u7684\u4EBA\u5076"
+    - lines: []
       nextLines: []
       nextTitle: 
       nextOptions: []
@@ -4607,8 +5062,8 @@ MonoBehaviour:
   replyB: []
   afterLines: []
   requiredItemId: item_collect_c
-  wrongItemText: "\u77F3\u53F0\u6CA1\u6709\u53CD\u5E94\u3002\u5B83\u597D\u50CF\u5728\u7B49\u522B\u7684\u4E1C\u897F\u3002"
-  offerTitle: "\u9009\u62E9\u54EA\u4E2A\u4EBA\u5076"
+  wrongItemText: "\u4F60\u6295\u9519\u4E86"
+  offerTitle: "\u6295\u5165\u626D\u66F2\u7684\u4EBA\u5076"
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
   offerText: "\u626D\u66F2\u7684\u4EBA\u5076\u88AB\u4F60\u4E22\u4E86\u8FDB\u53BB"
@@ -4617,7 +5072,7 @@ MonoBehaviour:
   silentWhileLocked: 1
   autoStart: 0
   giveBeforeDialogue: 0
-  skipOffer: 1
+  skipOffer: 0
   playReturnLines: 0
   returnSpeaker: "\u65C1\u767D"
   returnLines: []
@@ -4652,7 +5107,7 @@ MonoBehaviour:
   glowColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.3}
   size: {x: 0, y: 0}
   autoGuessRequiredItem: 1
-  hideAfterBoardCleared: 0
+  hideAfterBoardCleared: 1
 --- !u!58 &2400000024
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -4700,7 +5155,7 @@ GameObject:
   - component: {fileID: 2400000033}
   - component: {fileID: 2400000034}
   m_Layer: 9
-  m_Name: "\u796D\u53F0_\u6B8B\u67F1"
+  m_Name: "\u788E\u955C\u5B50"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4718,7 +5173,8 @@ Transform:
   m_LocalPosition: {x: 37.9, y: -5.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1635334398}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2400000033
@@ -4754,8 +5210,7 @@ MonoBehaviour:
   optionA: 
   optionB: 
   options:
-  - lines:
-    - "\u6295\u5165\u8BC8\u7B11\u7684\u4EBA\u5076"
+  - lines: []
     nextLines: []
     nextTitle: 
     nextOptions: []
@@ -4764,18 +5219,18 @@ MonoBehaviour:
   replyB: []
   afterLines: []
   requiredItemId: item_collect_d
-  wrongItemText: 
-  offerTitle: "\u9009\u62E9\u54EA\u4E2A\u4EBA\u5076"
+  wrongItemText: "\u4F60\u6295\u9519\u4E86"
+  offerTitle: "\u6295\u5165\u8BC8\u7B11\u7684\u4EBA\u5076"
   offerHint: "W / S \u9009\u62E9\u3000\u7A7A\u683C \u6295\u5165\u3000Esc \u53D6\u6D88"
   emptyBagText: "\u80CC\u5305\u91CC\u7A7A\u7A7A\u7684\uFF0C\u4EC0\u4E48\u4E5F\u6CA1\u6709\u3002"
-  offerText: "\u7D27\u5F20\u7684\u4EBA\u5076\u88AB\u4F60\u4E22\u4E86\u8FDB\u53BB"
+  offerText: "\u8BC8\u7B11\u7684\u4EBA\u5076\u88AB\u4F60\u4E22\u4E86\u8FDB\u53BB"
   requireClearedEventId: 
   lockedLine: 
   silentWhileLocked: 0
   autoStart: 0
   giveBeforeDialogue: 0
-  skipOffer: 1
-  playReturnLines: 1
+  skipOffer: 0
+  playReturnLines: 0
   returnSpeaker: "\u65C1\u767D"
   returnLines:
   - "\u4F60\u4E0E\u5B8C\u6574\u7684\u955C\u5B50\u5BF9\u89C6"
@@ -4814,7 +5269,7 @@ MonoBehaviour:
   glowColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.3}
   size: {x: 0, y: 0}
   autoGuessRequiredItem: 0
-  hideAfterBoardCleared: 0
+  hideAfterBoardCleared: 1
 --- !u!58 &2400000034
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -4901,4 +5356,7 @@ SceneRoots:
   - {fileID: 678320720}
   - {fileID: 1119737709}
   - {fileID: 2031399421}
-  - {fileID: 1635334398}
+  - {fileID: 1515717704}
+  - {fileID: 951668295}
+  - {fileID: 895569812}
+  - {fileID: 1378182944}
