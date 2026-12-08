@@ -4418,7 +4418,7 @@ MonoBehaviour:
   - itemId: item_reward_b052
     itemName: "\u5927\u5EA6\u7684\u788E\u7247"
     count: 1
-  avatarSprite: {fileID: 21300000, guid: 66ea56d65f3d1f140998a480c23ee002, type: 3}
+  avatarSprite: {fileID: 21300000, guid: e62a560fb91263143a3bea49957b2214, type: 3}
   avatarItemId: item_doll_1
   moveRepeat: 0.14
   font: {fileID: 12800000, guid: 367ad0adafc1591488c121c9838778e3, type: 3}

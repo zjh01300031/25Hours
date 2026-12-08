@@ -14,7 +14,7 @@ public class EventAltar : InteractableBase
 {
     [Header("靠近时的浮空字")]
     [Tooltip("靠近时要不要浮出这行字（关掉就只剩底部提示条）")] public bool showApproachLine = true;
-    [TextArea(1, 3)] public string approachLine = "石台上有一个浅浅的凹槽。";
+    [TextArea(1, 3)] public string approachLine = "";
     string choiceTitleOverride;
 
     public int floatFontSize = 40;
@@ -23,12 +23,8 @@ public class EventAltar : InteractableBase
     public Color floatTextColor = new Color(0.98f, 0.90f, 0.70f, 1f);
 
     [Header("第一段对话（空格一句一句过）")]
-    public string speaker = "旁白";
-    [TextArea(1, 3)] public string[] lines = new string[]
-    {
-        "石台是暖的，像刚有人把手放在上面。",
-        "凹槽的形状很奇怪，不像钥匙孔。",
-    };
+    public string speaker = "";
+    [TextArea(1, 3)] public string[] lines = new string[0];
 
     [System.Serializable]
     public class AltarOption
@@ -45,9 +41,9 @@ public class EventAltar : InteractableBase
     }
 
     [Header("二选一")]
-    public string choiceTitle = "你要怎么做？";
-    public string optionA = "把手放上去";
-    public string optionB = "先看看别处";
+    public string choiceTitle = "";
+    public string optionA = "";
+    public string optionB = "";
     [Header("选项（想几个写几个；都不填 = 不做选择）")]
     public AltarOption[] options = new AltarOption[0];
     [Header("收束对话之后的选项（也为空则直接投物）")]
@@ -57,35 +53,25 @@ public class EventAltar : InteractableBase
     /// <summary>选项/投物面板是否正开着（玩家交互层要看它，别抢空格）</summary>
     public static bool AnyPanelOpen { get; private set; }
     bool choiceIsLegacy;
-    [TextArea(1, 3)] public string[] replyA = new string[]
-    {
-        "石台抖了一下，像在回应你。",
-    };
-    [TextArea(1, 3)] public string[] replyB = new string[]
-    {
-        "你绕了一圈，什么也没找到。",
-        "最后还是把手放了回去。",
-    };
+    [TextArea(1, 3)] public string[] replyA = new string[0];
+    [TextArea(1, 3)] public string[] replyB = new string[0];
 
     [Header("选完之后的收束对话")]
-    [TextArea(1, 3)] public string[] afterLines = new string[]
-    {
-        "凹槽里出现一道光，似乎在等什么东西。",
-    };
+    [TextArea(1, 3)] public string[] afterLines = new string[0];
 
     [Header("投入物品")]
     [Tooltip("必须投入这个物品 id 才能解锁（留空 = 随便投一件）")]
     public string requiredItemId = "";
     [Tooltip("投错的提示")]
-    public string wrongItemText = "石台没有反应。它好像在等别的东西。";
-    public string offerTitle = "投入一件物品";
-    public string offerHint = "W / S 选择　空格 投入　Esc 取消";
-    public string emptyBagText = "背包里空空的，什么也没有。";
-    [TextArea(1, 3)] public string offerText = "东西沉下去了。石台亮了一瞬。";
+    public string wrongItemText = "";
+    public string offerTitle = "";
+    public string offerHint = "";
+    public string emptyBagText = "";
+    [TextArea(1, 3)] public string offerText = "";
     [Tooltip("要先把哪个棋盘/事件打完才能用（留空 = 一开始就能用）")]
     public string requireClearedEventId = "";
     [Tooltip("没打完时靠近显示的台词")]
-    public string lockedLine = "石台还是凉的。这里还差一点什么。";
+    public string lockedLine = "";
 
     [Tooltip("锁着的时候完全隐形：不浮字、按空格也没反应（勾上就什么都不显示）")]
     public bool silentWhileLocked = true;
@@ -103,7 +89,7 @@ public class EventAltar : InteractableBase
     [Header("从棋盘回来时（可勾选）")]
     [Tooltip("勾上：棋盘通关后回到本场景，会自动播一段对白/选项")]
     public bool playReturnLines = false;
-    public string returnSpeaker = "旁白";
+    public string returnSpeaker = "";
     [TextArea(1, 3)] public string[] returnLines = new string[0];
     [Tooltip("留空 = 不弹选项，只念台词")]
     public string returnChoiceTitle = "";
@@ -128,8 +114,8 @@ public class EventAltar : InteractableBase
     [Tooltip("勾上：靠近出字，按空格拿走一件东西，石台消失")]
     public bool collectOnly;
     public string collectItemId = "item_06";
-    public string collectItemName = "散落的碎片";
-    [TextArea(1, 2)] public string collectLine = "地上有一小片东西。";
+    public string collectItemName = "";
+    [TextArea(1, 2)] public string collectLine = "";
     [Tooltip("收集点专用前置：填 event_01 就是「过完事件1才能拿」；留空 = 一开始就能拿")]
     public string collectRequireEventId = "";
 
@@ -138,16 +124,12 @@ public class EventAltar : InteractableBase
 
     [Header("打完之后（棋盘 1 通关再来）")]
     [Tooltip("这时候靠近显示的名字")]
-    public string brokenTitle = "破碎的蛹";
+    public string brokenTitle = "";
     [Tooltip("已经投过、但棋盘还没打通时，靠近显示的一行字")]
-    public string doneLine = "凹槽里已经放进东西了。";
+    public string doneLine = "";
     [Tooltip("这时候按空格说的台词")]
-    [TextArea(1, 2)] public string reenterLine = "碎壳轻轻碰了一下，路又亮起来了。";
-    [TextArea(1, 3)] public string[] brokenLines = new string[]
-    {
-        "蛹壳裂开了，里面是空的。",
-        "只剩一点温热的壳，还贴在手心里。",
-    };
+    [TextArea(1, 2)] public string reenterLine = "";
+    [TextArea(1, 3)] public string[] brokenLines = new string[0];
 
     [Header("进入棋盘")]
     public string targetScene = "Board_01";
@@ -1214,11 +1196,31 @@ bool offered = false;
             var row = RuntimeUI.Label(choicePanel, "选项_" + i, "", 32, TextAnchor.MiddleLeft,
                 new Color(0.78f, 0.79f, 0.82f, 1f), UiFont(), new Vector2(660f, 56f), new Vector2(0f, firstY - i * 62f));
             optionRows.Add(row);
+            {
+                var btn = row.gameObject.AddComponent<UnityEngine.UI.Button>();
+                btn.targetGraphic = row;
+                var colors = btn.colors;
+                colors.normalColor = new Color(0.78f, 0.79f, 0.82f, 1f);
+                colors.highlightedColor = new Color(1f, 0.88f, 0.55f, 1f);
+                colors.pressedColor = new Color(1f, 0.75f, 0.35f, 1f);
+                colors.selectedColor = new Color(1f, 0.92f, 0.70f, 1f);
+                btn.colors = colors;
+                int captured = i;
+                btn.onClick.AddListener(() => ChooseByClick(captured));
+            }
         }
         RuntimeUI.Label(choicePanel, "提示", "W / S 选择　空格 确定", 22, TextAnchor.MiddleCenter,
             new Color(0.6f, 0.62f, 0.66f, 1f), UiFont(), new Vector2(700f, 40f), new Vector2(0f, -h * 0.5f + 34f));
         choiceCanvas.gameObject.SetActive(false);
         AnyPanelOpen = false;
+    }
+
+    // 鼠标点选项：等同于 W/S 移到它 + 空格
+    void ChooseByClick(int i)
+    {
+        cursor = i;
+        if (choiceCanvas != null) choiceCanvas.gameObject.SetActive(false);
+        Debug.Log("[祭台] 鼠标选了第 " + (i + 1) + " 项");
     }
 
     void BuildOffer()
@@ -1236,8 +1238,27 @@ bool offered = false;
             var row = RuntimeUI.Label(offerPanel, "物品_" + i, "", 30, TextAnchor.MiddleLeft,
                 new Color(0.78f, 0.79f, 0.82f, 1f), UiFont(), new Vector2(640f, 48f), new Vector2(0f, 150f - i * 46f));
             offerRows.Add(row);
+            {
+                var obtn = row.gameObject.AddComponent<UnityEngine.UI.Button>();
+                obtn.targetGraphic = row;
+                var oc = obtn.colors;
+                oc.normalColor = new Color(0.78f, 0.79f, 0.82f, 1f);
+                oc.highlightedColor = new Color(1f, 0.88f, 0.55f, 1f);
+                obtn.colors = oc;
+                int oi = i;
+                obtn.onClick.AddListener(() => OfferByClick(oi));
+            }
         }
         offerCanvas.gameObject.SetActive(false);
+    }
+
+    void OfferByClick(int i)
+    {
+        if (i < 0 || i >= pickIds.Count) return;
+        cursor = i;
+        if (!TryPlace(pickIds[i])) { cursor = -1; return; }
+        cursor = -1;
+        CloseOffer();
     }
 
     static Font UiFont()
