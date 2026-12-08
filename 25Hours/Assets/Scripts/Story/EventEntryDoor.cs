@@ -26,7 +26,7 @@ public class EventEntryDoor : InteractableBase
 
     void Start()
     {
-        Debug.Log("[门] " + name + " -> " + targetScene + " unlocked=" + Unlocked +
+        Debug.Log("[门] " + name + " @ " + transform.position + " -> " + targetScene + " unlocked=" + Unlocked +
                   " reqEvent='" + requiredEventId + "' boardGate='" + unlockIfBoardCleared + "'");
     }
 
