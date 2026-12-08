@@ -62,6 +62,34 @@ public class TopDownFollow : MonoBehaviour
         transform.position = Vector3.Lerp(transform.position, want, 1f - Mathf.Exp(-smooth * Time.deltaTime));
     }
 
+    /// <summary>编辑器里也能用：立刻按当前 target/anchor 摆一次相机（菜单"相机预览"会调）。</summary>
+    public void ApplyNow()
+    {
+        if (cam == null) cam = GetComponent<Camera>();
+        var t = target;
+        if (t == null)
+        {
+            var a = FindObjectOfType<ShelterPlayer>();
+            if (a != null) t = a.transform;
+            if (t == null)
+            {
+                var b = FindObjectOfType<TopDownPlayer>();
+                if (b != null) t = b.transform;
+            }
+        }
+        if (t == null || cam == null) return;
+
+        if (cam.orthographic && forceOrtho) cam.orthographicSize = orthoSize;
+        float halfH = cam.orthographicSize;
+        float halfW = halfH * cam.aspect;
+        float biasX = (0.5f - screenAnchorX) * halfW * 2f;
+        float tx = Mathf.Clamp(t.position.x + biasX, minX + halfW, maxX - halfW);
+        float ty = Mathf.Clamp(t.position.y, minY + halfH, maxY - halfH);
+        var p = new Vector3(tx, ty, transform.position.z);
+        transform.position = p;
+        Debug.Log("[相机] 已对齐玩家，位置=" + p.ToString("0.00") + " size=" + cam.orthographicSize.ToString("0.00") + " anchor=" + screenAnchorX.ToString("0.000"));
+    }
+
     void FitToBackground()
     {
         if (background == null)
