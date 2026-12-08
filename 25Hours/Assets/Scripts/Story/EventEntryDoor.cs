@@ -105,6 +105,7 @@ public class EventEntryDoor : InteractableBase
 
     // ── 没有 ShelterInteractor 的场景（事件关/俯视关）自己处理靠近+空格 ──
     bool selfServed;
+    int armUntil = -1;
     void Update()
     {
         if (!selfServed)
@@ -114,6 +115,7 @@ public class EventEntryDoor : InteractableBase
             Debug.Log("[入口] 场景里没有 ShelterInteractor，自己处理交互：" + name);
         }
         if (Time.timeScale <= 0f || InputGate.Blocked) return;
+        if (Time.frameCount < armUntil) return;   // 交互后 3 帧内不吃键，避免和对话框抢空格
 
         Transform who = null;
         var td = FindObjectOfType<TopDownPlayer>();
@@ -130,8 +132,11 @@ public class EventEntryDoor : InteractableBase
         }
         if (!near) return;
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))
-            if (KeyGuard.SpaceFree && KeyGuard.TakeSpace())
-                Interact(who.GetComponent<ShelterPlayer>());
+        {
+            KeyGuard.TakeSpace();   // 不再检查 SpaceFree，避免被别处先吃键
+            armUntil = Time.frameCount + 3;
+            Interact(who.GetComponent<ShelterPlayer>());
+        }
     }
 
     // ── 事件关没有 HUD，自己画一条底部提示 ──
