@@ -229,13 +229,13 @@ public class InventoryUI : MonoBehaviour
         // 不能挂在玩家子物体上：嵌套 Canvas 会继承父级缩放，面板会歪
 
 
-        panel = RuntimeUI.Panel(canvas.transform, "面板", new Vector2(820f, 540f),
-            new Vector2(0f, 0f), new Color(0.05f, 0.06f, 0.09f, 0.98f));
+        panel = RuntimeUI.Panel(canvas.transform, "面板", new Vector2(760f, 520f),
+            new Vector2(0f, 0f), new Color(0.04f, 0.05f, 0.07f, 0.95f));
 
         RuntimeUI.Label(panel, "标题", "背包", 32, TextAnchor.MiddleLeft,
-            new Color(0.96f, 0.82f, 0.45f), font, new Vector2(760f, 48f), new Vector2(0f, 228f));
+            new Color(0.96f, 0.82f, 0.45f), font, new Vector2(680f, 46f), new Vector2(0f, 210f));
 
-        rows = RuntimeUI.Rows(panel, font, 26, 44f, 700f, 160f);
+        rows = RuntimeUI.Rows(panel, font, 26, 46f, 680f, 140f);
 
         // 每行左边留一个图标位（没有图片就空着，不影响布局）
         for (int i = 0; i < rows.Count; i++)
@@ -245,7 +245,7 @@ public class InventoryUI : MonoBehaviour
             var rt = go.GetComponent<RectTransform>();
             rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = new Vector2(38f, 38f);
-            rt.anchoredPosition = new Vector2(-352f, rows[i].rectTransform.anchoredPosition.y);
+            rt.anchoredPosition = new Vector2(-330f, rows[i].rectTransform.anchoredPosition.y);
             var img = go.GetComponent<Image>();
             img.enabled = false;
             img.preserveAspect = true;
@@ -253,7 +253,7 @@ public class InventoryUI : MonoBehaviour
         }
 
         RuntimeUI.Label(panel, "空提示", "（还没有东西）", 24, TextAnchor.MiddleCenter,
-            new Color(0.6f, 0.62f, 0.68f), font, new Vector2(760f, 30f), new Vector2(0f, 96f)).name = "空提示";
+            new Color(0.6f, 0.62f, 0.68f), font, new Vector2(680f, 30f), new Vector2(0f, 60f)).name = "空提示";
 
         footer = RuntimeUI.Label(panel, "提示", "W / S 选择　空格 使用　Q 关闭", 22, TextAnchor.MiddleCenter,
             new Color(0.72f, 0.75f, 0.8f), font, new Vector2(680f, 34f), new Vector2(0f, -220f));
