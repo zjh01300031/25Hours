@@ -821,8 +821,9 @@ bool offered = false;
         string name = gp.ItemName(id);
         var sprite = ItemIcons.Load(id);
 
-        // 人偶嵌进石台后从背包消失（棋盘里用的是 BoardSession 传过去的外观）
-        gp.RemoveItem(id, 1);
+        // 不扣物品：人偶只是"放上去开门"，棋盘里用 BoardSession 传外观；
+        // 玩家从棋盘回来还要继续用同一只人偶进别的石台。
+        // gp.RemoveItem(id, 1);
         gp.Save();
         tookItem = true;
 

@@ -2185,9 +2185,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemId: item_collect_d
-  itemName: "\u8737\u66F2\u7684\u4EBA\u5076"
+  itemName: "\u8BC8\u7B11\u7684\u4EBA\u5076"
   promptLine: "\u7A7A\u683C  \u6361\u8D77"
   radius: 1.6
+  pickupLine: 
+  gainLine: 
   sprite: {fileID: 0}
   spriteSize: {x: 0.8, y: 0.8}
   spriteHeightOffset: 0.45
@@ -2321,9 +2323,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemId: item_collect_c
-  itemName: "\u8737\u7F29\u7684\u4EBA\u5076"
+  itemName: "\u626D\u66F2\u7684\u4EBA\u5076"
   promptLine: "\u7A7A\u683C  \u6361\u8D77"
   radius: 1.6
+  pickupLine: 
+  gainLine: 
   sprite: {fileID: 0}
   spriteSize: {x: 0.8, y: 0.8}
   spriteHeightOffset: 0.45
