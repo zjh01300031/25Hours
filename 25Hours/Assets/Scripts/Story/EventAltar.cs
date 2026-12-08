@@ -654,6 +654,17 @@ bool offered = false;
 
         yield return SayLines(returnLines);
 
+        if (!string.IsNullOrEmpty(giveItemId))
+        {
+            gp.AddItem(giveItemId, Mathf.Max(1, giveCount), giveItemName);
+            Toast("获得 " + (string.IsNullOrEmpty(giveItemName) ? giveItemId : giveItemName));
+        }
+        if (!string.IsNullOrEmpty(giveItemId2))
+        {
+            gp.AddItem(giveItemId2, Mathf.Max(1, giveCount2), giveItemName2);
+            Toast("获得 " + (string.IsNullOrEmpty(giveItemName2) ? giveItemId2 : giveItemName2));
+        }
+
         if (returnChoices != null && returnChoices.Length > 0)
         {
             OpenChoiceFor(returnChoices, string.IsNullOrEmpty(returnChoiceTitle) ? "你要说什么？" : returnChoiceTitle);
@@ -677,6 +688,16 @@ bool offered = false;
         }
 
         gp.SetFlag(f);
+
+        // 回来对白结束后，如果填了 Return Scene After，就强制切回去
+        if (!string.IsNullOrEmpty(returnSceneAfter) && Application.CanStreamedLevelBeLoaded(returnSceneAfter))
+        {
+            Debug.Log($"[祭台] 回来对白结束 -> 回 {returnSceneAfter}");
+            yield return new WaitForSeconds(0.3f);
+            SceneFade.FadeTo(returnSceneAfter, 0.4f, 0.4f, 0.6f);
+            yield break;
+        }
+
         InputGate.Blocked = false;
         if (p != null) p.InputEnabled = true;
         if (top != null) top.inputEnabled = true;
