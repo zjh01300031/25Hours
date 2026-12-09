@@ -83,6 +83,7 @@ public class AppBoot : MonoBehaviour
         logFps = Array.IndexOf(Environment.GetCommandLineArgs(), "-fps") >= 0;
 
         AttachPlayerAnim();
+        StartCoroutine(RetryAttachAnim());
         AttachEventCamera();
         if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-nodark") >= 0)
         {
@@ -171,6 +172,16 @@ public class AppBoot : MonoBehaviour
         {
             t.localPosition = new Vector3(0f, -0.66f, lp.z);
             Debug.Log("[修正] 「图」子物体位置异常 " + lp + " → (0,-0.66)，已归位");
+        }
+    }
+
+    // 事件二/第二层的玩家可能是运行时才生成的，隔几帧再挂一次动画
+    static System.Collections.IEnumerator RetryAttachAnim()
+    {
+        for (int i = 0; i < 12; i++)
+        {
+            yield return new WaitForSeconds(0.5f);
+            AttachPlayerAnim();
         }
     }
 

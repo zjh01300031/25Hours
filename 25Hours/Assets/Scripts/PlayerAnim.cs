@@ -15,7 +15,7 @@ public class PlayerAnim : MonoBehaviour
     public Sprite idleSprite;
 
     [Tooltip("站着用走路动画的第几帧（0 开始）；-1 = 第 0 帧")]
-    public int idleFrameIndex = 1;
+    public int idleFrameIndex = 0;
     public float fps = 9f;
     public float moveThreshold = 0.05f;
 
