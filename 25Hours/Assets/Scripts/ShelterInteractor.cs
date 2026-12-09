@@ -16,7 +16,6 @@ public class ShelterInteractor : MonoBehaviour
     void Update()
     {
         if (InputGate.Blocked) return;
-        if (ShelterHUD.Instance == null) return;
 
         var found = FindNearest();
 
@@ -33,7 +32,9 @@ public class ShelterInteractor : MonoBehaviour
         if (prompt != lastPrompt)
         {
             lastPrompt = prompt;
-            ShelterHUD.Instance.SetPrompt(prompt);
+            if (ShelterHUD.Instance != null) ShelterHUD.Instance.SetPrompt(prompt);
+            else if (string.IsNullOrEmpty(prompt)) PromptBar.Hide();
+            else PromptBar.Show("空格　" + prompt);
         }
 
         if (dialogueOpen || current == null) return;

@@ -17,6 +17,7 @@ public abstract class InteractableBase : MonoBehaviour
 
     protected virtual void Awake()
     {
+        PromptWatcher.Register(this);
         // 一个物体上如果挂了两个「可交互」脚本，按 E 只会跑到其中一个，
         // 表现出来就是「我改了怎么还是老逻辑」。这里直接报警。
         var all = GetComponents<InteractableBase>();
@@ -36,6 +37,8 @@ public abstract class InteractableBase : MonoBehaviour
     public virtual string PromptText => verb + " " + displayName;
 
     public abstract void Interact(ShelterPlayer player);
+
+    void OnDestroy() { PromptWatcher.Unregister(this); }
 
     public void SetHighlight(bool on)
     {

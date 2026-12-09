@@ -438,7 +438,7 @@ MonoBehaviour:
   displayName: "\u767D\u53D1\u5C11\u5973"
   verb: "\u5BF9\u8BDD"
   highlight: {fileID: 0}
-  speaker: "\u767D\u53D1\u5C11\u5973"
+  speaker: 
   talkLines:
   - "\u65C1\u767D|\u8BF7\u548C\u5C11\u5973\u5BF9\u8BDD\u5427\uFF08\u6309\u4E0B\u7A7A\u683C\u4EA4\u4E92\uFF09"
   - "\u767D\u53D1\u5C11\u5973|\u4F60\u597D\uFF0C\u6B22\u8FCE\u6765\u5230\u5929\u5802"
@@ -466,17 +466,12 @@ MonoBehaviour:
   - "\u767D\u53D1\u5C11\u5973|\u90A3\u4F60\u81EA\u5DF1\u8BD5\u8BD5\u5427"
   talkLinesAfterTut02:
   - 
-  rewardItemIds:
-  - item_doll_1
-  - item_doll_2
-  - item_doll_3
-  rewardItemNames:
-  - "\u7D27\u5F20\u7684\u4EBA\u5076"
-  - "\u5938\u5F20\u7684\u4EBA\u5076"
-  - "\u4E0D\u5C51\u7684\u4EBA\u5076"
+  rewardItemIds: []
+  rewardItemNames: []
   rewardToast: "\u62FF\u5230\u4E86\u4E09\u4E2A\u4EBA\u5076"
   hideAfterFlag: tut02_done
   giftDoneFlag: npc_gifted
+  fallbackRadius: 3
 --- !u!1 &173886760
 GameObject:
   m_ObjectHideFlags: 0
@@ -3265,6 +3260,9 @@ MonoBehaviour:
   glowColor: {r: 1, g: 0.88, b: 0.55, a: 0.3}
   size: {x: 1, y: 0.7}
   autoGuessRequiredItem: 0
+  hideAfterBoardCleared: 0
+  brokenSprite: {fileID: 0}
+  interactableAfterClear: 1
 --- !u!58 &2300000004
 CircleCollider2D:
   m_ObjectHideFlags: 0
