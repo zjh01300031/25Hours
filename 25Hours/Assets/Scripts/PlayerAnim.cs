@@ -10,6 +10,9 @@ public class PlayerAnim : MonoBehaviour
 {
     public SpriteRenderer target;
     public Sprite[] frames;
+
+    [Tooltip("站着时用的图；留空会自动找 Resources/Player/idle、Player/stand，再不行用走路第 1 帧")]
+    public Sprite idleSprite;
     public float fps = 9f;
     public float moveThreshold = 0.05f;
 
@@ -51,6 +54,13 @@ public class PlayerAnim : MonoBehaviour
     {
         if (target == null) target = GetComponent<SpriteRenderer>();
         if (target == null) return;
+        if (idleSprite == null)
+        {
+            idleSprite = Resources.Load<Sprite>("Player/idle");
+            if (idleSprite == null) idleSprite = Resources.Load<Sprite>("Player/stand");
+            if (idleSprite == null) idleSprite = Resources.Load<Sprite>("Player/站立");
+        }
+
         if (frames == null || frames.Length == 0)
         {
             var all = Resources.LoadAll<Sprite>("PlayerWalk");
@@ -89,7 +99,7 @@ public class PlayerAnim : MonoBehaviour
             Debug.Log("[修正] Scene 视图里「图」位置异常 " + lp + " → (0,-0.66)");
         }
 
-        if (target.sprite != frames[0]) target.sprite = frames[0];
+        if (target.sprite != IdleFrame) target.sprite = IdleFrame;
     }
 
     void Start()
@@ -122,7 +132,17 @@ public class PlayerAnim : MonoBehaviour
             }
         }
 
-        target.sprite = frames[0];
+        target.sprite = IdleFrame;
+    }
+
+    Sprite IdleFrame
+    {
+        get
+        {
+            if (idleSprite != null) return idleSprite;
+            if (frames != null && frames.Length > 0) return frames[0];
+            return null;
+        }
     }
 
     void Update()
@@ -163,7 +183,7 @@ public class PlayerAnim : MonoBehaviour
         {
             index = 0;
             timer = 0f;
-            if (target.sprite != frames[0]) target.sprite = frames[0];
+            if (target.sprite != IdleFrame) target.sprite = IdleFrame;
             return;
         }
 
