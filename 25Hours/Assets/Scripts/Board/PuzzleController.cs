@@ -232,7 +232,7 @@ public class PuzzleController : EventRoomBase
     readonly List<Vector2Int> historyDir = new List<Vector2Int>();
 
     [Tooltip("白盒阶段：按 Tab 直接把所有可用格点亮并通关，方便连着看下一块棋盘。上线前关掉")]
-    public bool allowDebugClear = false;
+    public bool allowDebugClear = true;
 
     string lastCoverageText;
     string[] lastChargeText;

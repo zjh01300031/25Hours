@@ -3885,7 +3885,7 @@ MonoBehaviour:
   guidedMode: 0
   startX: -1
   startY: -1
-  allowDebugClear: 0
+  allowDebugClear: 1
 --- !u!4 &1034291807
 Transform:
   m_ObjectHideFlags: 0

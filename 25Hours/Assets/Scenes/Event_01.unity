@@ -2691,7 +2691,9 @@ MonoBehaviour:
   glowColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.3}
   size: {x: 0, y: 0}
   autoGuessRequiredItem: 1
-  hideAfterBoardCleared: 1
+  hideAfterBoardCleared: 0
+  brokenSprite: {fileID: 21300000, guid: b10d28187913f664a8f2370b23433cb3, type: 3}
+  interactableAfterClear: 1
 --- !u!1 &2000000101
 GameObject:
   m_ObjectHideFlags: 0
@@ -2831,6 +2833,8 @@ MonoBehaviour:
   size: {x: 0, y: 0}
   autoGuessRequiredItem: 1
   hideAfterBoardCleared: 1
+  brokenSprite: {fileID: 21300000, guid: 0ab2826a57f99b54da5506eb1315be02, type: 3}
+  interactableAfterClear: 1
 --- !u!1 &2000000201
 GameObject:
   m_ObjectHideFlags: 0
@@ -2968,6 +2972,8 @@ MonoBehaviour:
   size: {x: 0, y: 0}
   autoGuessRequiredItem: 1
   hideAfterBoardCleared: 1
+  brokenSprite: {fileID: 21300000, guid: 337d83c04971a8a4aa390e92ea55ba65, type: 3}
+  interactableAfterClear: 1
 --- !u!1 &2108620148
 GameObject:
   m_ObjectHideFlags: 0
