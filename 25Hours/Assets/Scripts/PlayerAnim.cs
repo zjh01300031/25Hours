@@ -13,6 +13,9 @@ public class PlayerAnim : MonoBehaviour
 
     [Tooltip("站着时用的图；留空会自动找 Resources/Player/idle、Player/stand，再不行用走路第 1 帧")]
     public Sprite idleSprite;
+
+    [Tooltip("站着用走路动画的第几帧（0 开始）；-1 = 第 0 帧")]
+    public int idleFrameIndex = 1;
     public float fps = 9f;
     public float moveThreshold = 0.05f;
 
@@ -140,7 +143,11 @@ public class PlayerAnim : MonoBehaviour
         get
         {
             if (idleSprite != null) return idleSprite;
-            if (frames != null && frames.Length > 0) return frames[0];
+            if (frames != null && frames.Length > 0)
+            {
+                int i = idleFrameIndex < 0 ? 0 : Mathf.Clamp(idleFrameIndex, 0, frames.Length - 1);
+                return frames[i];
+            }
             return null;
         }
     }

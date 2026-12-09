@@ -1210,7 +1210,7 @@ MonoBehaviour:
   speaker: "\u767D\u53D1\u5C11\u5973"
   linesBefore:
   - "\u4E3B\u89D2|\u63A5\u4E0B\u6765\u6211\u8BE5\u600E\u4E48\u505A"
-  - "\u767D\u53D1\u5C11\u5973|\u53BB\u89E3\u6551\u6211\u7684\uFF08\u4EC6\u4EBA\uFF09\u4EEC\u628A"
+  - "\u767D\u53D1\u5C11\u5973|\u53BB\u89E3\u6551\u6211\u7684\uFF08\u4EC6\u4EBA\uFF09\u4EEC\u5427"
   itemIds:
   - item_relic_1
   - item_relic_2
@@ -2992,54 +2992,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1920523278
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1920523280}
-  - component: {fileID: 1920523279}
-  m_Layer: 0
-  m_Name: "\u51FA\u751F\u70B9"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1920523279
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920523278}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5e8b2d6714ca154e9226205fc1e40d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: 0}
-  applyOnStart: 1
-  clampMinX: -11.4
-  clampMaxX: 11.4
---- !u!4 &1920523280
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920523278}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.5, y: 1, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1929198703
 GameObject:
   m_ObjectHideFlags: 0
@@ -3323,7 +3275,6 @@ SceneRoots:
   - {fileID: 923678172}
   - {fileID: 1127029554}
   - {fileID: 2300000002}
-  - {fileID: 1920523280}
   - {fileID: 383868289}
   - {fileID: 1381467969}
   - {fileID: 407096047}

@@ -2515,54 +2515,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1920523278
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1920523280}
-  - component: {fileID: 1920523279}
-  m_Layer: 0
-  m_Name: "\u51FA\u751F\u70B9"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1920523279
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920523278}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5e8b2d6714ca154e9226205fc1e40d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: 0}
-  applyOnStart: 1
-  clampMinX: -11.4
-  clampMaxX: 11.4
---- !u!4 &1920523280
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920523278}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -54, y: -8, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2000000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -2621,15 +2573,23 @@ MonoBehaviour:
   lines:
   - "\u4F60\uFF1A\u6709\u4EC0\u4E48\u4E0D\u5F97\u4E86\u7684\u4E1C\u897F\u5728\u524D\u9762\uFF0C\u73B0\u5728\u597D\u50CF\u8FC7\u4E0D\u53BB\n\uFF08\u6307\u5C16\u6709\u4E9B\u53D1\u75D2\uFF09"
   - "\u65C1\u767D\uFF1A\u8981\u518D\u9760\u8FD1\u4E9B\u5417"
-  choiceTitle: "\u4F60\u8981\u600E\u4E48\u505A\uFF1F"
+  choiceTitle: 
   optionA: 
   optionB: 
-  options: []
-  afterOptions:
-  - lines: []
-    nextLines: []
+  options:
+  - lines:
+    - "\u7F13\u6162\u9760\u8FD1"
+    nextLines:
+    - "\u4E00\u56E2\u9ED1\u5F71\u6084\u6084\u5730\u547C\u5438\u7740"
     nextTitle: 
     nextOptions: []
+  - lines:
+    - "\u5C0F\u5FC3\u4F38\u624B"
+    nextLines:
+    - "\u4E00\u9897\u6BDB\u7ED2\u7684\u5FC3\u810F\u5C0F\u5FC3\u5730\u8DF3\u52A8\u7740"
+    nextTitle: 
+    nextOptions: []
+  afterOptions: []
   replyA:
   - "\u4E00\u56E2\u9ED1\u5F71\u6084\u6084\u5730\u547C\u5438\u7740"
   replyB:
@@ -2654,7 +2614,7 @@ MonoBehaviour:
   autoStart: 0
   giveBeforeDialogue: 0
   skipOffer: 0
-  playReturnLines: 0
+  playReturnLines: 1
   returnSpeaker: "\u65C1\u767D"
   returnLines:
   - "\u83B7\u5F97\u201C\u602F\u61E6\u4E4B\u5076\u201D\uFF0C\u201C\u52C7\u6C14\u7684\u788E\u7247\u201D"
@@ -3129,7 +3089,6 @@ SceneRoots:
   - {fileID: 2000000002}
   - {fileID: 2000000102}
   - {fileID: 2000000202}
-  - {fileID: 1920523280}
   - {fileID: 1208813955}
   - {fileID: 1160444456}
   - {fileID: 908504467}
